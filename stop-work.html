@@ -71,7 +71,8 @@
   }
   .btn-cloud { background: #0f3d24; color: #fff; grid-column: span 2; }
   .btn-pdf { background: #dc2626; color: #fff; }
-  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn-doc { background: #0077b6; color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; grid-column: span 2; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
   .sw-page {
@@ -90,11 +91,15 @@
     font-size: 15px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 9999;
   }
   .toast.show { opacity: 1; }
+
   @media print {
-    body { background: #fff; padding: 0; }
-    .no-print { display: none !important; }
-    .doc-preview-wrap { padding: 0; background: #fff; overflow: visible; }
-    .sw-page { box-shadow: none; width: 100%; margin: 0; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+    .no-print, .toast { display: none !important; }
+    .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #ffffff !important; overflow: visible !important; width: 100% !important; }
+    .sw-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 8mm !important; box-shadow: none !important; }
+    table.sw-table { width: 100% !important; page-break-inside: avoid; }
+    .sw-fill-hdr, .sw-fill-lbl { background-color: #D9E2F3 !important; }
   }
 </style>
 </head>
@@ -236,7 +241,8 @@
     <span class="section-title">4. الحفظ والمشاركة</span>
     <div class="export-grid">
       <button type="button" class="action-btn btn-cloud" onclick="saveStopWorkToCloud(this)">☁️ حفظ أمر الإيقاف والصور في السحابة</button>
-      <button type="button" class="action-btn btn-pdf" onclick="openPrintWindow()">📄 طباعة / حفظ PDF</button>
+      <button type="button" class="action-btn btn-pdf" onclick="triggerDirectPrint()">📄 طباعة / حفظ PDF</button>
+      <button type="button" class="action-btn btn-doc" onclick="downloadPrintableDoc()">📥 تحميل ملف للمشاركة/الطباعة</button>
       <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال إشعار واتساب</a>
       <button type="button" class="action-btn btn-reset" onclick="resetForm()">🔄 نموذج جديد</button>
     </div>
@@ -529,26 +535,39 @@
     document.getElementById("waBtn").href = `https://wa.me/?text=${waMsg}`;
   }
 
-  function openPrintWindow() {
+  function triggerDirectPrint() {
     renderStopWork();
-    const htmlContent = document.getElementById("officialPagesContainer").innerHTML;
-    const win = window.open("", "_blank", "width=900,height=1100");
-    if (!win) {
-      window.print();
-      return;
-    }
-    win.document.open();
-    win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>أمر إيقاف عمل</title><style>
-      @page { size: A4 portrait; margin: 10mm; }
-      * { box-sizing: border-box; font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; }
-      body { margin: 0; padding: 0; background: #fff; color: #000; }
-      table.sw-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #000; margin-bottom: 10px; }
-      table.sw-table td, table.sw-table th { border: 1px solid #000; padding: 6px 8px; vertical-align: middle; }
-      .sw-fill-hdr, .sw-fill-lbl { background-color: #D9E2F3 !important; font-weight: bold; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .sw-val-cell { background-color: #fff; text-align: center; font-weight: bold; }
-      .sw-body-rtl { background-color: #fff; text-align: right; line-height: 1.55; min-height: 65px; white-space: pre-wrap; vertical-align: top !important; }
-    </style></head><body>${htmlContent}<script>window.onload=function(){setTimeout(function(){window.focus();window.print();},250);};<\/script></body></html>`);
-    win.document.close();
+    setTimeout(() => {
+      try {
+        window.print();
+      } catch (e) {
+        showToast("يرجى استخدام خيار التحميل أو قائمة المشاركة في المتصفح للحفظ كـ PDF");
+      }
+    }, 80);
+  }
+
+  function downloadPrintableDoc() {
+    renderStopWork();
+    const p = getSelectedProject();
+    const bodyHtml = document.getElementById("officialPagesContainer").innerHTML;
+    const fullHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>أمر إيقاف عمل - ${escapeHtml(p.contract)}</title><style>
+      body { font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; margin: 16px; color: #000; background: #fff; }
+      table.sw-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 12px; }
+      table.sw-table td, table.sw-table th { border: 1px solid #000; padding: 6px 8px; }
+      .sw-fill-hdr, .sw-fill-lbl { background: #D9E2F3; font-weight: bold; text-align: center; }
+      .sw-val-cell { text-align: center; font-weight: bold; }
+      .sw-body-rtl { text-align: right; line-height: 1.55; white-space: pre-wrap; }
+    </style></head><body>${bodyHtml}</body></html>`;
+    const blob = new Blob(["\ufeff", fullHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Stop_Work_Order_${p.contract || "NWC"}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("تم تنزيل ملف أمر الإيقاف ✓");
   }
 
   function getActiveSessionMember(fallbackName) {
