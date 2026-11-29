@@ -85,14 +85,53 @@
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
   .sw-page {
     width: 210mm; min-height: 297mm; margin: 0 auto 14px auto; background: #ffffff;
-    padding: 12mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15); color: #000000; direction: rtl;
+    padding: 11mm 11mm 9mm 9mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    color: #000000; direction: ltr; display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
   }
-  table.sw-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #000000; margin-bottom: 10px; }
-  table.sw-table td, table.sw-table th { border: 1px solid #000000; padding: 6px 8px; vertical-align: middle; }
-  .sw-fill-hdr { background-color: #D9E2F3; font-weight: bold; text-align: center; }
-  .sw-fill-lbl { background-color: #D9E2F3; font-weight: bold; text-align: center; }
-  .sw-val-cell { background-color: #ffffff; text-align: center; font-weight: bold; }
-  .sw-body-rtl { background-color: #ffffff; text-align: right; line-height: 1.55; min-height: 65px; white-space: pre-wrap; vertical-align: top !important; }
+  .sw-page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+
+  .sw-top-banner {
+    display: flex; align-items: center; justify-content: flex-start; gap: 14px;
+    padding: 0 0 6px 13mm; margin-bottom: 6px;
+  }
+  .sw-doc-title { display: flex; align-items: center; gap: 12px; color: #000000; font-weight: bold; font-size: 18px; }
+  .sw-doc-title span.en { direction: ltr; }
+  .sw-doc-title span.ar { direction: rtl; font-size: 19px; }
+
+  .sw-band { display: flex; align-items: stretch; gap: 6px; margin-bottom: 9px; }
+  .sw-band:last-child { margin-bottom: 0; }
+  .sw-side-box {
+    width: 10.5mm; border: 1.5px solid #4472C4; border-radius: 6px; background: #ffffff;
+    display: flex; align-items: center; justify-content: center; padding: 6px 2px; flex-shrink: 0;
+  }
+  .sw-side-text {
+    writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px;
+    font-weight: bold; color: #000000; text-align: center; line-height: 1.25;
+  }
+  .sw-band-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+
+  table.sw-table { width: 100%; border-collapse: collapse; font-size: 13.5px; color: #000000; direction: rtl; }
+  table.sw-table td, table.sw-table th { border: 1px solid #000000; padding: 4px 6px; vertical-align: middle; }
+  .sw-fill-hdr { background-color: #D9E2F3; color: #000000; font-weight: bold; text-align: center; font-size: 14px; }
+  .sw-white-hdr { background-color: #ffffff; color: #000000; font-weight: bold; text-align: center; font-size: 14px; }
+  .sw-fill-lbl { background-color: #D9E2F3; color: #000000; font-weight: bold; text-align: center; font-size: 13px; line-height: 1.25; }
+  .sw-val-cell { background-color: #ffffff; color: #000000; text-align: center; font-weight: bold; font-size: 13.5px; }
+  .sw-body-rtl {
+    background-color: #ffffff; color: #000000; text-align: right; direction: rtl;
+    line-height: 1.5; padding: 6px 8px; min-height: 58px; font-size: 14px;
+    white-space: pre-wrap; vertical-align: top !important;
+  }
+
+  .sw-page-footer {
+    margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between;
+    align-items: center; font-size: 11px; color: #000000; direction: ltr;
+    font-family: Arial, Tahoma, sans-serif;
+  }
+
+  .photos-only-table { width: 100%; height: 242mm; border-collapse: collapse; margin-top: 6px; }
+  .photos-only-table td { border: 1px solid #000000; text-align: center; vertical-align: middle; height: 50%; padding: 8px; background: #ffffff; }
+  .photos-only-table img { max-width: 100%; max-height: 108mm; object-fit: contain; display: block; margin: 0 auto; }
 
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -107,9 +146,9 @@
     body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
     .no-print, .toast { display: none !important; }
     .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #ffffff !important; overflow: visible !important; width: 100% !important; }
-    .sw-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 8mm !important; box-shadow: none !important; }
-    table.sw-table { width: 100% !important; page-break-inside: avoid; }
+    .sw-page { width: 100% !important; min-height: 277mm !important; margin: 0 !important; padding: 8mm !important; box-shadow: none !important; }
     .sw-fill-hdr, .sw-fill-lbl { background-color: #D9E2F3 !important; }
+    @page { size: A4 portrait; margin: 10mm; }
   }
 </style>
 </head>
@@ -210,10 +249,10 @@
     <span class="sub-label">اختر بنود إيقاف العمل المطبّقة:</span>
     <div class="stop-reason-box" id="stopReasonsList"></div>
 
-    <span class="sub-label">وصف المشكلة وأسباب الإيقاف (يُحدّث تلقائياً ويمكن التعديل يدوياً):</span>
+    <span class="sub-label">وصف المشكلة وأسباب الإيقاف (Description):</span>
     <textarea id="descInput" rows="3" placeholder="يظهر هنا نص البنود المختارة وأي تفاصيل إضافية..." oninput="renderStopWork()"></textarea>
 
-    <span class="sub-label">الإجراء التصحيحي المطلوب (Corrective Action - يُحدّث تلقائياً حسب البند):</span>
+    <span class="sub-label">الإجراء التصحيحي المطلوب (Corrective action is):</span>
     <textarea id="corrActionInput" rows="3" oninput="renderStopWork()">إيقاف العمل فوراً وتطبيق نظام التدعيم والحماية اللازمة وفق مواصفات لائحة شركة المياه الوطنية قبل استئناف العمل.</textarea>
 
     <span class="sub-label">مدة التنفيذ (Time):</span>
@@ -265,6 +304,7 @@
 <script>
   const CLOUD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjjXUcuOl3vjFlHkYCNWNivMwleGF0zXVz4tznVDMU1Vlv5AcBVnRSoDl0C--tRRXh/exec";
   const DEFAULT_CORR = "إيقاف العمل فوراً وتطبيق نظام التدعيم والحماية اللازمة وفق مواصفات لائحة شركة المياه الوطنية قبل استئناف العمل.";
+  const FOOTER_TITLE = "00_BS01_FM_011.01_03 Stop Work Activities by HSSE for HSE Issue.docx";
   let sitePhotos = [];
   let sigDataUrl = "";
 
@@ -320,6 +360,12 @@
 
   function normAr(s) {
     return String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase().trim();
+  }
+
+  function formatDateDDMMYYYY(isoStr) {
+    if (!isoStr) return "";
+    const parts = isoStr.split("-");
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoStr;
   }
 
   function renderStopReasons() {
@@ -459,89 +505,180 @@
     renderStopWork();
   }
 
+  function buildBannerHtml() {
+    return `
+      <div class="sw-top-banner">
+        <div class="sw-doc-title">
+          <span class="en">Stop Work Order</span>
+          <span class="ar">أمر إيقاف عمل</span>
+        </div>
+      </div>`;
+  }
+
   function renderStopWork() {
     const p = getSelectedProject();
     const worksite = document.getElementById("worksiteInput").value.trim() || p.location;
     const sup = document.getElementById("supervisionInput").value.trim();
     const issuer = document.getElementById("issuerSelect").value;
     const title = document.getElementById("issuerTitle").value.trim();
-    const dStr = document.getElementById("issueDate").value;
+    const dStr = formatDateDDMMYYYY(document.getElementById("issueDate").value);
     const tStr = document.getElementById("issueTime").value;
-    const desc = document.getElementById("descInput").value.trim() || "-";
-    const corr = document.getElementById("corrActionInput").value.trim() || "-";
-    const dur = document.getElementById("timeDurationInput").value.trim() || "-";
-    const respName = document.getElementById("respName").value.trim() || "-";
-    const respTitle = document.getElementById("respTitle").value.trim() || "-";
-    const sigHtml = sigDataUrl ? `<img src="${sigDataUrl}" style="max-height:34px;max-width:100px;display:block;margin:0 auto;">` : "";
+    const dtStr = `${dStr} ${tStr}`.trim();
+    const desc = document.getElementById("descInput").value.trim() || "........................................................................................................................\n........................................................................................................................\n........................................................................................................................";
+    const corr = document.getElementById("corrActionInput").value.trim() || "........................................................................................................................\n........................................................................................................................\n........................................................................................................................";
+    const dur = document.getElementById("timeDurationInput").value.trim();
+    const respName = document.getElementById("respName").value.trim();
+    const respTitle = document.getElementById("respTitle").value.trim();
+    const sigImg = sigDataUrl ? `<img src="${sigDataUrl}" alt="التوقيع" style="max-height:28px;max-width:95px;display:block;margin:0 auto;">` : "";
+    const totalPages = 1 + Math.ceil(sitePhotos.length / 2);
 
-    const photosHtml = sitePhotos.length ? `
-      <table class="sw-table">
-        <tr><td class="sw-fill-hdr">صور الموقع المرفقة</td></tr>
-        <tr><td style="text-align:center;">${sitePhotos.map(u => `<img src="${u}" style="max-height:170px;margin:4px;">`).join("")}</td></tr>
-      </table>` : "";
-
-    document.getElementById("officialPagesContainer").innerHTML = `
+    const page1Html = `
       <div class="sw-page">
-        <h3 style="text-align:center;margin:0 0 10px;">أمر إيقاف عمل — STOP WORK ORDER</h3>
-        <table class="sw-table">
-          <tr><td colspan="4" class="sw-fill-hdr">تم إصدار إيقاف العمل بواسطة</td></tr>
-          <tr>
-            <td class="sw-fill-lbl">الاسم</td>
-            <td class="sw-fill-lbl">المسمى الوظيفي</td>
-            <td class="sw-fill-lbl">التوقيع</td>
-            <td class="sw-fill-lbl">التاريخ / الوقت</td>
-          </tr>
-          <tr>
-            <td class="sw-val-cell">${escapeHtml(issuer)}</td>
-            <td class="sw-val-cell">${escapeHtml(title)}</td>
-            <td class="sw-val-cell">${sigHtml}</td>
-            <td class="sw-val-cell">${escapeHtml(dStr)} ${escapeHtml(tStr)}</td>
-          </tr>
-          <tr>
-            <td class="sw-fill-lbl">المقاول</td>
-            <td class="sw-val-cell">${escapeHtml(p.company)}</td>
-            <td class="sw-fill-lbl">الإدارة المشرفة</td>
-            <td class="sw-val-cell">${escapeHtml(sup)}</td>
-          </tr>
-          <tr>
-            <td class="sw-fill-lbl">المشروع</td>
-            <td class="sw-val-cell">${escapeHtml(p.name)}</td>
-            <td class="sw-fill-lbl">موقع العمل</td>
-            <td class="sw-val-cell">${escapeHtml(worksite)}</td>
-          </tr>
-        </table>
+        ${buildBannerHtml()}
 
-        <table class="sw-table">
-          <tr><td class="sw-fill-hdr">وصف المشكلة وأسباب الإيقاف</td></tr>
-          <tr><td class="sw-body-rtl">${escapeHtml(desc)}</td></tr>
-        </table>
+        <div class="sw-band">
+          <div class="sw-side-box">
+            <div class="sw-side-text">HSSE Department<br>إدارة السلامة والصحة المهنية</div>
+          </div>
+          <div class="sw-band-body">
+            <table class="sw-table">
+              <tr><td colspan="4" class="sw-fill-hdr">Report issued by &nbsp; تم إصدار إيقاف العمل بواسطة</td></tr>
+              <tr>
+                <td class="sw-fill-lbl" style="width:41%;">Name / الاسم</td>
+                <td class="sw-fill-lbl" style="width:21%;">Title / المسمى الوظيفي</td>
+                <td class="sw-fill-lbl" style="width:14%;">Sign / التوقيع</td>
+                <td class="sw-fill-lbl" style="width:24%;">Date/Time- الوقت/التاريخ</td>
+              </tr>
+              <tr style="height:32px;">
+                <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(issuer)}</td>
+                <td class="sw-val-cell" style="direction:rtl;font-weight:normal;">${escapeHtml(title)}</td>
+                <td class="sw-val-cell">${sigImg}</td>
+                <td class="sw-val-cell" style="direction:ltr;font-weight:normal;">${escapeHtml(dtStr)}</td>
+              </tr>
+            </table>
 
-        <table class="sw-table">
-          <tr>
-            <td class="sw-fill-hdr" style="width:78%;">الإجراء التصحيحي المطلوب</td>
-            <td class="sw-fill-hdr" style="width:22%;">مدة التنفيذ</td>
-          </tr>
-          <tr>
-            <td class="sw-body-rtl">${escapeHtml(corr)}</td>
-            <td class="sw-val-cell">${escapeHtml(dur)}</td>
-          </tr>
-        </table>
+            <table class="sw-table">
+              <tr><td colspan="4" class="sw-fill-hdr">Project Info &nbsp; بيانات المشروع</td></tr>
+              <tr>
+                <td class="sw-fill-lbl" style="width:20%;">Contractor Name:<br>اسم المقاول</td>
+                <td class="sw-val-cell" style="width:31%;direction:rtl;">${escapeHtml(p.company)}</td>
+                <td class="sw-fill-lbl" style="width:18%;">Supervision:<br>الإدارة المشرفة</td>
+                <td class="sw-val-cell" style="width:31%;direction:rtl;">${escapeHtml(sup)}</td>
+              </tr>
+              <tr>
+                <td class="sw-fill-lbl">Project Name:<br>اسم المشروع</td>
+                <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(p.name)}</td>
+                <td class="sw-fill-lbl">Worksite:<br>موقع العمل</td>
+                <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(worksite)}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
 
-        <table class="sw-table">
-          <tr><td colspan="2" class="sw-fill-hdr">المسؤول عن الإجراء</td></tr>
-          <tr>
-            <td class="sw-fill-lbl">الاسم</td>
-            <td class="sw-fill-lbl">المسمى الوظيفي</td>
-          </tr>
-          <tr>
-            <td class="sw-val-cell">${escapeHtml(respName)}</td>
-            <td class="sw-val-cell">${escapeHtml(respTitle)}</td>
-          </tr>
-        </table>
-        ${photosHtml}
+        <div class="sw-band">
+          <div class="sw-side-box">
+            <div class="sw-side-text">Supervision<br>الإدارة الفنية المشرفة</div>
+          </div>
+          <div class="sw-band-body">
+            <table class="sw-table">
+              <tr><td class="sw-white-hdr">Description &nbsp;&nbsp; وصف المشكلة</td></tr>
+              <tr><td class="sw-body-rtl">${escapeHtml(desc)}</td></tr>
+            </table>
+
+            <table class="sw-table">
+              <tr>
+                <td class="sw-white-hdr" style="width:88%;">Corrective action is &nbsp; الإجراء التصحيحي</td>
+                <td class="sw-white-hdr" style="width:12%;">Time<br>مدة التنفيذ</td>
+              </tr>
+              <tr>
+                <td class="sw-body-rtl">${escapeHtml(corr)}</td>
+                <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(dur)}</td>
+              </tr>
+              <tr><td colspan="2" class="sw-fill-hdr">Responsible Person &nbsp; المسؤول عن الإجراء</td></tr>
+              <tr>
+                <td colspan="2" style="padding:0;border:none;">
+                  <table class="sw-table" style="width:100%;">
+                    <tr>
+                      <td class="sw-fill-lbl" style="width:41%;border-top:none;">Name &nbsp; الاسم</td>
+                      <td class="sw-fill-lbl" style="width:21%;border-top:none;">Title &nbsp; المسمى الوظيفي</td>
+                      <td class="sw-fill-lbl" style="width:13%;border-top:none;">Sign. &nbsp; التوقيع</td>
+                      <td class="sw-fill-lbl" style="width:25%;border-top:none;">Date &nbsp; التاريخ</td>
+                    </tr>
+                    <tr style="height:32px;">
+                      <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(respName)}</td>
+                      <td class="sw-val-cell" style="direction:rtl;font-weight:normal;">${escapeHtml(respTitle)}</td>
+                      <td class="sw-val-cell"></td>
+                      <td class="sw-val-cell"></td>
+                    </tr>
+                    <tr>
+                      <td colspan="4" class="sw-fill-hdr" style="direction:rtl;text-align:center;">سيتم إرسال أمر إيقاف العمل عبر البريد الإلكتروني للمقاول</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sw-band">
+          <div class="sw-side-box">
+            <div class="sw-side-text">HSSE Department<br>إدارة السلامة والصحة المهنية</div>
+          </div>
+          <div class="sw-band-body">
+            <table class="sw-table">
+              <tr><td colspan="4" class="sw-fill-hdr">Report Closing: &nbsp; إغلاق التقرير:</td></tr>
+              <tr>
+                <td colspan="2" style="width:50%;text-align:right;direction:rtl;font-weight:bold;background:#fff;">&#9675; &nbsp; تم معالجة الملاحظة ويمكن استئناف العمل.</td>
+                <td colspan="2" style="width:50%;text-align:left;direction:ltr;font-weight:bold;background:#fff;">&#9675; &nbsp; The issue has been corrected.</td>
+              </tr>
+              <tr>
+                <td colspan="2" class="sw-fill-hdr" style="width:50%;">مختص السلامة والصحة المهنية</td>
+                <td colspan="2" class="sw-fill-hdr" style="width:50%;">Safety Responsible</td>
+              </tr>
+              <tr>
+                <td class="sw-fill-lbl" style="width:41%;">Name &nbsp; الاسم</td>
+                <td class="sw-fill-lbl" style="width:21%;">Title &nbsp; المسمى الوظيفي</td>
+                <td class="sw-fill-lbl" style="width:13%;">Sign. &nbsp; التوقيع</td>
+                <td class="sw-fill-lbl" style="width:25%;">Date/Time- الوقت/التاريخ</td>
+              </tr>
+              <tr style="height:28px;">
+                <td class="sw-val-cell"></td>
+                <td class="sw-val-cell"></td>
+                <td class="sw-val-cell"></td>
+                <td class="sw-val-cell"></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sw-page-footer">
+          <span>${FOOTER_TITLE}</span>
+          <span>1 of ${totalPages}</span>
+        </div>
       </div>`;
 
-    const waMsg = encodeURIComponent(`أمر إيقاف عمل\nالمقاول: ${p.company}\nالمشروع: ${p.name}\nالموقع: ${worksite}\nالتاريخ: ${dStr}\nالوصف:\n${desc}\nالإجراء التصحيحي:\n${corr}\nمُصدر الإيقاف: ${issuer}`);
+    let photoPagesHtml = "";
+    for (let i = 0; i < sitePhotos.length; i += 2) {
+      const pageNum = 2 + Math.floor(i / 2);
+      const topImg = `<img src="${sitePhotos[i]}" alt="صورة الموقع 1">`;
+      const botImg = sitePhotos[i + 1] ? `<img src="${sitePhotos[i + 1]}" alt="صورة الموقع 2">` : "";
+      photoPagesHtml += `
+        <div class="sw-page">
+          ${buildBannerHtml()}
+          <table class="photos-only-table">
+            <tr><td>${topImg}</td></tr>
+            <tr><td>${botImg}</td></tr>
+          </table>
+          <div class="sw-page-footer">
+            <span>${FOOTER_TITLE}</span>
+            <span>${pageNum} of ${totalPages}</span>
+          </div>
+        </div>`;
+    }
+
+    document.getElementById("officialPagesContainer").innerHTML = page1Html + photoPagesHtml;
+
+    const waMsg = encodeURIComponent(`أمر إيقاف عمل\nالمقاول: ${p.company}\nالمشروع: ${p.name}\nالموقع: ${worksite}\nالتاريخ: ${dtStr}\nالوصف:\n${desc}\nالإجراء التصحيحي:\n${corr}\nمُصدر الإيقاف: ${issuer}`);
     document.getElementById("waBtn").href = `https://wa.me/?text=${waMsg}`;
   }
 
@@ -561,12 +698,12 @@
     const p = getSelectedProject();
     const bodyHtml = document.getElementById("officialPagesContainer").innerHTML;
     const fullHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>أمر إيقاف عمل - ${escapeHtml(p.contract)}</title><style>
-      body { font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; margin: 16px; color: #000; background: #fff; }
-      table.sw-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 12px; }
-      table.sw-table td, table.sw-table th { border: 1px solid #000; padding: 6px 8px; }
+      body { font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; margin: 12px; color: #000; background: #fff; }
+      table.sw-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 10px; }
+      table.sw-table td, table.sw-table th { border: 1px solid #000; padding: 4px 6px; }
       .sw-fill-hdr, .sw-fill-lbl { background: #D9E2F3; font-weight: bold; text-align: center; }
       .sw-val-cell { text-align: center; font-weight: bold; }
-      .sw-body-rtl { text-align: right; line-height: 1.55; white-space: pre-wrap; }
+      .sw-body-rtl { text-align: right; line-height: 1.5; white-space: pre-wrap; }
     </style></head><body>${bodyHtml}</body></html>`;
     const blob = new Blob(["\ufeff", fullHtml], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
