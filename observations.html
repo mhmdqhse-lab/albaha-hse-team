@@ -38,6 +38,855 @@
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
 
+  .multi-pick-box {
+    border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 10px;
+    background: #f8fafc; max-height: 230px; overflow-y: auto; margin-bottom: 10px;
+  }
+  .clause-check-row {
+    display: flex; align-items: flex-start; gap: 8px; padding: 5px 4px;
+    border-bottom: 1px dashed #e2e8f0; cursor: pointer; font-size: 14.5px; line-height: 1.35;
+  }
+  .clause-check-row:last-child { border-bottom: none; }
+  .clause-check-row input[type="checkbox"] { width: auto; margin: 3px 0 0; flex-shrink: 0; cursor: pointer; }
+  .selected-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .sel-pill {
+    background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd;
+    border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: bold;
+  }
+
+  .media-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .btn-media {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+    border-radius: 9px; border: 1.5px solid #0077b6; background: #eff6ff;
+    color: #005582; font-size: 14.5px; font-weight: bold; cursor: pointer;
+  }
+  .btn-media.cam { border-color: #0f3d24; background: #eef7f2; color: #0f3d24; }
+  .photo-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; margin-bottom: 8px; }
+  .photo-thumb { position: relative; width: 96px; height: 74px; border-radius: 8px; overflow: hidden; border: 1px solid #94a3b8; background: #fff; }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-thumb button {
+    position: absolute; top: 2px; left: 2px; background: #dc2626; color: #fff;
+    border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; line-height: 1;
+  }
+
+  .sig-pad-wrapper { border: 1.5px dashed #0077b6; border-radius: 10px; background: #fff; margin-bottom: 6px; touch-action: none; }
+  canvas.sig-canvas { width: 100%; height: 70px; display: block; border-radius: 10px; cursor: crosshair; }
+  .btn-small { padding: 6px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 13.5px; font-weight: bold; cursor: pointer; color: #0f172a; margin-bottom: 8px; }
+
+  .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .action-btn {
+    width: 100%; padding: 13px 10px; border: none; border-radius: 12px;
+    font-size: 16px; font-weight: bold; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 6px; text-decoration: none; text-align: center;
+  }
+  .btn-cloud { background: #0f3d24; color: #fff; grid-column: span 2; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
+
+  /* ===== Exact Image-Matched Sheet (PMF-015-HSE-012_03) ===== */
+  .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
+  .pmf-page {
+    width: 210mm; min-height: 297mm; margin: 0 auto 14px auto; background: #ffffff;
+    padding: 9mm 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    color: #000000; direction: ltr; font-family: Calibri, Arial, Tahoma, sans-serif;
+    display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
+  }
+  .pmf-page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+  .pmf-logo-top {
+    display: flex; justify-content: flex-start; align-items: center;
+    margin-bottom: 6px; min-height: 46px;
+  }
+  .pmf-logo-top img {
+    max-height: 46px; width: auto; object-fit: contain; display: block;
+  }
+  .pmf-main-title {
+    text-align: center; font-size: 15px; font-weight: bold; color: #000000;
+    margin: 4px 0 8px; letter-spacing: 0.2px; font-family: Arial, sans-serif;
+  }
+
+  table.pmf-table {
+    width: 100%; border-collapse: collapse; color: #000000; font-size: 11px; margin-bottom: 0;
+    table-layout: fixed; font-family: Arial, Tahoma, sans-serif;
+  }
+  table.pmf-table td, table.pmf-table th {
+    border: 1px solid #000000; padding: 4px 6px; vertical-align: middle; line-height: 1.3; word-wrap: break-word;
+  }
+  .pmf-shade {
+    background-color: #D9E1F2; font-weight: bold; color: #000000; text-align: left;
+  }
+  .pmf-white {
+    background-color: #ffffff; color: #000000; text-align: left; direction: auto;
+  }
+  .pmf-nowrap {
+    white-space: nowrap !important;
+  }
+  .pmf-body-cell {
+    background-color: #ffffff; color: #000000; text-align: left; vertical-align: top !important;
+    white-space: pre-wrap; padding: 5px 7px !important; line-height: 1.4;
+  }
+  .pmf-req-hint {
+    display: block; color: #7f7f7f; font-size: 10px; margin-top: 14px; font-family: Arial, sans-serif;
+  }
+  .pmf-photo-box {
+    border: 1px solid #000000; padding: 8px; margin-top: 8px; text-align: center; background: #ffffff;
+  }
+  .pmf-photo-box img {
+    max-width: 100%; max-height: 105mm; object-fit: contain; display: block; margin: 0 auto;
+  }
+  .pmf-footer {
+    margin-top: auto; padding-top: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; color: #595959; font-family: Arial, sans-serif; direction: ltr;
+  }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f3d24; color: #fff; padding: 10px 20px; border-radius: 30px;
+    font-size: 15px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 9999;
+  }
+  .toast.show { opacity: 1; }
+
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+    .no-print, .toast { display: none !important; }
+    .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #fff !important; overflow: visible !important; }
+    .pmf-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 5mm !important; box-shadow: none !important; }
+    .pmf-shade { background-color: #D9E1F2 !important; }
+    table.pmf-table tr { page-break-inside: avoid; }
+    @page { size: A4 portrait; margin: 7mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <div class="nav-back">
+    <a href="index.html">← العودة للبوابة الرئيسية</a>
+    <a href="archive.html" style="background:#b68d40;">📂 أرشيف التقارير</a>
+  </div>
+
+  <div class="card">
+    <span class="section-title">1. بيانات السجل والمشروع</span>
+
+    <span class="sub-label">تصفية حسب مهندس / مراقب السلامة:</span>
+    <select id="inspectorFilter" onchange="filterProjects()">
+      <option value="all">-- جميع المشاريع (22 مشروعاً) --</option>
+      <optgroup label="مهندسو السلامة">
+        <option value="eng_عثمان عبدالمنعم">م. عثمان عبدالمنعم (نطاق تهامة)</option>
+        <option value="eng_سراقة بانقا">م. سراقة بانقا (نطاق السراة)</option>
+      </optgroup>
+      <optgroup label="مراقبو السلامة - تهامة">
+        <option value="محمد حامد" selected>محمد حامد (ناوان / الأحسبة / يبس)</option>
+        <option value="فارس الزهراني">فارس الزهراني (قلوة / الحجرة / نيرا)</option>
+        <option value="محجوب محمد">محجوب محمد (المخواة)</option>
+        <option value="سعد الزهراني">سعد الزهراني (المخواة)</option>
+      </optgroup>
+      <optgroup label="مراقبو السلامة - السراة">
+        <option value="عبدالعزيز الزهراني">عبدالعزيز الزهراني (المندق / القرى)</option>
+        <option value="عباس مصطفى">عباس مصطفى (العقيق / إيصال)</option>
+        <option value="عبدالله شكاك">عبدالله شكاك (بلجرشي / التوصيلات)</option>
+      </optgroup>
+    </select>
+
+    <span class="sub-label">اختر المشروع / المقاول:</span>
+    <select id="projectSelect" onchange="onProjectChange()"></select>
+
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">Business Unit:</span>
+        <input type="text" id="buInput" value="Al-Baha Business Unit" oninput="renderForm()">
+      </div>
+      <div>
+        <span class="sub-label">Ref:</span>
+        <input type="text" id="refInput" placeholder="Ref" oninput="renderForm()">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">Sup Consultant:</span>
+        <input type="text" id="supConsultantInput" value="Al-Amr Group for Engineering Consultancy" oninput="renderForm()">
+      </div>
+      <div>
+        <span class="sub-label">Observation Location:</span>
+        <input type="text" id="obsLocInput" oninput="renderForm()">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">Observation Date:</span>
+        <input type="date" id="obsDateInput" onchange="renderForm()">
+      </div>
+      <div>
+        <span class="sub-label">Observation Time:</span>
+        <input type="time" id="obsTimeInput" value="09:00" onchange="renderForm()">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-title">2. OBSERVATION: (by supervision consultant)</span>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+      <span class="sub-label" style="margin:0;">لائحة المخالفات (56 بنداً - اختر بند واحد أو أكثر):</span>
+      <button type="button" class="btn-small" style="margin:0;" onclick="clearSelectedClauses()">إلغاء تحديد البنود</button>
+    </div>
+
+    <input type="text" id="clauseSearchInput" placeholder="ابحث برقم البند أو كلمة من اللائحة..." oninput="renderClausesList()">
+    <div id="selectedClausesPills" class="selected-pills"></div>
+    <div id="clausesListBox" class="multi-pick-box"></div>
+
+    <span class="sub-label">Observation description (ملاحظة يدوية أو مجمّعة من البنود المختارة):</span>
+    <textarea id="obsDescInput" rows="4" placeholder="اكتب أو عدّل وصف الملاحظة هنا..." oninput="renderForm()"></textarea>
+
+    <span class="sub-label">Immediate corrective and preventive actions (الإجراء التصحيحي الفوري والوقائي):</span>
+    <textarea id="immActionInput" rows="4" placeholder="اكتب أو عدّل الإجراء التصحيحي الفوري والوقائي هنا..." oninput="renderForm()"></textarea>
+
+    <span class="sub-label">Further corrective and preventive actions (إجراءات تصحيحية ووقائية إضافية):</span>
+    <textarea id="furtherActionInput" rows="3" placeholder="Further corrective and preventive actions..." oninput="renderForm()"></textarea>
+
+    <span class="sub-label">صور الملاحظة (كاميرا / ملف / جهاز):</span>
+    <div class="media-actions">
+      <label class="btn-media cam">
+        📸 التقاط من الكاميرا
+        <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotos(this.files); this.value='';">
+      </label>
+      <label class="btn-media">
+        🖼️ اختيار من الجهاز / الملفات
+        <input type="file" accept="image/*" multiple style="display:none;" onchange="handlePhotos(this.files); this.value='';">
+      </label>
+    </div>
+    <div id="thumbsContainer" class="photo-grid"></div>
+
+    <span class="sub-label">Comp. date (day / month):</span>
+    <div class="grid-2">
+      <input type="text" id="compDayInput" placeholder="DD" maxlength="2" oninput="renderForm()">
+      <input type="text" id="compMonthInput" placeholder="MM" maxlength="2" oninput="renderForm()">
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">Name:</span>
+        <input type="text" id="obsNameInput" value="محمد حامد" oninput="renderForm()">
+      </div>
+      <div>
+        <span class="sub-label">Position:</span>
+        <input type="text" id="obsPosInput" value="HSE Inspector" oninput="renderForm()">
+      </div>
+    </div>
+
+    <span class="sub-label">Signature:</span>
+    <div class="sig-pad-wrapper"><canvas id="sigObs" class="sig-canvas" width="400" height="70"></canvas></div>
+    <button type="button" class="btn-small" onclick="clearSig('obs')">🗑️ Clear Signature</button>
+  </div>
+
+  <div class="card">
+    <span class="section-title">3. CLOSE-OUT REQUEST (by contractor)</span>
+
+    <span class="sub-label">Descriptions and evidence:</span>
+    <textarea id="closeReqDescInput" rows="3" placeholder="Descriptions and evidence..." oninput="renderForm()"></textarea>
+
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">Name:</span>
+        <input type="text" id="closeReqNameInput" placeholder="Name" oninput="renderForm()">
+      </div>
+      <div>
+        <span class="sub-label">Position:</span>
+        <input type="text" id="closeReqPosInput" placeholder="Position" oninput="renderForm()">
+      </div>
+    </div>
+
+    <span class="sub-label">Signature:</span>
+    <div class="sig-pad-wrapper"><canvas id="sigReq" class="sig-canvas" width="400" height="70"></canvas></div>
+    <button type="button" class="btn-small" onclick="clearSig('req')">🗑️ Clear Signature</button>
+  </div>
+
+  <div class="card">
+    <span class="section-title">4. CLOSE-OUT (by supervision consultant)</span>
+
+    <span class="sub-label">Comments (verification performed):</span>
+    <textarea id="closeCommentsInput" rows="3" placeholder="Mention the performed verification..." oninput="renderForm()"></textarea>
+
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">Name:</span>
+        <input type="text" id="closeOutNameInput" placeholder="Name" oninput="renderForm()">
+      </div>
+      <div>
+        <span class="sub-label">Position:</span>
+        <input type="text" id="closeOutPosInput" placeholder="Position" oninput="renderForm()">
+      </div>
+    </div>
+
+    <span class="sub-label">Signature:</span>
+    <div class="sig-pad-wrapper"><canvas id="sigClose" class="sig-canvas" width="400" height="70"></canvas></div>
+    <button type="button" class="btn-small" onclick="clearSig('close')">🗑️ Clear Signature</button>
+  </div>
+
+  <div class="card">
+    <span class="section-title">5. الحفظ والطباعة والمشاركة</span>
+    <div class="export-grid">
+      <button type="button" class="action-btn btn-cloud" onclick="saveObsToCloud(this)">☁️ حفظ في السحابة</button>
+      <button type="button" class="action-btn btn-pdf" onclick="triggerPrint()">📄 طباعة / حفظ PDF</button>
+      <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال واتساب</a>
+      <button type="button" class="action-btn btn-reset" onclick="resetForm()">🔄 نموذج جديد</button>
+    </div>
+  </div>
+</div>
+
+<div class="doc-preview-wrap" id="officialPreview"></div>
+<div id="toast" class="toast">تم التنفيذ بنجاح ✓</div>
+
+<script>
+  const CLOUD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjjXUcuOl3vjFlHkYCNWNivMwleGF0zXVz4tznVDMU1Vlv5AcBVnRSoDl0C--tRRXh/exec";
+  let sigs = { obs: "", req: "", close: "" };
+  let sitePhotos = [];
+  let selectedClauseIndices = [];
+
+  const projects = [
+    { id: 0, sector: "تهامة", company: "شركة منار الوطنية للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بالمناطق المحيطة بخزان ناوان والأحسبة - منطقة الباحة", contract: "141250115", location: "الباحة - المخواة - ناوان والأحسبة", inspector: "محمد حامد" },
+    { id: 1, sector: "تهامة", company: "شركة خزام ناصر الشهراني للمقاولات", name: "مشروع تنفيذ أعمال إنشاء شبكات المياه وخزان بمركز ناوان بمحافظة المخواة", contract: "141240033", location: "الباحة - المخواة - ناوان", inspector: "محمد حامد" },
+    { id: 2, sector: "تهامة", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع يبس)", contract: "141240049", location: "الباحة - المخواة - وادي يبس", inspector: "محمد حامد" },
+    { id: 3, sector: "تهامة", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع قلوة / سقامة / الحجرة)", contract: "141240049", location: "الباحة - قلوة / الحجرة", inspector: "فارس الزهراني" },
+    { id: 4, sector: "تهامة", company: "شركة أصول البناء للتجارة والمقاولات", name: "تنفيذ شبكة الصرف الصحي بمحافظة قلوة المرحلة الأولى بمنطقة الباحة", contract: "141230172", location: "الباحة - قلوة", inspector: "فارس الزهراني" },
+    { id: 5, sector: "تهامة", company: "شركة البكري أحمد حسن آل صعب للمقاولات", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة قلوة المرحلة الثانية", contract: "141240131", location: "الباحة - قلوة", inspector: "فارس الزهراني" },
+    { id: 6, sector: "تهامة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه وخزانات بمركز نيرا بمحافظة المخواة - المرحلة الأولى", contract: "141250290", location: "الباحة - المخواة - مركز نيرا", inspector: "فارس الزهراني" },
+    { id: 7, sector: "تهامة", company: "شركة أصول البناء للتجارة والمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بالمناطق المحيطة بخزان شمال المخواة بمحافظة المخواة", contract: "141250002", location: "الباحة - المخواة", inspector: "محجوب محمد" },
+    { id: 8, sector: "تهامة", company: "شركة بلكس للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بمناطق مختلفة بمحافظة المخواة بمنطقة الباحة", contract: "141250247", location: "الباحة - المخواة", inspector: "محجوب محمد" },
+    { id: 9, sector: "تهامة", company: "شركة إبداع الحياة للمقاولات", name: "تنفيذ شبكات الصرف الصحي في محافظة المخواة - المرحلة الثالثة", contract: "141250179", location: "الباحة - المخواة", inspector: "محجوب محمد" },
+    { id: 10, sector: "تهامة", company: "شركة كويا آند كومبني كونستركشن", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة المخواة المرحلة الثانية بمنطقة الباحة", contract: "141250324", location: "الباحة - المخواة", inspector: "سعد الزهراني" },
+    { id: 11, sector: "السراة", company: "مؤسسة وشنة للتجارة والمقاولات", name: "مشروع تنفيذ محطة معالجة مياه الصرف الصحي بمدينة المندق (المرحلة الأولى) بمنطقة الباحة", contract: "141240076", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
+    { id: 12, sector: "السراة", company: "شركة نبراس المتحدة للمقاولات العامة", name: "تنفيذ أعمال شبكات المياه بمحافظة المندق - المرحلة الأولى", contract: "141240114", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
+    { id: 13, sector: "السراة", company: "شركة القمم الأولى للمقاولات الإنشائية", name: "تنفيذ ملاحظات الاستلام الابتدائي لمشروع تنفيذ شبكة الصرف الصحي بمحافظة المندق وقراها - المرحلة الثانية", contract: "141260127", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
+    { id: 14, sector: "السراة", company: "شركة ركن الفايزية للمقاولات", name: "مشروع تنفيذ ملاحظات الاستلام الابتدائي لاستكمال مناهل المياه وخزان بالمزرع وخزان بالقرى بالباحة", contract: "141260136", location: "الباحة - القرى / المزرع", inspector: "عبدالعزيز الزهراني" },
+    { id: 15, sector: "السراة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي - المرحلة الثالثة - بمحافظة العقيق", contract: "141240138", location: "الباحة - العقيق", inspector: "عباس مصطفى" },
+    { id: 16, sector: "السراة", company: "شركة صرح الحديثة للمقاولات", name: "مشروع استكمال ربط شبكات مياه الصرف الصحي في مواقع متفرقة من محافظات منطقة الباحة (مشروع إيصال)", contract: "141250177", location: "الباحة - مواقع متفرقة", inspector: "عباس مصطفى" },
+    { id: 17, sector: "السراة", company: "شركة صرح الحديثة للمقاولات", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة العقيق بمنطقة الباحة المرحلة الثانية", contract: "141240176", location: "الباحة - العقيق", inspector: "عباس مصطفى" },
+    { id: 18, sector: "السراة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي بمحافظة بلجرشي – المرحلة الثالثة", contract: "141240203", location: "الباحة - بلجرشي", inspector: "عبدالله شكاك" },
+    { id: 19, sector: "السراة", company: "مؤسسة حسن أحمد حسن آل صعب للمقاولات", name: "مشروع استكمال ربط شبكات المياه والخطوط الناقلة وتحسينها في مواقع متفرقة من محافظات منطقة الباحة", contract: "141240199", location: "الباحة - مواقع متفرقة", inspector: "عبدالله شكاك" },
+    { id: 20, sector: "السراة", company: "شركة عزم للاستثمار", name: "مشروع تنفيذ شبكات المياه بمحافظة بلجرشي ومراكزها بمنطقة الباحة – مرحلة أولى", contract: "141250252", location: "الباحة - بلجرشي", inspector: "عبدالله شكاك" },
+    { id: 21, sector: "السراة", company: "شركة الخط الذهبي للمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بمركز بني كبير بمحافظة بلجرشي - مرحلة أولى", contract: "141240081", location: "الباحة - بلجرشي - بني كبير", inspector: "عبدالله شكاك" }
+  ];
+
+  // 56 بنداً من لائحة المخالفات كما هي مع الإجراء التصحيحي لكل بند
+  const violationClauses = [
+    ["البند 1: عدم وجود لوحة تعريفية للمشروع في بداية ونهاية موقع الحفر", "توفير وتركيب لوحة تعريفية واضحة ومطابقة للمواصفات في بداية ونهاية موقع الحفر."],
+    ["البند 2: عدم اكتمال البيانات أو عدم وضوح المعلومات على اللوحة التعريفية للمشروع", "استكمال جميع البيانات والمعلومات المطلوبة على اللوحة التعريفية وتثبيتها بشكل واضح."],
+    ["البند 3: عدم تضمين تصريح الحفر ضمن اللوحة التعريفية في موقع العمل", "إرفاق وتضمين نموذج إذن الحفر المعتمد ضمن اللوحة التعريفية في الموقع."],
+    ["البند 4: عدم إجراء اختبار التربة بطريقة معتمدة قبل أو أثناء أعمال الحفر", "إجراء اختبار التربة بالطريقة الفنية المعتمدة قبل استمرار أعمال الحفر."],
+    ["البند 5: عدم تواجد مسؤول سلامة وصحة مهنية للمقاول في موقع العمل", "تعيين وتواجد مسؤول سلامة وصحة مهنية تابع للمقاول بشكل مستمر في الموقع."],
+    ["البند 6: عدم استيفاء مسؤول السلامة للمؤهلات أو الشهادات أو الخبرات المطلوبة", "توفير مسؤول سلامة مستوفٍ للشهادات والخبرات المعتمدة وفق اشتراطات المشروع."],
+    ["البند 7: عدم وجود نظام إنذار ضوئي (فلاش) على المعدات المتحركة في الموقع", "تركيب وتفعيل الفلاشات التحذيرية الضوئية على جميع المعدات المتحركة."],
+    ["البند 8: استخدام معدات أو آليات غير سليمة أو تشكل خطورة في موقع العمل", "إيقاف المعدات غير السليمة فوراً وإصلاحها أو استبدالها قبل إعادة تشغيلها."],
+    ["البند 9: قرب المواد والمعدات الثقيلة من خندق الحفر بأقل من المسافة الآمنة (1.5 متر)", "إبعاد المواد والمعدات الثقيلة عن حافة الحفرية بمسافة لا تقل عن 1.5 متر."],
+    ["البند 10: وضع نواتج الحفر على مسافة أقل من 1 متر من حافة الحفرية", "نقل نواتج الحفر وإبعادها لمسافة لا تقل عن 1 متر بعيداً عن حافة الحفرية."],
+    ["البند 11: عدم نقل نواتج الحفر بعيداً عن مكان الحفر عند الحاجة", "نقل نواتج الحفر الفائضة إلى المواقع المخصصة بعيداً عن منطقة العمل."],
+    ["البند 12: ترك الحفرية مفتوحة لفترة طويلة دون استمرار العمل", "عدم ترك الحفرية مفتوحة دون عمل والالتزام بتأمينها أو استكمال العمل فوراً."],
+    ["البند 13: عدم ردم الحفرية وإعادة الوضع (السفلتة) إلى ما كان عليه بعد إنهاء العمل", "ردم الحفرية طبقياً وإعادة السفلتة والوضع إلى حالته الأصلية بعد الانتهاء."],
+    ["البند 14: عدم إزالة مخلفات العمل من الموقع بعد الانتهاء منه", "رفع وإزالة كافة مخلفات العمل من الموقع فور الانتهاء من التنفيذ."],
+    ["البند 15: عدم توفير نظام لنزح المياه الجوفية ومنع تجمعها أسفل الحفرية", "توفير وتشغيل نظام نزح المياه الجوفية ومنع تجمع المياه أسفل الحفرية."],
+    ["البند 16: عدم تنفيذ نزح المياه بالطريقة الفنية الصحيحة الموضحة في لائحة الحفريات", "تنفيذ عملية نزح المياه بالطريقة الفنية الصحيحة المحددة في لائحة الحفريات."],
+    ["البند 17: عدم توفر خطة للتعامل مع الحالات الطارئة في موقع العمل", "إعداد وتوفير خطة طوارئ واضحة ومعلنة للعاملين في موقع العمل."],
+    ["البند 18: عدم توفر حقيبة إسعافات أولية في موقع العمل", "توفير حقيبة إسعافات أولية مجهزة ومناسبة في موقع العمل."],
+    ["البند 19: عدم توفير أو تطبيق نظام تدعيم مناسب لجوانب الحفر حسب المواصفات", "توفير وتطبيق نظام تدعيم مناسب لجوانب الحفر وفق المواصفات المعتمدة."],
+    ["البند 20: عدم مطابقة المواد المستخدمة في نظام التدعيم للمواصفات الفنية", "استخدام مواد تدعيم مطابقة للمواصفات الفنية المعتمدة."],
+    ["البند 21: استخدام مواد متهالكة أو غير سليمة في نظام التدعيم", "استبدال المواد المتهالكة بمواد سليمة وبحالة جيدة في نظام التدعيم."],
+    ["البند 22: عدم امتداد سواند الدعم أو صناديق الحماية إلى ارتفاع 30 سم فوق سطح الأرض", "رفع وامتداد سواند الدعم أو صناديق الحماية إلى ارتفاع لا يقل عن 30 سم فوق الأرض."],
+    ["البند 23: وجود تشققات أو بوادر انهيار في جوانب الحفرية", "إيقاف العمل فوراً وتأمين جوانب الحفرية ومعالجة التشققات وبوادر الانهيار."],
+    ["البند 24: مخالفة طريقة التدعيم المستخدمة في الحفرية للمواصفات المعتمدة", "تعديل طريقة التدعيم لتكون مطابقة للمواصفات المعتمدة."],
+    ["البند 25: عدم وجود مخطط للتحكم المروري في موقع العمل", "إعداد وتطبيق مخطط تحكم مروري معتمد لموقع العمل."],
+    ["البند 26: عدم وجود منطقة تحذير مبكر لحركة المرور قبل موقع العمل", "تجهيز منطقة تحذير مبكر واضحة لحركة المرور قبل الموقع."],
+    ["البند 27: عدم وجود حامل راية في موقع العمل عند الحاجة", "توفير حامل راية مؤهل ومجهز في موقع العمل."],
+    ["البند 28: عدم توفر أجهزة إنذار ضوئية (فلاشات دوارة وأسهم مضيئة)", "توفير وتشغيل الفلاشات الدوارة والأسهم المضيئة في الموقع."],
+    ["البند 29: عدم انعكاسية اللوحات التحذيرية والإرشادية أو مخالفتها لدليل التحكم المروري", "توفير لوحات تحذيرية وإرشادية عاكسة مطابقة لدليل التحكم المروري."],
+    ["البند 30: عدم تغطية موقع العمل باللوحات التحذيرية والإرشادية بشكل كافٍ", "زيادة وتوزيع اللوحات التحذيرية والإرشادية لتغطية الموقع بالكامل."],
+    ["البند 31: عدم وجود إضاءة ليلية على موقع الحفرية", "توفير وتشغيل الإضاءة الليلية على موقع الحفرية."],
+    ["البند 32: عدم كفاية وسائل الإضاءة الليلية في موقع الحفرية", "استكمال وتوزيع وسائل الإضاءة الليلية بالعدد الكافي لتغطية الموقع."],
+    ["البند 33: عدم وجود حواجز خرسانية أو شبك بلاستيكي حول الحفرية", "تركيب حواجز خرسانية وشبك بلاستيكي حول كامل محيط الحفرية."],
+    ["البند 34: تهالك الحواجز الخرسانية الموجودة في موقع العمل", "استبدال الحواجز الخرسانية المتهالكة بأخرى سليمة."],
+    ["البند 35: وجود مسافة خطرة بين الحواجز الخرسانية في موقع العمل", "ضبط المسافات بين الحواجز الخرسانية بحيث لا تشكل أي خطورة."],
+    ["البند 36: عدم مطابقة نوعية الشبك البلاستيكي للمواصفات", "توفير شبك بلاستيكي مطابق للمواصفات المعتمدة."],
+    ["البند 37: عدم سلامة أو سوء حالة السياج (الشبك البلاستيكي) حول الموقع", "إصلاح أو استبدال الشبك البلاستيكي التالف وتأمين السياج."],
+    ["البند 38: عدم وضع جسور لعبور السيارات عند الحاجة", "وضع وتثبيت جسور عبور مناسبة لحركة السيارات."],
+    ["البند 39: عدم مطابقة جسور عبور المركبات للمواصفات", "تعديل أو استبدال جسور عبور المركبات لتطابق المواصفات."],
+    ["البند 40: عدم إجراء الفحص والصيانة الدورية للمعدات الثقيلة", "إجراء الفحص والصيانة الدورية للمعدات الثقيلة وتوثيقها."],
+    ["البند 41: عدم تزويد المعدات الثقيلة بوسائل إنذار سمعية وضوئية", "تركيب وتفعيل وسائل الإنذار السمعية والضوئية على المعدات الثقيلة."],
+    ["البند 42: عدم عمل أضواء أو كوابح أو إشارات تحذير المعدات بشكل جيد", "إصلاح وصيانة الأضواء والكوابح وإشارات التحذير فوراً."],
+    ["البند 43: عدم وضع المعدات في مكان آمن عندما لا يتم استخدامها", "إيقاف وتأمين المعدات في مكان آمن ومناسب عند عدم الاستخدام."],
+    ["البند 44: عدم ارتداء العاملين والمشرفين لمهمات الوقاية الشخصية المناسبة للخطر", "إلزام جميع العاملين والمشرفين بارتداء مهمات الوقاية الشخصية الكاملة."],
+    ["البند 45: عدم وجود سلالم للنزول والخروج من الحفرية", "توفير سلالم مناسبة وآمنة للنزول والخروج من الحفرية."],
+    ["البند 46: عدم سلامة السلالم المستخدمة أو عدم مطابقتها للمواصفات", "توفير سلالم آمنة ومطابقة للمواصفات للنزول والصعود."],
+    ["البند 47: تجاوز المسافة الأفقية بين السلالم والعاملين 8 أمتار", "إعادة توزيع السلالم بحيث لا تزيد المسافة الأفقية عن 8 أمتار."],
+    ["البند 48: عدم امتداد السلالم فوق سطح الأرض بما لا يقل عن 1 متر", "تعديل أو استبدال السلالم لتمتد 1 متر على الأقل فوق سطح الأرض."],
+    ["البند 49: عدم توفر ممرات (جسور) لعبور المشاة بعرض لا يقل عن 50 سم", "توفير ممرات لعبور المشاة بعرض لا يقل عن 50 سم."],
+    ["البند 50: عدم مطابقة ممرات المشاة للمواصفات أو عدم تزويدها بدرابزين حماية", "تجهيز ممرات المشاة وفق المواصفات وتزويدها بدرابزين حماية من السقوط."],
+    ["البند 51: عدم امتداد ممرات المشاة بعد الحفرية لمسافة 60 سم في كلا الاتجاهين", "تمديد ممرات المشاة لمسافة 60 سم في كلا الاتجاهين بعد الحفرية."],
+    ["البند 52: عدم كفاية عدد ممرات (جسور) عبور المشاة في الموقع", "زيادة عدد ممرات عبور المشاة لتغطية الموقع بالكامل."],
+    ["البند 53: عدم وجود تصريح عمل ساري أو معتمد قبل بدء النشاط", "استخراج واعتماد تصريح العمل قبل بدء تنفيذ العمل."],
+    ["البند 54: عدم تأمين أو تغطية الفتحات المكشوفة أو المناهل في موقع العمل", "تغطية وتأمين جميع الفتحات المكشوفة والمناهل ووضع علامات تحذيرية."],
+    ["البند 55: سوء الترتيب والنظافة وتراكم المخلفات أو المواد القابلة للاشتعال", "تنظيم الموقع وإزالة المخلفات والمواد القابلة للاشتعال بشكل دوري."],
+    ["البند 56: عدم الالتزام بتعليمات واشتراطات السلامة والصحة المهنية في الموقع", "الالتزام الكامل بتعليمات واشتراطات السلامة وتنفيذ الإجراءات التصحيحية فوراً."]
+  ];
+
+  function esc(s) {
+    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function renderClausesList() {
+    const q = (document.getElementById("clauseSearchInput").value || "").trim().toLowerCase();
+    const box = document.getElementById("clausesListBox");
+    const pills = document.getElementById("selectedClausesPills");
+
+    pills.innerHTML = selectedClauseIndices.length
+      ? selectedClauseIndices.map(idx => `<span class="sel-pill">البند ${idx + 1}</span>`).join("")
+      : `<span style="font-size:13px;color:#64748b;">لم يتم تحديد بنود من القائمة بعد (يمكنك تحديد بند أو أكثر أو الكتابة يدوياً).</span>`;
+
+    const rows = violationClauses
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item, idx }) => !q || String(idx + 1).includes(q) || item[0].toLowerCase().includes(q) || item[1].toLowerCase().includes(q));
+
+    box.innerHTML = rows.map(({ item, idx }) => {
+      const checked = selectedClauseIndices.includes(idx) ? "checked" : "";
+      return `
+        <label class="clause-check-row">
+          <input type="checkbox" ${checked} onchange="toggleClause(${idx}, this.checked)">
+          <span><strong>${esc(item[0])}</strong><br><span style="color:#0f5132;font-size:13px;">الإجراء التصحيحي: ${esc(item[1])}</span></span>
+        </label>`;
+    }).join("");
+  }
+
+  function toggleClause(idx, isChecked) {
+    if (isChecked) {
+      if (!selectedClauseIndices.includes(idx)) selectedClauseIndices.push(idx);
+    } else {
+      selectedClauseIndices = selectedClauseIndices.filter(i => i !== idx);
+    }
+    syncClausesToFields();
+    renderClausesList();
+    renderForm();
+  }
+
+  function clearSelectedClauses() {
+    selectedClauseIndices = [];
+    renderClausesList();
+    renderForm();
+  }
+
+  function syncClausesToFields() {
+    const descs = selectedClauseIndices.map(i => violationClauses[i][0]);
+    const acts = selectedClauseIndices.map(i => violationClauses[i][1]);
+    document.getElementById("obsDescInput").value = descs.join("\n");
+    document.getElementById("immActionInput").value = acts.join("\n");
+  }
+
+  function handlePhotos(files) {
+    Array.from(files || []).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        sitePhotos.push(e.target.result);
+        renderThumbs();
+        renderForm();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderThumbs() {
+    document.getElementById("thumbsContainer").innerHTML = sitePhotos.map((src, i) => `
+      <div class="photo-thumb">
+        <img src="${src}" alt="صورة ${i + 1}">
+        <button type="button" onclick="removePhoto(${i})">×</button>
+      </div>`).join("");
+  }
+
+  function removePhoto(i) {
+    sitePhotos.splice(i, 1);
+    renderThumbs();
+    renderForm();
+  }
+
+  function filterProjects() {
+    const f = document.getElementById("inspectorFilter").value;
+    const sel = document.getElementById("projectSelect");
+    sel.innerHTML = "";
+    let list = projects;
+    if (f === "eng_عثمان عبدالمنعم") list = projects.filter(p => p.sector === "تهامة");
+    else if (f === "eng_سراقة بانقا") list = projects.filter(p => p.sector === "السراة");
+    else if (f !== "all") list = projects.filter(p => p.inspector === f);
+
+    list.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = String(p.id);
+      opt.text = `${p.company} (${p.contract}) - ${p.location}`;
+      sel.appendChild(opt);
+    });
+    if (f && !f.startsWith("eng_") && f !== "all") {
+      document.getElementById("obsNameInput").value = f;
+    }
+    onProjectChange();
+  }
+
+  function getSelectedProject() {
+    const val = parseInt(document.getElementById("projectSelect").value || "0", 10);
+    return projects.find(p => p.id === val) || projects[0];
+  }
+
+  function onProjectChange() {
+    const p = getSelectedProject();
+    document.getElementById("obsLocInput").value = p.location;
+    renderForm();
+  }
+
+  function setupSig(canvasId, key) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = "#0f172a";
+    const pos = e => {
+      const r = canvas.getBoundingClientRect();
+      const t = e.touches && e.touches[0];
+      return { x: ((t ? t.clientX : e.clientX) - r.left) * (canvas.width / r.width), y: ((t ? t.clientY : e.clientY) - r.top) * (canvas.height / r.height) };
+    };
+    canvas.addEventListener("mousedown", e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener("mousemove", e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderForm(); });
+    window.addEventListener("mouseup", () => { drawing = false; });
+    canvas.addEventListener("touchstart", e => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+    canvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderForm(); }, { passive: false });
+    canvas.addEventListener("touchend", () => { drawing = false; });
+  }
+
+  function clearSig(key) {
+    const map = { obs: "sigObs", req: "sigReq", close: "sigClose" };
+    const c = document.getElementById(map[key]);
+    c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    sigs[key] = "";
+    renderForm();
+  }
+
+  function sigImg(key) {
+    return sigs[key] ? `<img src="${sigs[key]}" style="max-height:18px;max-width:75px;display:block;">` : "";
+  }
+
+  function bodyCellContent(val) {
+    if (val) return esc(val);
+    return `<span class="pmf-req-hint">&lt;Add rows as required&gt;</span>`;
+  }
+
+  function renderForm() {
+    const p = getSelectedProject();
+    const bu = document.getElementById("buInput").value.trim();
+    const ref = document.getElementById("refInput").value.trim();
+    const sup = document.getElementById("supConsultantInput").value.trim();
+    const loc = document.getElementById("obsLocInput").value.trim();
+    const dStr = document.getElementById("obsDateInput").value;
+    const tStr = document.getElementById("obsTimeInput").value;
+
+    const desc = document.getElementById("obsDescInput").value.trim();
+    const imm = document.getElementById("immActionInput").value.trim();
+    const fur = document.getElementById("furtherActionInput").value.trim();
+    const dd = document.getElementById("compDayInput").value.trim();
+    const mm = document.getElementById("compMonthInput").value.trim();
+    const obsName = document.getElementById("obsNameInput").value.trim();
+    const obsPos = document.getElementById("obsPosInput").value.trim();
+
+    const reqDesc = document.getElementById("closeReqDescInput").value.trim();
+    const reqName = document.getElementById("closeReqNameInput").value.trim();
+    const reqPos = document.getElementById("closeReqPosInput").value.trim();
+
+    const verif = document.getElementById("closeCommentsInput").value.trim() || "&lt;mention the performed verification&gt;";
+    const closeName = document.getElementById("closeOutNameInput").value.trim();
+    const closePos = document.getElementById("closeOutPosInput").value.trim();
+
+    const compText = `The required date for completing the above mentioned actions is: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${esc(dd)} / &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / 20${esc(mm)}`;
+    const totalPages = 1 + Math.ceil(sitePhotos.length / 2);
+
+    const page1 = `
+      <div class="pmf-page">
+        <div class="pmf-logo-top">
+          <img src="المياه.png" alt="شعار شركة المياه الوطنية">
+        </div>
+        <div class="pmf-main-title">HSE OBSERVATION RECORD</div>
+
+        <table class="pmf-table">
+          <colgroup>
+            <col style="width:18%;">
+            <col style="width:34%;">
+            <col style="width:18%;">
+            <col style="width:30%;">
+          </colgroup>
+          <tr>
+            <td class="pmf-shade">Business Unit</td>
+            <td class="pmf-white">${esc(bu)}</td>
+            <td class="pmf-shade">Ref</td>
+            <td class="pmf-white">${esc(ref)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade">Project</td>
+            <td class="pmf-white">${esc(p.name)}</td>
+            <td class="pmf-shade">Observation Date</td>
+            <td class="pmf-white pmf-nowrap">${esc(dStr)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade">Contractor</td>
+            <td class="pmf-white">${esc(p.company)}</td>
+            <td class="pmf-shade">Observation Time</td>
+            <td class="pmf-white pmf-nowrap">${esc(tStr)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade">Sup Consultant</td>
+            <td class="pmf-white">${esc(sup)}</td>
+            <td class="pmf-shade">Observation Location</td>
+            <td class="pmf-white">${esc(loc)}</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="pmf-shade">OBSERVATION: (by supervision consultant)</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade" style="vertical-align:top !important;">Observation description</td>
+            <td colspan="3" class="pmf-body-cell" style="min-height:92px;">${bodyCellContent(desc)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade" style="vertical-align:top !important;">Immediate corrective and preventive actions</td>
+            <td colspan="3" class="pmf-body-cell" style="min-height:74px;">${bodyCellContent(imm)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade" style="vertical-align:top !important;">Further corrective and preventive actions</td>
+            <td colspan="3" class="pmf-body-cell" style="min-height:74px;">${bodyCellContent(fur)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade">Comp. date</td>
+            <td colspan="3" class="pmf-white">${compText}</td>
+          </tr>
+        </table>
+
+        <table class="pmf-table" style="margin-bottom:4px;">
+          <colgroup>
+            <col style="width:10%;">
+            <col style="width:22%;">
+            <col style="width:10%;">
+            <col style="width:20%;">
+            <col style="width:11%;">
+            <col style="width:13%;">
+            <col style="width:6%;">
+            <col style="width:8%;">
+          </colgroup>
+          <tr>
+            <td class="pmf-shade">Name:</td>
+            <td class="pmf-white">${esc(obsName)}</td>
+            <td class="pmf-shade">Position:</td>
+            <td class="pmf-white">${esc(obsPos)}</td>
+            <td class="pmf-shade">Signature:</td>
+            <td class="pmf-white">${sigImg("obs")}</td>
+            <td class="pmf-shade">Date:</td>
+            <td class="pmf-white pmf-nowrap">${esc(dStr)}</td>
+          </tr>
+          <tr>
+            <td colspan="8" class="pmf-shade">CLOSE-OUT REQUEST (by contractor)</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade" style="vertical-align:top !important;">Descriptions and evidence</td>
+            <td colspan="7" class="pmf-body-cell" style="min-height:76px;">${bodyCellContent(reqDesc)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade">Name:</td>
+            <td class="pmf-white">${esc(reqName)}</td>
+            <td class="pmf-shade">Position:</td>
+            <td class="pmf-white">${esc(reqPos)}</td>
+            <td class="pmf-shade">Signature:</td>
+            <td class="pmf-white">${sigImg("req")}</td>
+            <td class="pmf-shade">Date:</td>
+            <td class="pmf-white pmf-nowrap"></td>
+          </tr>
+          <tr>
+            <td colspan="8" class="pmf-shade">CLOSE-OUT (by supervision consultant)</td>
+          </tr>
+          <tr>
+            <td class="pmf-shade" style="vertical-align:top !important;">Comments:</td>
+            <td colspan="7" class="pmf-body-cell" style="min-height:66px;">After ${verif}, this HSE observation record is closed by the below signature.<span class="pmf-req-hint">&lt;Add rows as required&gt;</span></td>
+          </tr>
+          <tr>
+            <td class="pmf-shade">Name:</td>
+            <td class="pmf-white">${esc(closeName)}</td>
+            <td class="pmf-shade">Position:</td>
+            <td class="pmf-white">${esc(closePos)}</td>
+            <td class="pmf-shade">Signature:</td>
+            <td class="pmf-white">${sigImg("close")}</td>
+            <td class="pmf-shade">Date:</td>
+            <td class="pmf-white pmf-nowrap"></td>
+          </tr>
+        </table>
+
+        <div class="pmf-footer">
+          <span>PMF-015-HSE-012_03 HSE Observation Record</span>
+          <span>1 of ${totalPages}</span>
+        </div>
+      </div>`;
+
+    let extraPhotoPages = "";
+    for (let i = 0; i < sitePhotos.length; i += 2) {
+      const pageNum = 2 + Math.floor(i / 2);
+      const p1 = `<div class="pmf-photo-box"><img src="${sitePhotos[i]}" alt="صورة ${i + 1}"></div>`;
+      const p2 = sitePhotos[i + 1] ? `<div class="pmf-photo-box"><img src="${sitePhotos[i + 1]}" alt="صورة ${i + 2}"></div>` : "";
+      extraPhotoPages += `
+        <div class="pmf-page">
+          <div class="pmf-logo-top">
+            <img src="المياه.png" alt="شعار شركة المياه الوطنية">
+          </div>
+          <div class="pmf-main-title">HSE OBSERVATION RECORD — PHOTOS</div>
+          ${p1}
+          ${p2}
+          <div class="pmf-footer">
+            <span>PMF-015-HSE-012_03 HSE Observation Record</span>
+            <span>${pageNum} of ${totalPages}</span>
+          </div>
+        </div>`;
+    }
+
+    document.getElementById("officialPreview").innerHTML = page1 + extraPhotoPages;
+
+    const waMsg = encodeURIComponent(
+      `HSE OBSERVATION RECORD (PMF-015-HSE-012_03)\nProject: ${p.name}\nContractor: ${p.company}\nLocation: ${loc}\nDate: ${dStr} ${tStr}\nDescription: ${desc || "-"}\nImmediate Actions: ${imm || "-"}\nInspector: ${obsName || "-"}`
+    );
+    document.getElementById("waBtn").href = `https://wa.me/?text=${waMsg}`;
+  }
+
+  function triggerPrint() {
+    renderForm();
+    setTimeout(() => { try { window.print(); } catch (e) {} }, 80);
+  }
+
+  function getActiveSessionMember(fallbackName) {
+    try {
+      const u = JSON.parse(localStorage.getItem("hse_current_user") || "null");
+      if (u && u.name) return u.name;
+    } catch (e) {}
+    return fallbackName || "مراقب سلامة";
+  }
+
+  async function saveObsToCloud(btnEl) {
+    renderForm();
+    const originalText = btnEl ? btnEl.textContent : "";
+    const p = getSelectedProject();
+    const loc = document.getElementById("obsLocInput").value.trim() || p.location;
+    const obsName = document.getElementById("obsNameInput").value.trim();
+    const desc = document.getElementById("obsDescInput").value.trim();
+    const imm = document.getElementById("immActionInput").value.trim();
+    const fur = document.getElementById("furtherActionInput").value.trim();
+
+    const payload = {
+      reportType: "Observations",
+      inspector: getActiveSessionMember(obsName),
+      project: p.name,
+      contractor: p.company,
+      location: loc,
+      visitDate: document.getElementById("obsDateInput").value,
+      summary: `HSE OBSERVATION RECORD (PMF-015-HSE-012_03)\nRef: ${document.getElementById("refInput").value.trim() || "-"}\nDescription:\n${desc || "-"}\n\nImmediate actions:\n${imm || "-"}\n\nFurther actions:\n${fur || "-"}`,
+      photos: sitePhotos
+    };
+
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ جاري الحفظ في السحابة..."; }
+    try {
+      await fetch(CLOUD_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      showToast("تم حفظ سجل الملاحظة والصور في السحابة بنجاح ✓");
+    } catch (err) {
+      showToast("تعذر الحفظ في السحابة: " + err.message);
+    } finally {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText || "☁️ حفظ في السحابة"; }
+    }
+  }
+
+  function resetForm() {
+    selectedClauseIndices = [];
+    document.getElementById("clauseSearchInput").value = "";
+    document.getElementById("refInput").value = "";
+    document.getElementById("obsDescInput").value = "";
+    document.getElementById("immActionInput").value = "";
+    document.getElementById("furtherActionInput").value = "";
+    document.getElementById("compDayInput").value = "";
+    document.getElementById("compMonthInput").value = "";
+    document.getElementById("closeReqDescInput").value = "";
+    document.getElementById("closeReqNameInput").value = "";
+    document.getElementById("closeReqPosInput").value = "";
+    document.getElementById("closeCommentsInput").value = "";
+    document.getElementById("closeOutNameInput").value = "";
+    document.getElementById("closeOutPosInput").value = "";
+    sitePhotos = [];
+    renderThumbs();
+    clearSig("obs");
+    clearSig("req");
+    clearSig("close");
+    renderClausesList();
+    renderForm();
+    showToast("تم تفريغ النموذج ✓");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  const today = new Date();
+  document.getElementById("obsDateInput").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  renderClausesList();
+  setupSig("sigObs", "obs");
+  setupSig("sigReq", "req");
+  setupSig("sigClose", "close");
+  filterProjects();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HSE OBSERVATION RECORD - PMF-015-HSE-012_03</title>
+<style>
+  :root {
+    --alamr-deep: #0f3d24;
+    --alamr-primary: #1a633b;
+    --nwc-blue: #0077b6;
+    --nwc-dark: #005582;
+    --word-shade: #D9E1F2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+  }
+  * { box-sizing: border-box; font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; }
+  body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); padding-bottom: 50px; font-size: 16px; }
+  .nav-back { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .nav-back a { background: var(--alamr-primary); color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: bold; }
+
+  .card {
+    background: var(--card); border-radius: 14px; padding: 15px;
+    margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .section-title {
+    display: block; font-weight: bold; font-size: 18px; color: var(--nwc-dark);
+    margin-bottom: 10px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px;
+  }
+  .sub-label { display: block; font-size: 15px; font-weight: bold; color: #334155; margin-bottom: 4px; }
+  select, input[type="text"], input[type="date"], input[type="time"], textarea {
+    width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1;
+    border-radius: 10px; font-size: 15.5px; background: #fff; color: var(--text);
+    margin-bottom: 10px; outline: none;
+  }
+  textarea { resize: vertical; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
+
   .media-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
   .btn-media {
     display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
