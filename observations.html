@@ -38,6 +38,21 @@
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
 
+  .media-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .btn-media {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+    border-radius: 9px; border: 1.5px solid #0077b6; background: #eff6ff;
+    color: #005582; font-size: 14.5px; font-weight: bold; cursor: pointer;
+  }
+  .btn-media.cam { border-color: #0f3d24; background: #eef7f2; color: #0f3d24; }
+  .photo-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; margin-bottom: 8px; }
+  .photo-thumb { position: relative; width: 96px; height: 74px; border-radius: 8px; overflow: hidden; border: 1px solid #94a3b8; background: #fff; }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-thumb button {
+    position: absolute; top: 2px; left: 2px; background: #dc2626; color: #fff;
+    border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; line-height: 1;
+  }
+
   .sig-pad-wrapper { border: 1.5px dashed #0077b6; border-radius: 10px; background: #fff; margin-bottom: 6px; touch-action: none; }
   canvas.sig-canvas { width: 100%; height: 70px; display: block; border-radius: 10px; cursor: crosshair; }
   .btn-small { padding: 6px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 13.5px; font-weight: bold; cursor: pointer; color: #0f172a; margin-bottom: 8px; }
@@ -53,14 +68,16 @@
   .btn-whatsapp { background: #25D366; color: #fff; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
 
-  /* ===== Official Form Sheet (PMF-015-HSE-012_03) ===== */
+  /* ===== Exact Image-Matched Sheet (PMF-015-HSE-012_03) ===== */
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
   .pmf-page {
-    width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff;
+    width: 210mm; min-height: 297mm; margin: 0 auto 14px auto; background: #ffffff;
     padding: 9mm 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    color: #000000; direction: ltr; font-family: Arial, Tahoma, sans-serif;
+    color: #000000; direction: ltr; font-family: Calibri, Arial, Tahoma, sans-serif;
     display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
   }
+  .pmf-page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
   .pmf-logo-top {
     display: flex; justify-content: flex-start; align-items: center;
     margin-bottom: 6px; min-height: 46px;
@@ -94,7 +111,13 @@
     white-space: pre-wrap; padding: 5px 7px !important; line-height: 1.4;
   }
   .pmf-req-hint {
-    display: block; color: #7f7f7f; font-size: 10px; margin-top: 16px; font-family: Arial, sans-serif;
+    display: block; color: #7f7f7f; font-size: 10px; margin-top: 14px; font-family: Arial, sans-serif;
+  }
+  .pmf-photo-box {
+    border: 1px solid #000000; padding: 8px; margin-top: 8px; text-align: center; background: #ffffff;
+  }
+  .pmf-photo-box img {
+    max-width: 100%; max-height: 105mm; object-fit: contain; display: block; margin: 0 auto;
   }
   .pmf-footer {
     margin-top: auto; padding-top: 10px;
@@ -192,14 +215,30 @@
   <div class="card">
     <span class="section-title">2. OBSERVATION: (by supervision consultant)</span>
 
-    <span class="sub-label">Observation description:</span>
-    <textarea id="obsDescInput" rows="3" placeholder="Observation description..." oninput="renderForm()"></textarea>
+    <span class="sub-label">اختيار بند الملاحظة / المخالفة (52 بنداً مع الإجراء التصحيحي):</span>
+    <select id="violationClauseSelect" onchange="onClauseSelect()"></select>
 
-    <span class="sub-label">Immediate corrective and preventive actions:</span>
-    <textarea id="immActionInput" rows="3" placeholder="Immediate corrective and preventive actions..." oninput="renderForm()"></textarea>
+    <span class="sub-label">Observation description (إدخال يدوي أو معدل):</span>
+    <textarea id="obsDescInput" rows="3" placeholder="اكتب أو عدّل وصف الملاحظة هنا..." oninput="renderForm()"></textarea>
 
-    <span class="sub-label">Further corrective and preventive actions:</span>
+    <span class="sub-label">Immediate corrective and preventive actions (الإجراء التصحيحي الفوري والوقائي):</span>
+    <textarea id="immActionInput" rows="3" placeholder="اكتب أو عدّل الإجراء التصحيحي الفوري والوقائي هنا..." oninput="renderForm()"></textarea>
+
+    <span class="sub-label">Further corrective and preventive actions (إجراءات تصحيحية ووقائية إضافية):</span>
     <textarea id="furtherActionInput" rows="3" placeholder="Further corrective and preventive actions..." oninput="renderForm()"></textarea>
+
+    <span class="sub-label">صور الملاحظة (كاميرا / ملف / جهاز):</span>
+    <div class="media-actions">
+      <label class="btn-media cam">
+        📸 التقاط من الكاميرا
+        <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotos(this.files); this.value='';">
+      </label>
+      <label class="btn-media">
+        🖼️ اختيار من الجهاز / الملفات
+        <input type="file" accept="image/*" multiple style="display:none;" onchange="handlePhotos(this.files); this.value='';">
+      </label>
+    </div>
+    <div id="thumbsContainer" class="photo-grid"></div>
 
     <span class="sub-label">Comp. date (day / month):</span>
     <div class="grid-2">
@@ -284,34 +323,107 @@
 <script>
   const CLOUD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjjXUcuOl3vjFlHkYCNWNivMwleGF0zXVz4tznVDMU1Vlv5AcBVnRSoDl0C--tRRXh/exec";
   let sigs = { obs: "", req: "", close: "" };
+  let sitePhotos = [];
 
-  const projects = [
-    { id: 0, sector: "تهامة", company: "شركة منار الوطنية للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بالمناطق المحيطة بخزان ناوان والأحسبة - منطقة الباحة", contract: "141250115", location: "الباحة - المخواة - ناوان والأحسبة", inspector: "محمد حامد" },
-    { id: 1, sector: "تهامة", company: "شركة خزام ناصر الشهراني للمقاولات", name: "مشروع تنفيذ أعمال إنشاء شبكات المياه وخزان بمركز ناوان بمحافظة المخواة", contract: "141240033", location: "الباحة - المخواة - ناوان", inspector: "محمد حامد" },
-    { id: 2, sector: "تهامة", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع يبس)", contract: "141240049", location: "الباحة - المخواة - وادي يبس", inspector: "محمد حامد" },
-    { id: 3, sector: "تهامة", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع قلوة / سقامة / الحجرة)", contract: "141240049", location: "الباحة - قلوة / الحجرة", inspector: "فارس الزهراني" },
-    { id: 4, sector: "تهامة", company: "شركة أصول البناء للتجارة والمقاولات", name: "تنفيذ شبكة الصرف الصحي بمحافظة قلوة المرحلة الأولى بمنطقة الباحة", contract: "141230172", location: "الباحة - قلوة", inspector: "فارس الزهراني" },
-    { id: 5, sector: "تهامة", company: "شركة البكري أحمد حسن آل صعب للمقاولات", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة قلوة المرحلة الثانية", contract: "141240131", location: "الباحة - قلوة", inspector: "فارس الزهراني" },
-    { id: 6, sector: "تهامة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه وخزانات بمركز نيرا بمحافظة المخواة - المرحلة الأولى", contract: "141250290", location: "الباحة - المخواة - مركز نيرا", inspector: "فارس الزهراني" },
-    { id: 7, sector: "تهامة", company: "شركة أصول البناء للتجارة والمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بالمناطق المحيطة بخزان شمال المخواة بمحافظة المخواة", contract: "141250002", location: "الباحة - المخواة", inspector: "محجوب محمد" },
-    { id: 8, sector: "تهامة", company: "شركة بلكس للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بمناطق مختلفة بمحافظة المخواة بمنطقة الباحة", contract: "141250247", location: "الباحة - المخواة", inspector: "محجوب محمد" },
-    { id: 9, sector: "تهامة", company: "شركة إبداع الحياة للمقاولات", name: "تنفيذ شبكات الصرف الصحي في محافظة المخواة - المرحلة الثالثة", contract: "141250179", location: "الباحة - المخواة", inspector: "محجوب محمد" },
-    { id: 10, sector: "تهامة", company: "شركة كويا آند كومبني كونستركشن", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة المخواة المرحلة الثانية بمنطقة الباحة", contract: "141250324", location: "الباحة - المخواة", inspector: "سعد الزهراني" },
-    { id: 11, sector: "السراة", company: "مؤسسة وشنة للتجارة والمقاولات", name: "مشروع تنفيذ محطة معالجة مياه الصرف الصحي بمدينة المندق (المرحلة الأولى) بمنطقة الباحة", contract: "141240076", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
-    { id: 12, sector: "السراة", company: "شركة نبراس المتحدة للمقاولات العامة", name: "تنفيذ أعمال شبكات المياه بمحافظة المندق - المرحلة الأولى", contract: "141240114", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
-    { id: 13, sector: "السراة", company: "شركة القمم الأولى للمقاولات الإنشائية", name: "تنفيذ ملاحظات الاستلام الابتدائي لمشروع تنفيذ شبكة الصرف الصحي بمحافظة المندق وقراها - المرحلة الثانية", contract: "141260127", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
-    { id: 14, sector: "السراة", company: "شركة ركن الفايزية للمقاولات", name: "مشروع تنفيذ ملاحظات الاستلام الابتدائي لاستكمال مناهل المياه وخزان بالمزرع وخزان بالقرى بالباحة", contract: "141260136", location: "الباحة - القرى / المزرع", inspector: "عبدالعزيز الزهراني" },
-    { id: 15, sector: "السراة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي - المرحلة الثالثة - بمحافظة العقيق", contract: "141240138", location: "الباحة - العقيق", inspector: "عباس مصطفى" },
-    { id: 16, sector: "السراة", company: "شركة صرح الحديثة للمقاولات", name: "مشروع استكمال ربط شبكات مياه الصرف الصحي في مواقع متفرقة من محافظات منطقة الباحة (مشروع إيصال)", contract: "141250177", location: "الباحة - مواقع متفرقة", inspector: "عباس مصطفى" },
-    { id: 17, sector: "السراة", company: "شركة صرح الحديثة للمقاولات", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة العقيق بمنطقة الباحة المرحلة الثانية", contract: "141240176", location: "الباحة - العقيق", inspector: "عباس مصطفى" },
-    { id: 18, sector: "السراة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي بمحافظة بلجرشي – المرحلة الثالثة", contract: "141240203", location: "الباحة - بلجرشي", inspector: "عبدالله شكاك" },
-    { id: 19, sector: "السراة", company: "مؤسسة حسن أحمد حسن آل صعب للمقاولات", name: "مشروع استكمال ربط شبكات المياه والخطوط الناقلة وتحسينها في مواقع متفرقة من محافظات منطقة الباحة", contract: "141240199", location: "الباحة - مواقع متفرقة", inspector: "عبدالله شكاك" },
-    { id: 20, sector: "السراة", company: "شركة عزم للاستثمار", name: "مشروع تنفيذ شبكات المياه بمحافظة بلجرشي ومراكزها بمنطقة الباحة – مرحلة أولى", contract: "141250252", location: "الباحة - بلجرشي", inspector: "عبدالله شكاك" },
-    { id: 21, sector: "السراة", company: "شركة الخط الذهبي للمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بمركز بني كبير بمحافظة بلجرشي - مرحلة أولى", contract: "141240081", location: "الباحة - بلجرشي - بني كبير", inspector: "عبدالله شكاك" }
+  const violationClauses = [
+    ["1. عدم وجود لوحة تعريفية للمشروع في بداية ونهاية موقع الحفر أو نقص بياناتها", "توفير وتركيب لوحة تعريفية مكتملة البيانات ومطابقة للمواصفات في بداية ونهاية موقع الحفر وإدراج تصريح الحفر ضمنها."],
+    ["2. عدم وجود مخطط للتحكم المروري أو نقص اللوحات التحذيرية والإرشادية العاكسة", "إعداد وتطبيق مخطط تحكم مروري معتمد وتوفير لوحات تحذيرية وإرشادية عاكسة كافية ومطابقة لدليل التحكم المروري."],
+    ["3. عدم وجود فلاشات دوارة وأسهم مضيئة أو إنارة ليلية كافية على موقع الحفرية", "تركيب فلاشات تحذيرية دوارة وأسهم مضيئة وتأمين إضاءة ليلية كافية حول كامل موقع الحفرية."],
+    ["4. تهالك الحواجز الخرسانية أو الشبك البلاستيكي أو وجود مسافات خطرة بين الحواجز", "استبدال الحواجز الخرسانية المتهالكة والشبك التالف وضبط المسافات بين الحواجز لتأمين محيط الحفرية بالكامل."],
+    ["5. عدم توفير جسور لعبور المركبات أو ممرات آمنة للمشاة (عرض أقل من 50 سم أو بدون درابزين)", "توفير جسور عبور للمركبات وممرات للمشاة بعرض لا يقل عن 50 سم مزودة بدرابزين حماية وامتداد 60 سم في كل اتجاه."],
+    ["6. عدم توفير نظام تدعيم مناسب لجوانب الحفر أو عدم امتداد التدعيم/الصندوق 30 سم فوق الأرض", "تطبيق نظام تدعيم مناسب لنوع التربة وحالة الجوانب والتأكد من امتداد وسائل التدعيم أو الصندوق 30 سم فوق مستوى سطح الأرض."],
+    ["7. وجود تشققات أو بوادر انهيار في جوانب الحفرية أو عدم إجراء اختبار تربة معتمد", "إخلاء الموقع فوراً من العاملين وإجراء فحص التربة وتدعيم جوانب الحفرية أو عمل ميول آمنة وفق المواصفات."],
+    ["8. قرب نواتج الحفر من حافة الحفرية (أقل من 1 م) أو قرب المعدات الثقيلة (أقل من 1.5 م)", "نقل نواتج الحفر إلى مسافة لا تقل عن 1 متر وإبعاد المعدات والآليات الثقيلة لمسافة لا تقل عن 1.5 متر عن حافة الحفر."],
+    ["9. ترك الحفرية مفتوحة لفترات طويلة دون عمل أو عدم الردم وإعادة السفلتة وإزالة المخلفات", "تسريع وتيرة العمل أو تأمين الحفرية بالكامل والالتزام بالردم وإعادة السفلتة وإزالة مخلفات العمل فور الانتهاء."],
+    ["10. عدم وجود نظام لنزح المياه الجوفية أو تنفيذ النزح بطريقة مخالفة للائحة الحفريات", "توفير وتشغيل مضخات ونظام نزح للمياه الجوفية بالطريقة الفنية الصحيحة ومنع تجمع المياه أسفل الحفرية."],
+    ["11. عدم توفر سلالم آمنة للنزول والخروج أو تجاوز المسافة الأفقية للسلم 8 أمتار أو عدم امتداده 1 م", "توفير سلالم سليمة ومطابقة للمواصفات بحيث لا تتجاوز المسافة الأفقية 8 أمتار ويمتد السلم 1 متر فوق سطح العمل."],
+    ["12. عدم التزام العاملين والمشرفين بارتداء مهمات الوقاية الشخصية (خوذة، حذاء سلامة، سترة عاكسة)", "إلزام جميع العاملين والزوار بارتداء مهمات الوقاية الشخصية الكاملة والمناسبة لطبيعة الخطر في الموقع."],
+    ["13. عدم تواجد مسؤول سلامة وصحة مهنية مؤهل للمقاول في موقع العمل", "تعيين وتواجد مسؤول سلامة مؤهل بشهادات وخبرات معتمدة لمتابعة أعمال الموقع والالتزام باشتراطات السلامة."],
+    ["14. عدم توفر حقيبة إسعافات أولية مكتملة أو عدم وجود خطة طوارئ واضحة ومعلنة بالموقع", "توفير حقيبة إسعافات أولية مجهزة بالكامل ونشر خطة الطوارئ وأرقام الطوارئ بوضوح وتدريب العاملين عليها."],
+    ["15. عدم إجراء الفحص والصيانة الدورية للمعدات الثقيلة أو تعطل الإنذار السمعي والضوئي والفلاش", "إيقاف المعدة المخالفة وإجراء الفحص والصيانة الدورية والتأكد من عمل الإنذار السمعي والضوئي والفلاش والفرامل."],
+    ["16. ترك المعدات والآليات في وضع غير آمن أو في مسارات حركة دون تأمين عند توقف العمل", "إيقاف المعدات في موقع آمن ومستوٍ وخفض أدوات الحفر/الرفع وإغلاق المفاتيح وتأمينها عند التوقف."],
+    ["17. عدم وجود فحص دوري سنوي للأوناش والروافع أو عدم وجود لوحة الحمولة القصوى وسجل الفحص", "تقديم شهادة الفحص الدوري السنوي للأوناش والروافع وتثبيت لوحة الحمولة القصوى والالتزام بحدود التحميل."],
+    ["18. عدم كفاءة مشغل الرافعة أو عدم وجود مؤشر زاوية البوم ونصف قطر الحمل أو عدم سلامة الوايرات", "التأكد من تأهيل المشغل وفحص وايرات الرفع والخطافات وأجهزة القياس والتأشير قبل بدء أي عملية رفع."],
+    ["19. استخدام سلة حمل أفراد غير مفحوصة أو بدون باب مؤمّن وسقف وحبل توجيه (Tag Line)", "منع رفع الأفراد إلا بسلة معتمدة ومفحوصة مزودة بباب مؤمّن ودرابزين وسقف وحبل توجيه واستخدام حزام الأمان."],
+    ["20. عدم تركيب أو تعديل السقالات بواسطة فني مؤهل أو إقامتها على أرضية غير ثابتة", "إقامة وتعديل السقالات بواسطة فنيين مؤهلين على قاعدة ثابتة ومستوية مع تثبيتها بإحكام ومنع الحركة أسفلها."],
+    ["21. عدم وجود درابزين حماية (42 بوصة) أو ألواح حواف (4 بوصة) أو عرض منصة عمل أقل من 24 بوصة", "استكمال درابزين الحماية وألواح منع سقوط المواد وضبط عرض منصة العمل والسقالة وفق المواصفات القياسية."],
+    ["22. عدم فحص حبال وأحزمة السلامة (Safety Harness) أو عدم استخدامها عند العمل على ارتفاعات", "فحص أحزمة وحبال السلامة واستبعاد التالف منها وإلزام العاملين بالربط الآمن عند العمل على ارتفاع."],
+    ["23. استخدام سلالم متهالكة أو درجات مكسورة أو مدهونة أو زلقة أو بدون أرجل مانعة للانزلاق", "استبعاد السلالم التالفة وتوفير سلالم سليمة وخالية من الدهان والزيوت ومزودة بقواعد مانعة للانزلاق."],
+    ["24. عدم تغطية أو تأمين الفتحات الأرضية أو المناهل المكشوفة في موقع العمل", "تغطية الفتحات الأرضية والمناهل فوراً بحواجز أو أغطية قوية ومثبتة ووضع علامات تحذيرية واضحة حولها."],
+    ["25. سوء الترتيب والنظافة العامة وتراكم المخلفات والأنقاض والأخشاب والمواد القابلة للاشتعال", "تنظيف الموقع ورفع المخلفات والأنقاض والمواد القابلة للاشتعال يومياً وتخصيص حاويات لتجميع النفايات."],
+    ["26. إعاقة ممرات المشاة أو مسالك ومخارج الطوارئ أو وجود أقفال تعوق الفتح للخارج", "إزالة جميع العوائق من ممرات المشاة ومسالك ومخارج الطوارئ وضمان سهولة فتح الأبواب للخارج في أي وقت."],
+    ["27. تخزين المواد أو المعدات بشكل عشوائي أو أسفل السلالم أو بالقرب من مخارج الطوارئ", "إعادة تنظيم تخزين المواد في مناطق مخصصة ومنع التخزين العشوائي أو أسفل الأدراج أو قرب مخارج الطوارئ."],
+    ["28. عدم توفر العدد الكافي أو النوع المناسب من طفايات الحريق أو انتهاء صلاحية الفحص الدوري", "توفير طفايات حريق مناسبة وكافية وفي مواقع ظاهرة وسهلة الوصول مع إجراء الفحص الدوري وتحديث البطاقات."],
+    ["29. عدم توفر وسائل الإطفاء أو عدم جاهزية حنفيات وصناديق الحريق ونظام الإنذار المبكر", "صيانة وفحص صناديق وخراطيم وحنفيات الحريق وأنظمة الإنذار بشكل دوري والتأكد من جاهزيتها للتشغيل."],
+    ["30. تخزين المواد والسوائل القابلة للاشتعال في عبوات غير معتمدة أو دون تمييز أو قرب مصادر حرارة", "نقل السوائل والمواد القابلة للاشتعال إلى عبوات معتمدة ووضع ملصقات تعريفية وتخزينها بعيداً عن الحرارة والشرر."],
+    ["31. عدم استخراج تصريح أعمال ساخنة (Hot Permit) أو عدم توفر طفاية حريق ووسائل وقاية أثناء اللحام", "إصدار تصريح الأعمال الساخنة قبل البدء وتوفير طفاية حريق قريبة وحماية الأفراد والمنطقة من الشرر والغازات."],
+    ["32. تخزين أسطوانات الغازات المضغوطة بشكل أفقي أو غير مؤمّن أو عدم فصل الأوكسجين عن الغازات القابلة للاشتعال", "تخزين الأسطوانات رأسياً ومربوطة بسلاسل في مكان جيد التهوية وفصل الأوكسجين عن الغازات القابلة للاشتعال بـ 6 أمتار أو حاجز مقاوم للحريق."],
+    ["33. وجود تسرب أو تلف في منظمات أو خراطيم الغاز أو عدم إغلاق المحابس أو عدم ارتداء واقي العين/الوجه", "إيقاف الاستخدام فوراً وإصلاح أو استبدال المنظمات والخراطيم وإغلاق المحابس وارتداء واقي العين أو الوجه."],
+    ["34. مكشوفية لوحات أو صناديق الكهرباء أو تلف الكابلات والتوصيلات أو عدم وجود تأريض سليم", "إغلاق وتأمين لوحات الكهرباء وإصلاح أو استبدال الكابلات التالفة والتأكد من التأريض وقواطع التسرب الأرضي."],
+    ["35. تشغيل المعدات والأدوات الكهربائية بواسطة أشخاص غير مؤهلين أو عدم تمييز المعدات التالفة", "قصر تشغيل المعدات الكهربائية على الفنيين المختصين ووضع بطاقة (خارج الخدمة / Out of Service) على المعدات المعطلة."],
+    ["36. عدم وجود حواجز حماية على الأجزاء المتحركة أو نقاط الانحشار في الآلات والمعدات", "تركيب وتثبيت حواجز الحماية على الأجزاء الدوارة ونقاط الانحشار والتأكد من جاهزية مفاتيح الإيقاف الطارئة."],
+    ["37. عدم توفر أجهزة كشف الغازات أو أجهزة التهوية (Air Blowers) أو رافعة ثلاثية الأرجل عند العمل في الأماكن المغلقة", "توفير أجهزة فحص الغازات والتهوية القسرية والـ Tripod وتطبيق إجراءات دخول الأماكن المغلقة وتصاريح العمل."],
+    ["38. عدم وجود مياه شرب صالحة ومبردة للعاملين أو عدم توفير مظلات حماية من الشمس والإجهاد الحراري", "توفير مياه شرب باردة ونظيفة ومظلات وأماكن راحة للعاملين وتطبيق إجراءات الوقاية من الإجهاد الحراري."],
+    ["39. عدم التزام المقاول بتقديم أو تحديث خطط السلامة وتقييم المخاطر (RA) وطرق العمل الآمنة (MSRA)", "تقديم واعتماد تقييم المخاطر وطرق العمل الآمنة وتحديثها حسب أنشطة المشروع وتدريب العمال عليها."],
+    ["40. عدم عقد اجتماع السلامة قبل بدء العمل (TBT) أو عدم توثيقه وتسجيل حضور العمال", "عقد اجتماع التوعية اليومي (TBT) قبل بدء العمل وتوضيح مخاطر المهمة وإجراءات التحكم وتوثيق الحضور."],
+    ["41. عدم التزام المقاول بتصاريح العمل المطلوبة قبل تنفيذ الأنشطة عالية الخطورة", "الالتزام باستخراج واعتماد تصاريح العمل اللازمة قبل البدء في الحفر أو العمل على ارتفاع أو الأعمال الساخنة أو الأماكن المغلقة."],
+    ["42. عدم وجود علامات أو حواجز تحذيرية حول مواقع التجارب والاختبارات أو خطوط المياه والصرف", "وضع سياج وعلامات تحذيرية واضحة حول مواقع الاختبارات والخطوط والتأكد من سلامة التوصيلات."],
+    ["43. استخدام عدد يدوية غير مناسبة أو متهالكة أو تخزينها بطريقة غير آمنة", "استبدال العدد اليدوية التالفة بأدوات سليمة ومطابقة للعمل وتخزينها في صناديق مخصصة بعد الانتهاء."],
+    ["44. عدم وجود مسارات واضحة ومخصصة لحركة المشاة داخل الموقع أو تداخل حركة المعدات مع الأفراد", "تحديد وفصل مسارات المشاة عن حركة المعدات والآليات وتنظيم حركة الدخول والخروج في الموقع."],
+    ["45. عدم الالتزام بساعات العمل المسموحة أو اشتراطات العمل الليلي دون تصريح واعتماد مسبق", "الالتزام بالجدول الزمني المعتمد وساعات العمل المسموحة وتوفير إضاءة وتأمين كامل في حال العمل الليلي."],
+    ["46. عدم إزالة مخلفات الحفر أو البناء من الأرصفة والشوارع المجاورة للموقع", "رفع جميع المخلفات والأتربة من الأرصفة والطرق المجاورة وتنظيفها بالكامل لضمان سلامة المارة."],
+    ["47. عدم وجود وسائل اتصال أو خطة إبلاغ واضحة في حال وقوع حادث أو طارئ بالموقع", "تفعيل خطة البلاغ للطوارئ وتوفير أرقام التواصل المباشرة وتدريب فريق الموقع على آلية الإبلاغ السريع."],
+    ["48. عدم وجود حواجز أو أغطية حماية حول الكابلات أو الخراطيم الممددة على الأرض", "تغطية الكابلات والخراطيم الممددة بجسور حماية أو تمريرها بعيداً عن مسارات الحركة لتجنب التعثر أو التلف."],
+    ["49. عدم الالتزام بإجراءات العزل ووضع العلامات (LOTO) أثناء أعمال الصيانة أو الاختبار", "تطبيق إجراءات العزل والقفل ووضع العلامات التحذيرية (LOTO) والتحقق من انعدام الطاقة قبل بدء الصيانة."],
+    ["50. عدم وجود تهوية كافية في مواقع العمل المغلقة أو شبه المغلقة أو ذات الأبخرة والغبار", "تحسين التهوية الطبيعية أو الميكانيكية وتوفير وسائل الحماية التنفسية المناسبة لطبيعة العمل."],
+    ["51. عدم استكمال إغلاق الملاحظات السابقة أو تأخر تنفيذ الإجراءات التصحيحية عن الموعد المحدد", "سرعة استكمال وتوثيق الإجراءات التصحيحية للملاحظات المفتوحة وإرسال طلب الإغلاق مرفقاً بالأدلة والصور."],
+    ["52. ملاحظة سلامة أخرى مرصودة في الموقع (إدخال يدوي)", "اتخاذ الإجراء التصحيحي والوقائي المناسب لإزالة الخطر فوراً وتوثيق المعالجة ورفعها للمراجعة."]
   ];
 
   function esc(s) {
     return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function populateClauses() {
+    const sel = document.getElementById("violationClauseSelect");
+    sel.innerHTML = `<option value="">-- اختر بنداً من قائمة الـ 52 بنداً (أو اكتب يدوياً أدناه) --</option>` +
+      violationClauses.map((c, i) => `<option value="${i}">${esc(c[0])}</option>`).join("");
+  }
+
+  function onClauseSelect() {
+    const idx = document.getElementById("violationClauseSelect").value;
+    if (idx === "") return;
+    const item = violationClauses[parseInt(idx, 10)];
+    if (!item) return;
+    document.getElementById("obsDescInput").value = item[0];
+    document.getElementById("immActionInput").value = item[1];
+    renderForm();
+  }
+
+  function handlePhotos(files) {
+    Array.from(files || []).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        sitePhotos.push(e.target.result);
+        renderThumbs();
+        renderForm();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderThumbs() {
+    document.getElementById("thumbsContainer").innerHTML = sitePhotos.map((src, i) => `
+      <div class="photo-thumb">
+        <img src="${src}" alt="صورة ${i + 1}">
+        <button type="button" onclick="removePhoto(${i})">×</button>
+      </div>`).join("");
+  }
+
+  function removePhoto(i) {
+    sitePhotos.splice(i, 1);
+    renderThumbs();
+    renderForm();
   }
 
   function filterProjects() {
@@ -408,8 +520,9 @@
     const closePos = document.getElementById("closeOutPosInput").value.trim();
 
     const compText = `The required date for completing the above mentioned actions is: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${esc(dd)} / &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / 20${esc(mm)}`;
+    const totalPages = 1 + Math.ceil(sitePhotos.length / 2);
 
-    document.getElementById("officialPreview").innerHTML = `
+    const page1 = `
       <div class="pmf-page">
         <div class="pmf-logo-top">
           <img src="المياه.png" alt="شعار شركة المياه الوطنية">
@@ -527,9 +640,31 @@
 
         <div class="pmf-footer">
           <span>PMF-015-HSE-012_03 HSE Observation Record</span>
-          <span>1 of 1</span>
+          <span>1 of ${totalPages}</span>
         </div>
       </div>`;
+
+    let extraPhotoPages = "";
+    for (let i = 0; i < sitePhotos.length; i += 2) {
+      const pageNum = 2 + Math.floor(i / 2);
+      const p1 = `<div class="pmf-photo-box"><img src="${sitePhotos[i]}" alt="صورة ${i + 1}"></div>`;
+      const p2 = sitePhotos[i + 1] ? `<div class="pmf-photo-box"><img src="${sitePhotos[i + 1]}" alt="صورة ${i + 2}"></div>` : "";
+      extraPhotoPages += `
+        <div class="pmf-page">
+          <div class="pmf-logo-top">
+            <img src="المياه.png" alt="شعار شركة المياه الوطنية">
+          </div>
+          <div class="pmf-main-title">HSE OBSERVATION RECORD — PHOTOS</div>
+          ${p1}
+          ${p2}
+          <div class="pmf-footer">
+            <span>PMF-015-HSE-012_03 HSE Observation Record</span>
+            <span>${pageNum} of ${totalPages}</span>
+          </div>
+        </div>`;
+    }
+
+    document.getElementById("officialPreview").innerHTML = page1 + extraPhotoPages;
 
     const waMsg = encodeURIComponent(
       `HSE OBSERVATION RECORD (PMF-015-HSE-012_03)\nProject: ${p.name}\nContractor: ${p.company}\nLocation: ${loc}\nDate: ${dStr} ${tStr}\nDescription: ${desc || "-"}\nImmediate Actions: ${imm || "-"}\nInspector: ${obsName || "-"}`
@@ -568,7 +703,7 @@
       location: loc,
       visitDate: document.getElementById("obsDateInput").value,
       summary: `HSE OBSERVATION RECORD (PMF-015-HSE-012_03)\nRef: ${document.getElementById("refInput").value.trim() || "-"}\nDescription:\n${desc || "-"}\n\nImmediate actions:\n${imm || "-"}\n\nFurther actions:\n${fur || "-"}`,
-      photos: []
+      photos: sitePhotos
     };
 
     if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ جاري الحفظ في السحابة..."; }
@@ -579,7 +714,7 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      showToast("تم حفظ سجل الملاحظة في السحابة بنجاح ✓");
+      showToast("تم حفظ سجل الملاحظة والصور في السحابة بنجاح ✓");
     } catch (err) {
       showToast("تعذر الحفظ في السحابة: " + err.message);
     } finally {
@@ -588,6 +723,7 @@
   }
 
   function resetForm() {
+    document.getElementById("violationClauseSelect").value = "";
     document.getElementById("refInput").value = "";
     document.getElementById("obsDescInput").value = "";
     document.getElementById("immActionInput").value = "";
@@ -600,6 +736,8 @@
     document.getElementById("closeCommentsInput").value = "";
     document.getElementById("closeOutNameInput").value = "";
     document.getElementById("closeOutPosInput").value = "";
+    sitePhotos = [];
+    renderThumbs();
     clearSig("obs");
     clearSig("req");
     clearSig("close");
@@ -616,6 +754,7 @@
 
   const today = new Date();
   document.getElementById("obsDateInput").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  populateClauses();
   setupSig("sigObs", "obs");
   setupSig("sigReq", "req");
   setupSig("sigClose", "close");
