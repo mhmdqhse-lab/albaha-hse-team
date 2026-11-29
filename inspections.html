@@ -34,14 +34,15 @@
     margin-bottom: 10px; border-bottom: 1.5px solid #e6f4f9; padding-bottom: 6px;
   }
   .sub-label { display: block; font-size: 15px; font-weight: bold; color: #334155; margin-bottom: 4px; }
-  select, input[type="text"], input[type="number"], input[type="date"] {
+  select, input[type="text"], input[type="number"], input[type="date"], input[type="time"] {
     width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1;
     border-radius: 10px; font-size: 15.5px; background: #fff; color: var(--text);
     margin-bottom: 10px; outline: none;
   }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  @media (max-width: 650px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 750px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
   .subsec-banner {
     background: #D9E2F3; color: #000; border: 1px solid #94a3b8; border-radius: 8px;
@@ -198,15 +199,15 @@
     <div class="grid-3">
       <div>
         <span class="sub-label">القطاع (Sector):</span>
-        <input type="text" id="sectorInput" value="الجنوبي" oninput="renderOfficialForm()">
+        <input type="text" id="sectorInput" value="القطاع الجنوبي" oninput="renderOfficialForm()">
       </div>
       <div>
         <span class="sub-label">خدمات المياه / الوحدة (WDS's/CBU's):</span>
-        <input type="text" id="unitInput" value="وحدة أعمال الباحة" oninput="renderOfficialForm()">
+        <input type="text" id="unitInput" value="وحدة اعمال الباحة" oninput="renderOfficialForm()">
       </div>
       <div>
         <span class="sub-label">الجهة المشرفة (Supervision):</span>
-        <input type="text" id="supervisionInput" value="شركة مجموعة العمرو للاستشارات" oninput="renderOfficialForm()">
+        <input type="text" id="supervisionInput" value="شركة مجموعة العمرو للاستشارات الهندسية" oninput="renderOfficialForm()">
       </div>
     </div>
 
@@ -222,6 +223,42 @@
       <div>
         <span class="sub-label">التاريخ (Date):</span>
         <input type="date" id="inspDate" onchange="renderOfficialForm()">
+      </div>
+    </div>
+
+    <div id="excavationExtraFields" style="display:none;margin-top:6px;padding-top:10px;border-top:1px dashed #94a3b8;">
+      <span class="sub-label" style="color:#005582;">بيانات موقع الحفريات والخنادق (Excavation / Trench Details):</span>
+      <div class="grid-3">
+        <div>
+          <span class="sub-label">المدينة (City):</span>
+          <input type="text" id="excCityInput" value="المخواة" oninput="renderOfficialForm()">
+        </div>
+        <div>
+          <span class="sub-label">الحي (District):</span>
+          <input type="text" id="excDistrictInput" placeholder="الحي" oninput="renderOfficialForm()">
+        </div>
+        <div>
+          <span class="sub-label">الشارع (Street):</span>
+          <input type="text" id="excStreetInput" placeholder="الشارع" oninput="renderOfficialForm()">
+        </div>
+      </div>
+      <div class="grid-4">
+        <div>
+          <span class="sub-label">رقم الخط (Line #):</span>
+          <input type="text" id="excLineInput" placeholder="Line #" oninput="renderOfficialForm()">
+        </div>
+        <div>
+          <span class="sub-label">رقم القطاع (Trench #):</span>
+          <input type="text" id="excTrenchNoInput" placeholder="Trench #" oninput="renderOfficialForm()">
+        </div>
+        <div>
+          <span class="sub-label">طول القطاع (Trench Length):</span>
+          <input type="text" id="excLengthInput" placeholder="مثال: 50 م" oninput="renderOfficialForm()">
+        </div>
+        <div>
+          <span class="sub-label">عمق الحفر (Trench Width/Depth):</span>
+          <input type="text" id="excWidthInput" placeholder="مثال: 1.5 م" oninput="renderOfficialForm()">
+        </div>
       </div>
     </div>
   </div>
@@ -259,6 +296,27 @@
         <input type="text" id="siteRespTitle" placeholder="المسمى الوظيفي" oninput="renderOfficialForm()">
         <div class="sig-pad-wrapper"><canvas id="sigResp" class="sig-canvas" width="400" height="85"></canvas></div>
         <button type="button" class="btn-small" onclick="clearSignature('resp')">🗑️ مسح توقيع مسؤول الموقع</button>
+      </div>
+    </div>
+
+    <div id="excavationApprovalsBox" style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #94a3b8;">
+      <span class="sub-label" style="color:#005582;">اعتمادات الحفريات (Contractor PM / Consultant PM / NWC PM):</span>
+      <div class="grid-3">
+        <div>
+          <span class="sub-label">مدير المشروع المقاول:</span>
+          <input type="text" id="excContractorPmName" placeholder="الاسم" oninput="renderOfficialForm()">
+          <input type="text" id="excContractorPmTitle" value="مدير المشروع" oninput="renderOfficialForm()">
+        </div>
+        <div>
+          <span class="sub-label">مدير المشروع الاستشاري:</span>
+          <input type="text" id="excConsultantPmName" placeholder="الاسم" oninput="renderOfficialForm()">
+          <input type="text" id="excConsultantPmTitle" value="مهندس مقيم" oninput="renderOfficialForm()">
+        </div>
+        <div>
+          <span class="sub-label">مدير المشروع NWC:</span>
+          <input type="text" id="excNwcPmName" placeholder="الاسم" oninput="renderOfficialForm()">
+          <input type="text" id="excNwcPmTitle" value="مدير المشروع NWC" oninput="renderOfficialForm()">
+        </div>
       </div>
     </div>
 
@@ -805,6 +863,98 @@
           ]
         }
       ]
+    },
+    {
+      id: "excavation",
+      type: "standard",
+      titleEn: "Excavation / Trenches project Checklist",
+      titleAr: "قائمة التحقق لموقع مشروع حفريات/خنادق",
+      metaMode: "excavation_trench",
+      sections: [
+        {
+          en: "Project Board", ar: "اللوحة التعريفية",
+          items: [
+            ["Is there a project board at the beginning and the end of trench site?", "هل يوجد لوحة للمشروع في بداية ونهاية موقع الحفر؟"],
+            ["Is the project board meet the specifications?", "هل لوحة المشروع مطابقة للمواصفات؟"],
+            ["Is the whole data on the project board?", "هل بيانات اللوحة مكتملة؟"],
+            ["Is the excavation permit included in the project board?", "هل تم تضمين نموذج إذن الحفر للوحة المشروع؟"]
+          ]
+        },
+        {
+          en: "Site safety requirements", ar: "متطلبات سلامة الموقع",
+          items: [
+            ["Is a soil test done in an approved manner?", "هل تم عمل اختبار للتربة بطريقة معتمدة؟"],
+            ["Does the contractor have an occupational safety and health officer on the site?", "هل يتواجد بالموقع مسئول عن السلامة والصحة المهنية تابع للمقاول؟"],
+            ["Is the contractor's safety officer qualified in terms of certificates and experience?", "هل مسئول السلامة التابع للمقاول مؤهل من حيث الشهادات والخبرات؟"],
+            ["Is there a light warning system (flash) in the used equipment on site?", "هل يوجد نظام إنذار ضوئي (فلاش) في المعدات المتحركة بالموقع؟"],
+            ["Are the used equipment and machinery on the site safe?", "هل المعدات والآليات المستخدمة في العمل سليمة ولا تشكل خطورة؟"],
+            ["Are heavy trucks and equipment within a safe distance from the trench at least 1.5 m?", "هل المواد والمعدات الثقيلة على بعد آمن من خندق الحفر لا يقل عن 1.5 م؟"],
+            ["Have the excavation outputs been placed at least 1 meter away from the trench?", "هل تم وضع نواتج الحفر على بعد لا يقل عن 1 متر من الحفرية؟"],
+            ["Are the excavation outputs transported away from the trench?", "هل تم نقل نواتج الحفر بعيداً عن مكان الحفر؟"],
+            ["The excavation left open for a long time without work?", "هل التزم المقاول بعدم ترك الحفرية مفتوحة لمدة طويلة بدون عمل؟"],
+            ["Was the excavation backfilled and the situation re-asphalted?", "هل تم ردم الحفرية وإعادة الوضع (سفلته) إلى ما كان عليه بعد إنهاء العمل؟"],
+            ["Is the work waste removed after completion?", "هل تم إزالة مخلفات العمل بعد الانتهاء منه؟"],
+            ["Was a groundwater dewatering system established to prevent water from gathering under the trench?", "هل تم توفير نظام نزح للمياه الجوفية ومنع تجمعها أسفل الحفرية؟"],
+            ["Is dewatering done by the correct technical way as indicated in the excavation regulations?", "هل يتم نزح المياه بالطريقة الفنية الصحيحة والموضحة بلائحة الحفريات؟"],
+            ["Does the site have an emergency plan?", "هل يتوفر بالموقع خطة للتعامل مع الحالات الطارئة؟"],
+            ["Is there a first aid kit on site?", "هل يوجد بالموقع حقيبة اسعافات أولية؟"]
+          ]
+        },
+        {
+          en: "Shoring System", ar: "نظام التدعيم",
+          items: [
+            ["Is a suitable shoring system for trench sides provided and applied according to specifications?", "هل تم توفير وتطبيق نظام تدعيم مناسب لجوانب الحفر حسب المواصفات؟"],
+            ["Do the materials used in the shoring system meet the specifications?", "هل المواد المستخدمة في نظام التدعيم مطابقة المواصفات؟"],
+            ["Are the materials used in the support system intact and in good condition (non-worn)?", "هل المواد المستخدمة في نظام التدعيم سليمة وبحالة جيدة (غير متهالكة)؟"],
+            ["Do shoring supports or protective boxes extend to a height of 30 cm above the ground?", "هل تمتد سواند الدعم أو صناديق الحماية حتى ارتفاع (30 سم) فوق سطح الأرض؟"],
+            ["Are the trench sides intact and free of cracks and signs of collapse?", "هل جوانب الحفر سليمة وخالية من التشققات وبوادر الانهيار؟"],
+            ["Is the shoring method used in the excavation site according to the specifications?", "هل طريقة التدعيم المستخدمة بموقع الحفرية وفقا المواصفات؟"]
+          ]
+        },
+        {
+          en: "Traffic Control", ar: "وسائل التحكم المروري",
+          items: [
+            ["Is there a traffic control scheme for the work site?", "هل يوجد مخطط للتحكم المروري بموقع العمل؟"],
+            ["Is there an early traffic warning zone?", "هل توجد منطقة تحذير مبكر لحركة المرور؟"],
+            ["Is there a banner holder on the job site?", "هل يوجد حامل راية في موقع العمل؟"],
+            ["Are there light warning (rotating flashes and shining arrows)?", "هل يوجد أجهزة إنذار ضوئية (فلاشات دوارة وأسهم مضيئة)؟"],
+            ["Are the warning and sign boards reflective and in accordance with the traffic control manual?", "هل اللوحات التحذيرية والإرشادية عاكسة ومطابقة لما ورد في دليل التحكم المروري؟"],
+            ["Is the work site been adequately covered with warning signs?", "هل تم تغطية موقع العمل باللوحات التحذيرية والإرشادية بشكل كافي؟"],
+            ["Is there night warning lighting on the site of the excavation?", "هل يوجد إضاءة ليلية على موقع الحفرية؟"],
+            ["Is the excavation site equipped with enough night warning lighting?", "هل موقع الحفرية مجهز بالعدد الكافي من وسائل الإضاءة؟"],
+            ["Are there plastic mesh and concrete barriers around the excavation?", "هل يوجد حواجز خرسانية والشبك البلاستيكي حول الحفرية؟"],
+            ["Are the concrete barriers on the site in good condition (not rickety)?", "هل الحواجز الخرسانية الموجودة بموقع العمل بحالة جيدة (غير متهالكة)؟"],
+            ["Is the distance between concrete barriers at the site not dangerous?", "هل المسافة الموجودة بين الحواجز الخرسانية الموجودة بالموقع لا تشكل خطورة؟"],
+            ["Does the quality of the plastic mesh meet the specifications?", "هل نوعية الشبك البلاستيكي مطابقة للمواصفات؟"],
+            ["Is the plastic mesh in good condition?", "هل السياج (الشبك البلاستيكي) بحالة جيدة؟"],
+            ["Are passages placed for cars to cross?", "هل تم وضع جسور لعبور السيارات؟"],
+            ["Are the passages accommodate to the specifications?", "هل جسور عبور المركبات مطابقة للمواصفات؟"]
+          ]
+        },
+        {
+          en: "Heavy Equipment", ar: "المعدات والآليات الثقيلة",
+          items: [
+            ["Are heavy equipment inspected and maintained?", "هل يتم عمل فحص وصيانة للمعدات الثقيلة؟"],
+            ["Are heavy equipment equipped with audio and visual alarms?", "هل تم تزويد المعدات الثقيلة بوسائل إنذار سمعية وضوئية؟"],
+            ["Do the lights, ballasts and warning signals of the equipment work well?", "هل أضواء وكوابح وإشارات تحذير المعدات تعمل بشكل جيد؟"],
+            ["Is the equipment placed in a safe place when not in use?", "هل توضع المعدات في مكان آمن عندما لا يتم استخدامها؟"]
+          ]
+        },
+        {
+          en: "Protection and safety requirements", ar: "متطلبات الحماية والسلامة",
+          items: [
+            ["Do site staff and supervisors wear personal protective equipment (such as helmet, safety shoes, and reflective vest, etc.) related to site risk?", "هل يرتدي العاملين والمشرفين بالموقع أدوات الحماية الشخصية (مثل خوذة وحذاء السلامة ، بدلة العمل، وستره عاكسة) وغيرها بما يتناسب مع الضرر المحتمل بموقع العمل؟"],
+            ["Are there stairs to go down and out of the excavation?", "هل يوجد سلالم للنزول والخروج من الحفرية؟"],
+            ["Are the stairs used to go down and up safe and accommodate to the specifications?", "هل السلالم المستخدمة في النزول والصعود آمنة ومطابقة للمواصفات؟"],
+            ["Are stairs placed so that the horizontal distance between them and the workers does not exceed 8 meters?", "هل السلالم موضوعة بحيث لا تزيد المسافة الأفقية بينها وبين العاملين عن 8 متر؟"],
+            ["Do stairs extend at least 1 meter above the ground?", "هل تمتد السلالم فوق سطح الأرض بما لا يقل عن 1 متر؟"],
+            ["Are there pedestrian crossings at least 50 cm wide?", "هل يوجد بالموقع ممرات (جسور) لعبور المشاة لا يقل عرض الواحد منها عن 50سم؟"],
+            ["Are the pedestrian crossings accommodate to specifications and equipped with handrails to protect it from falling?", "هل الممرات (الجسور) مطابقة للمواصفات ومزودة بدرابزين للحماية من السقوط؟"],
+            ["Do the pedestrian crossings after the excavation extend 60 cm in both directions?", "هل تمتد الممرات (الجسور) بعد الحفرية لمسافة 60 سم في كلا الاتجاهين؟"],
+            ["Are the pedestrian crossings on site enough?", "هل الممرات (الجسور) بالموقع بالعدد الكافي؟"]
+          ]
+        }
+      ]
     }
   ];
 
@@ -833,6 +983,9 @@
   function onChecklistChange() {
     const f = getActiveForm();
     document.getElementById("activeChecklistTitle").textContent = "2. " + f.titleAr + " (" + f.titleEn + ")";
+    const isExc = f.id === "excavation";
+    document.getElementById("excavationExtraFields").style.display = isExc ? "block" : "none";
+    document.getElementById("excavationApprovalsBox").style.display = isExc ? "block" : "none";
     renderInputControls();
     renderOfficialForm();
   }
@@ -987,6 +1140,49 @@
   }
 
   function buildMetaTableHtml(f, p, sector, unit, sup, site, crew, dStr) {
+    if (f.metaMode === "excavation_trench") {
+      const city = document.getElementById("excCityInput").value.trim();
+      const dist = document.getElementById("excDistrictInput").value.trim();
+      const strt = document.getElementById("excStreetInput").value.trim();
+      const lineNo = document.getElementById("excLineInput").value.trim();
+      const trenchNo = document.getElementById("excTrenchNoInput").value.trim();
+      const tLen = document.getElementById("excLengthInput").value.trim();
+      const tWid = document.getElementById("excWidthInput").value.trim();
+
+      return `
+        <table class="nwc-table">
+          <tr>
+            <td class="nwc-lbl" style="width:18%;">Sector<br>القطاع</td>
+            <td class="nwc-val" style="width:32%;">${esc(sector)}</td>
+            <td class="nwc-lbl" style="width:18%;">WDS’s/ CBU’s<br>خدمات المياه/ الوحدة</td>
+            <td class="nwc-val" style="width:32%;">${esc(unit)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">Project Name<br>اسم المشروع</td>
+            <td class="nwc-val">${esc(p.name)}</td>
+            <td class="nwc-lbl">Supervision<br>الجهة المشرفة</td>
+            <td class="nwc-val">${esc(sup)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">Contractor<br>المقاول</td>
+            <td class="nwc-val">${esc(p.company)}</td>
+            <td class="nwc-lbl">Contract # (PO)<br>رقم العقد</td>
+            <td class="nwc-val" style="direction:ltr;">${esc(p.contract)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">City / المدينة</td>
+            <td class="nwc-val">${esc(city || site)}</td>
+            <td class="nwc-lbl">District / الحي &nbsp;|&nbsp; Street / الشارع</td>
+            <td class="nwc-val">${esc(dist)} | ${esc(strt)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">Line # / رقم الخط &nbsp;|&nbsp; Trench # / رقم القطاع</td>
+            <td class="nwc-val">${esc(lineNo)} | ${esc(trenchNo)}</td>
+            <td class="nwc-lbl">Trench Length / طول القطاع &nbsp;|&nbsp; Trench Width / عمق الحفر</td>
+            <td class="nwc-val">${esc(tLen)} | ${esc(tWid)}</td>
+          </tr>
+        </table>`;
+    }
     if (f.metaMode === "site_operator") {
       return `
         <table class="nwc-table">
@@ -1202,6 +1398,58 @@
       });
       bodyTable = secTables;
 
+      let extraApprovalsHtml = "";
+      if (f.id === "excavation") {
+        const cPmName = document.getElementById("excContractorPmName").value.trim();
+        const cPmTitle = document.getElementById("excContractorPmTitle").value.trim();
+        const sPmName = document.getElementById("excConsultantPmName").value.trim();
+        const sPmTitle = document.getElementById("excConsultantPmTitle").value.trim();
+        const nPmName = document.getElementById("excNwcPmName").value.trim();
+        const nPmTitle = document.getElementById("excNwcPmTitle").value.trim();
+
+        extraApprovalsHtml = `
+          <tr><td colspan="4" class="nwc-hdr">Contractor Project Manager / مدير المشروع المقاول</td></tr>
+          <tr>
+            <td class="nwc-lbl">Name:- &nbsp;&nbsp; الاسم:</td>
+            <td class="nwc-lbl">Title / المسمى الوظيفي</td>
+            <td class="nwc-lbl">Signature / التوقيع</td>
+            <td class="nwc-lbl">Date / التاريخ</td>
+          </tr>
+          <tr style="height:28px;">
+            <td class="nwc-val">${esc(cPmName)}</td>
+            <td class="nwc-val">${esc(cPmTitle)}</td>
+            <td class="nwc-val"></td>
+            <td class="nwc-val" style="direction:ltr;">${esc(dStr)}</td>
+          </tr>
+          <tr><td colspan="4" class="nwc-hdr">Consultant Project Manager / مدير المشروع الاستشاري</td></tr>
+          <tr>
+            <td class="nwc-lbl">Name:- &nbsp;&nbsp; الاسم:</td>
+            <td class="nwc-lbl">Title / المسمى الوظيفي</td>
+            <td class="nwc-lbl">Signature / التوقيع</td>
+            <td class="nwc-lbl">Date / التاريخ</td>
+          </tr>
+          <tr style="height:28px;">
+            <td class="nwc-val">${esc(sPmName)}</td>
+            <td class="nwc-val">${esc(sPmTitle)}</td>
+            <td class="nwc-val"></td>
+            <td class="nwc-val" style="direction:ltr;">${esc(dStr)}</td>
+          </tr>
+          <tr><td colspan="4" class="nwc-hdr">NWC Project Manager / مدير المشروع بالإدارة المختصة</td></tr>
+          <tr>
+            <td class="nwc-lbl">Name:- &nbsp;&nbsp; الاسم:</td>
+            <td class="nwc-lbl">Title / المسمى الوظيفي</td>
+            <td class="nwc-lbl">Signature / التوقيع</td>
+            <td class="nwc-lbl">Date / التاريخ</td>
+          </tr>
+          <tr style="height:28px;">
+            <td class="nwc-val">${esc(nPmName)}</td>
+            <td class="nwc-val">${esc(nPmTitle)}</td>
+            <td class="nwc-val"></td>
+            <td class="nwc-val" style="direction:ltr;">${esc(dStr)}</td>
+          </tr>
+        `;
+      }
+
       sigTable = `
         <table class="nwc-table">
           <tr><td colspan="4" class="nwc-hdr">Inspector / القائم بأعمال التفتيش</td></tr>
@@ -1230,6 +1478,7 @@
             <td class="nwc-val">${respSigImg}</td>
             <td class="nwc-val" style="direction:ltr;">${esc(dStr)}</td>
           </tr>
+          ${extraApprovalsHtml}
         </table>`;
     }
 
