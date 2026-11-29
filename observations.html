@@ -59,63 +59,46 @@
   .btn-whatsapp { background: #25D366; color: #fff; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
 
+  /* ===== Official Word-Aligned Preview (PMF-015-HSE-012_03) ===== */
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
   .pmf-page {
     width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff;
-    padding: 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    padding: 9mm 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     color: #000000; direction: ltr; font-family: Arial, Tahoma, sans-serif;
   }
   .pmf-header-bar {
     display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 2px solid #1f3864; padding-bottom: 6px; margin-bottom: 10px;
+    border-bottom: 1.5px solid #000000; padding-bottom: 6px; margin-bottom: 8px;
   }
   .pmf-doc-title {
-    font-size: 17px; font-weight: bold; color: #1f3864; text-align: left;
-    margin: 0; letter-spacing: 0.3px;
+    font-size: 16px; font-weight: bold; color: #1f3864; text-align: left; margin: 0;
   }
   .pmf-nwc-logo-box {
     display: flex; align-items: center; gap: 8px; direction: rtl; text-align: right;
   }
-  .pmf-nwc-logo-box img {
-    max-height: 40px; width: auto; object-fit: contain;
-  }
+  .pmf-nwc-logo-box img { max-height: 38px; width: auto; object-fit: contain; }
   .pmf-nwc-text {
     font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif;
     font-weight: bold; color: #0077b6; font-size: 14px; line-height: 1.2;
   }
   .pmf-nwc-text span {
-    display: block; font-family: Arial, sans-serif; font-size: 10.5px; color: #005582; direction: ltr;
+    display: block; font-family: Arial, sans-serif; font-size: 10px; color: #005582; direction: ltr;
   }
+
   table.pmf-table {
-    width: 100%; border-collapse: collapse; color: #000000; font-size: 12px; margin-bottom: 10px;
+    width: 100%; border-collapse: collapse; color: #000000; font-size: 11.5px; margin-bottom: 8px;
+    table-layout: fixed;
   }
   table.pmf-table td, table.pmf-table th {
-    border: 1px solid #000000; padding: 5px 7px; vertical-align: middle; line-height: 1.35;
+    border: 1px solid #000000; padding: 4px 6px; vertical-align: middle; line-height: 1.3; word-wrap: break-word;
   }
-  .pmf-meta-lbl {
-    font-weight: bold; background-color: #ffffff; text-align: left; width: 17%; white-space: nowrap;
-  }
-  .pmf-meta-val {
-    background-color: #ffffff; text-align: left; width: 33%; font-weight: normal; direction: auto;
-  }
-  .pmf-sec-hdr {
-    background-color: #d9e2f3; font-weight: bold; text-align: left; font-size: 12.5px; color: #000000;
-  }
-  .pmf-row-lbl {
-    width: 24%; font-weight: bold; text-align: left; vertical-align: top !important; background-color: #ffffff;
-  }
-  .pmf-row-val {
-    width: 76%; text-align: left; vertical-align: top !important; background-color: #ffffff; white-space: pre-wrap; min-height: 44px;
-  }
-  .pmf-comp-line {
-    text-align: left; font-size: 12px; color: #000000; padding: 4px 2px;
-  }
-  .pmf-sign-lbl {
-    font-weight: bold; font-size: 11.5px; text-align: left; background-color: #ffffff;
-  }
-  .pmf-sign-val {
-    font-size: 12px; text-align: left; background-color: #ffffff; min-height: 24px;
-  }
+  .pmf-meta-lbl { font-weight: bold; background-color: #ffffff; text-align: left; }
+  .pmf-meta-val { background-color: #ffffff; text-align: left; direction: auto; }
+  .pmf-sec-hdr { background-color: #d9e2f3; font-weight: bold; text-align: left; font-size: 12px; color: #000000; }
+  .pmf-lbl-col { font-weight: bold; text-align: left; vertical-align: top !important; background-color: #ffffff; }
+  .pmf-val-col { text-align: left; vertical-align: top !important; background-color: #ffffff; white-space: pre-wrap; min-height: 34px; }
+  .pmf-sig-lbl { font-weight: bold; font-size: 11px; text-align: left; background-color: #ffffff; }
+  .pmf-sig-val { font-size: 11.5px; text-align: left; background-color: #ffffff; min-height: 22px; }
 
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -129,10 +112,10 @@
     body { background: #fff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
     .no-print, .toast { display: none !important; }
     .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #fff !important; overflow: visible !important; }
-    .pmf-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 6mm !important; box-shadow: none !important; }
+    .pmf-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 5mm !important; box-shadow: none !important; }
     .pmf-sec-hdr { background-color: #d9e2f3 !important; }
     table.pmf-table tr { page-break-inside: avoid; }
-    @page { size: A4 portrait; margin: 8mm; }
+    @page { size: A4 portrait; margin: 7mm; }
   }
 </style>
 </head>
@@ -220,7 +203,7 @@
     <span class="sub-label">Further corrective and preventive actions:</span>
     <textarea id="furtherActionInput" rows="3" placeholder="Further corrective and preventive actions..." oninput="renderForm()"></textarea>
 
-    <span class="sub-label">Comp. date (day / month / year):</span>
+    <span class="sub-label">Comp. date (day / month):</span>
     <div class="grid-2">
       <input type="text" id="compDayInput" placeholder="DD" maxlength="2" oninput="renderForm()">
       <input type="text" id="compMonthInput" placeholder="MM" maxlength="2" oninput="renderForm()">
@@ -393,7 +376,7 @@
   }
 
   function sigImg(key) {
-    return sigs[key] ? `<img src="${sigs[key]}" style="max-height:22px;max-width:90px;display:block;">` : "";
+    return sigs[key] ? `<img src="${sigs[key]}" style="max-height:20px;max-width:85px;display:block;">` : "";
   }
 
   function renderForm() {
@@ -438,6 +421,12 @@
         </div>
 
         <table class="pmf-table">
+          <colgroup>
+            <col style="width:17%;">
+            <col style="width:33%;">
+            <col style="width:18%;">
+            <col style="width:32%;">
+          </colgroup>
           <tr>
             <td class="pmf-meta-lbl">Business Unit</td>
             <td class="pmf-meta-val">${esc(bu)}</td>
@@ -465,90 +454,92 @@
         </table>
 
         <table class="pmf-table">
-          <tr><td colspan="2" class="pmf-sec-hdr">OBSERVATION: (by supervision consultant)</td></tr>
+          <colgroup>
+            <col style="width:24%;">
+            <col style="width:26%;">
+            <col style="width:25%;">
+            <col style="width:25%;">
+          </colgroup>
+          <tr><td colspan="4" class="pmf-sec-hdr">OBSERVATION: (by supervision consultant)</td></tr>
           <tr>
-            <td class="pmf-row-lbl">Observation description</td>
-            <td class="pmf-row-val">${esc(desc)}</td>
+            <td class="pmf-lbl-col">Observation description</td>
+            <td colspan="3" class="pmf-val-col">${esc(desc)}</td>
           </tr>
           <tr>
-            <td class="pmf-row-lbl">Immediate corrective and preventive actions</td>
-            <td class="pmf-row-val">${esc(imm)}</td>
+            <td class="pmf-lbl-col">Immediate corrective and preventive actions</td>
+            <td colspan="3" class="pmf-val-col">${esc(imm)}</td>
           </tr>
           <tr>
-            <td class="pmf-row-lbl">Further corrective and preventive actions</td>
-            <td class="pmf-row-val">${esc(fur)}</td>
+            <td class="pmf-lbl-col">Further corrective and preventive actions</td>
+            <td colspan="3" class="pmf-val-col">${esc(fur)}</td>
           </tr>
           <tr>
-            <td class="pmf-row-lbl">Comp. date</td>
-            <td class="pmf-row-val" style="min-height:auto;">
-              <div class="pmf-comp-line">${compText}</div>
-              <table class="pmf-table" style="margin:6px 0 0;">
-                <tr>
-                  <td class="pmf-sign-lbl" style="width:25%;">Name:</td>
-                  <td class="pmf-sign-val" style="width:25%;">${esc(obsName)}</td>
-                  <td class="pmf-sign-lbl" style="width:25%;">Position:</td>
-                  <td class="pmf-sign-val" style="width:25%;">${esc(obsPos)}</td>
-                </tr>
-                <tr>
-                  <td class="pmf-sign-lbl">Signature:</td>
-                  <td class="pmf-sign-val">${sigImg("obs")}</td>
-                  <td class="pmf-sign-lbl">Date:</td>
-                  <td class="pmf-sign-val">${esc(dStr)}</td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
-
-        <table class="pmf-table">
-          <tr><td colspan="2" class="pmf-sec-hdr">CLOSE-OUT REQUEST (by contractor)</td></tr>
-          <tr>
-            <td class="pmf-row-lbl">Descriptions and evidence</td>
-            <td class="pmf-row-val">${esc(reqDesc)}</td>
+            <td class="pmf-lbl-col">Comp. date</td>
+            <td colspan="3" class="pmf-val-col" style="min-height:24px;">${compText}</td>
           </tr>
           <tr>
-            <td colspan="2" style="padding:4px 6px;">
-              <table class="pmf-table" style="margin:0;">
-                <tr>
-                  <td class="pmf-sign-lbl" style="width:25%;">Name:</td>
-                  <td class="pmf-sign-val" style="width:25%;">${esc(reqName)}</td>
-                  <td class="pmf-sign-lbl" style="width:25%;">Position:</td>
-                  <td class="pmf-sign-val" style="width:25%;">${esc(reqPos)}</td>
-                </tr>
-                <tr>
-                  <td class="pmf-sign-lbl">Signature:</td>
-                  <td class="pmf-sign-val">${sigImg("req")}</td>
-                  <td class="pmf-sign-lbl">Date:</td>
-                  <td class="pmf-sign-val"></td>
-                </tr>
-              </table>
-            </td>
+            <td class="pmf-sig-lbl">Name:</td>
+            <td class="pmf-sig-val">${esc(obsName)}</td>
+            <td class="pmf-sig-lbl">Position:</td>
+            <td class="pmf-sig-val">${esc(obsPos)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-sig-lbl">Signature:</td>
+            <td class="pmf-sig-val">${sigImg("obs")}</td>
+            <td class="pmf-sig-lbl">Date:</td>
+            <td class="pmf-sig-val">${esc(dStr)}</td>
           </tr>
         </table>
 
         <table class="pmf-table">
-          <tr><td colspan="2" class="pmf-sec-hdr">CLOSE-OUT (by supervision consultant)</td></tr>
+          <colgroup>
+            <col style="width:24%;">
+            <col style="width:26%;">
+            <col style="width:25%;">
+            <col style="width:25%;">
+          </colgroup>
+          <tr><td colspan="4" class="pmf-sec-hdr">CLOSE-OUT REQUEST (by contractor)</td></tr>
           <tr>
-            <td class="pmf-row-lbl">Comments:</td>
-            <td class="pmf-row-val">${closeCommentText}</td>
+            <td class="pmf-lbl-col">Descriptions and evidence</td>
+            <td colspan="3" class="pmf-val-col">${esc(reqDesc)}</td>
           </tr>
           <tr>
-            <td colspan="2" style="padding:4px 6px;">
-              <table class="pmf-table" style="margin:0;">
-                <tr>
-                  <td class="pmf-sign-lbl" style="width:25%;">Name:</td>
-                  <td class="pmf-sign-val" style="width:25%;">${esc(closeName)}</td>
-                  <td class="pmf-sign-lbl" style="width:25%;">Position:</td>
-                  <td class="pmf-sign-val" style="width:25%;">${esc(closePos)}</td>
-                </tr>
-                <tr>
-                  <td class="pmf-sign-lbl">Signature:</td>
-                  <td class="pmf-sign-val">${sigImg("close")}</td>
-                  <td class="pmf-sign-lbl">Date:</td>
-                  <td class="pmf-sign-val"></td>
-                </tr>
-              </table>
-            </td>
+            <td class="pmf-sig-lbl">Name:</td>
+            <td class="pmf-sig-val">${esc(reqName)}</td>
+            <td class="pmf-sig-lbl">Position:</td>
+            <td class="pmf-sig-val">${esc(reqPos)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-sig-lbl">Signature:</td>
+            <td class="pmf-sig-val">${sigImg("req")}</td>
+            <td class="pmf-sig-lbl">Date:</td>
+            <td class="pmf-sig-val"></td>
+          </tr>
+        </table>
+
+        <table class="pmf-table">
+          <colgroup>
+            <col style="width:24%;">
+            <col style="width:26%;">
+            <col style="width:25%;">
+            <col style="width:25%;">
+          </colgroup>
+          <tr><td colspan="4" class="pmf-sec-hdr">CLOSE-OUT (by supervision consultant)</td></tr>
+          <tr>
+            <td class="pmf-lbl-col">Comments:</td>
+            <td colspan="3" class="pmf-val-col">${closeCommentText}</td>
+          </tr>
+          <tr>
+            <td class="pmf-sig-lbl">Name:</td>
+            <td class="pmf-sig-val">${esc(closeName)}</td>
+            <td class="pmf-sig-lbl">Position:</td>
+            <td class="pmf-sig-val">${esc(closePos)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-sig-lbl">Signature:</td>
+            <td class="pmf-sig-val">${sigImg("close")}</td>
+            <td class="pmf-sig-lbl">Date:</td>
+            <td class="pmf-sig-val"></td>
           </tr>
         </table>
       </div>`;
