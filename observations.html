@@ -10,6 +10,7 @@
     --alamr-primary: #1a633b;
     --nwc-blue: #0077b6;
     --nwc-dark: #005582;
+    --word-shade: #D9E1F2;
     --bg: #f1f5f9;
     --card: #ffffff;
     --text: #0f172a;
@@ -38,7 +39,7 @@
   @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
 
   .sig-pad-wrapper { border: 1.5px dashed #0077b6; border-radius: 10px; background: #fff; margin-bottom: 6px; touch-action: none; }
-  canvas.sig-canvas { width: 100%; height: 75px; display: block; border-radius: 10px; cursor: crosshair; }
+  canvas.sig-canvas { width: 100%; height: 70px; display: block; border-radius: 10px; cursor: crosshair; }
   .btn-small { padding: 6px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 13.5px; font-weight: bold; cursor: pointer; color: #0f172a; margin-bottom: 8px; }
 
   .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
@@ -52,29 +53,27 @@
   .btn-whatsapp { background: #25D366; color: #fff; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
 
-  /* ===== Official Form Sheet (PMF-015-HSE-012_03) ===== */
+  /* ===== Word-Matched Sheet (Blue, Accent 1, Lighter 80% = #D9E1F2) ===== */
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
   .pmf-page {
     width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff;
-    padding: 9mm 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    color: #000000; direction: ltr; font-family: Arial, Tahoma, sans-serif;
+    padding: 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    color: #000000; direction: ltr; font-family: Calibri, Arial, Tahoma, sans-serif;
   }
-  .pmf-header-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 6px; margin-bottom: 6px; min-height: 46px;
+  .pmf-top-logo-row {
+    display: flex; justify-content: flex-end; align-items: center;
+    margin-bottom: 4px; min-height: 44px;
+  }
+  .pmf-top-logo-row img {
+    max-height: 44px; width: auto; object-fit: contain; display: block;
   }
   .pmf-doc-title {
-    font-size: 16px; font-weight: bold; color: #1f3864; text-align: left; margin: 0;
-  }
-  .pmf-logo-wrap {
-    display: flex; align-items: center; justify-content: flex-end;
-  }
-  .pmf-logo-wrap img {
-    max-height: 44px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;
+    font-size: 15px; font-weight: bold; color: #000000; text-align: left;
+    margin: 0 0 6px;
   }
 
   table.pmf-table {
-    width: 100%; border-collapse: collapse; color: #000000; font-size: 11.5px; margin-bottom: 8px;
+    width: 100%; border-collapse: collapse; color: #000000; font-size: 11px; margin-bottom: 8px;
     table-layout: fixed;
   }
   table.pmf-table td, table.pmf-table th {
@@ -82,11 +81,21 @@
   }
   .pmf-meta-lbl { font-weight: bold; background-color: #ffffff; text-align: left; }
   .pmf-meta-val { background-color: #ffffff; text-align: left; direction: auto; }
-  .pmf-sec-hdr { background-color: #d9e2f3; font-weight: bold; text-align: left; font-size: 12px; color: #000000; }
-  .pmf-lbl-col { font-weight: bold; text-align: left; vertical-align: top !important; background-color: #ffffff; }
-  .pmf-val-col { text-align: left; vertical-align: top !important; background-color: #ffffff; white-space: pre-wrap; min-height: 34px; }
-  .pmf-sig-lbl { font-weight: bold; font-size: 11px; text-align: left; background-color: #ffffff; }
-  .pmf-sig-val { font-size: 11.5px; text-align: left; background-color: #ffffff; min-height: 22px; }
+  .pmf-sec-hdr {
+    background-color: #D9E1F2; font-weight: bold; text-align: left; font-size: 11.5px; color: #000000;
+  }
+  .pmf-lbl-shaded {
+    background-color: #D9E1F2; font-weight: bold; text-align: left; vertical-align: top !important; color: #000000;
+  }
+  .pmf-val-white {
+    background-color: #ffffff; text-align: left; vertical-align: top !important; white-space: pre-wrap; min-height: 36px;
+  }
+  .pmf-sig-lbl {
+    background-color: #ffffff; font-weight: bold; font-size: 10.5px; text-align: left;
+  }
+  .pmf-sig-val {
+    background-color: #ffffff; font-size: 11px; text-align: left; min-height: 22px; direction: auto;
+  }
 
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -101,7 +110,7 @@
     .no-print, .toast { display: none !important; }
     .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #fff !important; overflow: visible !important; }
     .pmf-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 5mm !important; box-shadow: none !important; }
-    .pmf-sec-hdr { background-color: #d9e2f3 !important; }
+    .pmf-sec-hdr, .pmf-lbl-shaded { background-color: #D9E1F2 !important; }
     table.pmf-table tr { page-break-inside: avoid; }
     @page { size: A4 portrait; margin: 7mm; }
   }
@@ -205,7 +214,7 @@
     </div>
 
     <span class="sub-label">Signature:</span>
-    <div class="sig-pad-wrapper"><canvas id="sigObs" class="sig-canvas" width="400" height="75"></canvas></div>
+    <div class="sig-pad-wrapper"><canvas id="sigObs" class="sig-canvas" width="400" height="70"></canvas></div>
     <button type="button" class="btn-small" onclick="clearSig('obs')">🗑️ Clear Signature</button>
   </div>
 
@@ -227,7 +236,7 @@
     </div>
 
     <span class="sub-label">Signature:</span>
-    <div class="sig-pad-wrapper"><canvas id="sigReq" class="sig-canvas" width="400" height="75"></canvas></div>
+    <div class="sig-pad-wrapper"><canvas id="sigReq" class="sig-canvas" width="400" height="70"></canvas></div>
     <button type="button" class="btn-small" onclick="clearSig('req')">🗑️ Clear Signature</button>
   </div>
 
@@ -249,7 +258,7 @@
     </div>
 
     <span class="sub-label">Signature:</span>
-    <div class="sig-pad-wrapper"><canvas id="sigClose" class="sig-canvas" width="400" height="75"></canvas></div>
+    <div class="sig-pad-wrapper"><canvas id="sigClose" class="sig-canvas" width="400" height="70"></canvas></div>
     <button type="button" class="btn-small" onclick="clearSig('close')">🗑️ Clear Signature</button>
   </div>
 
@@ -360,7 +369,7 @@
   }
 
   function sigImg(key) {
-    return sigs[key] ? `<img src="${sigs[key]}" style="max-height:20px;max-width:85px;display:block;">` : "";
+    return sigs[key] ? `<img src="${sigs[key]}" style="max-height:19px;max-width:85px;display:block;">` : "";
   }
 
   function renderForm() {
@@ -388,17 +397,15 @@
     const closeName = document.getElementById("closeOutNameInput").value.trim();
     const closePos = document.getElementById("closeOutPosInput").value.trim();
 
-    const compText = `The required date for completing the above mentioned actions is: ${esc(dd)} / ${esc(mm)} / 20`;
+    const compText = `The required date for completing the above mentioned actions is: &nbsp;&nbsp;&nbsp;&nbsp; ${esc(dd)} / ${esc(mm)} / 20`;
     const closeCommentText = `After ${verif}, this HSE observation record is closed by the below signature.`;
 
     document.getElementById("officialPreview").innerHTML = `
       <div class="pmf-page">
-        <div class="pmf-header-bar">
-          <div class="pmf-doc-title">HSE OBSERVATION RECORD</div>
-          <div class="pmf-logo-wrap">
-            <img src="المياه.png" alt="شركة المياه الوطنية">
-          </div>
+        <div class="pmf-top-logo-row">
+          <img src="المياه.png" alt="شعار شركة المياه الوطنية">
         </div>
+        <div class="pmf-doc-title">HSE OBSERVATION RECORD</div>
 
         <table class="pmf-table">
           <colgroup>
@@ -435,91 +442,97 @@
 
         <table class="pmf-table">
           <colgroup>
-            <col style="width:24%;">
-            <col style="width:26%;">
-            <col style="width:25%;">
-            <col style="width:25%;">
+            <col style="width:20%;">
+            <col style="width:16%;">
+            <col style="width:16%;">
+            <col style="width:18%;">
+            <col style="width:16%;">
+            <col style="width:14%;">
           </colgroup>
-          <tr><td colspan="4" class="pmf-sec-hdr">OBSERVATION: (by supervision consultant)</td></tr>
+          <tr><td colspan="6" class="pmf-sec-hdr">OBSERVATION: (by supervision consultant)</td></tr>
           <tr>
-            <td class="pmf-lbl-col">Observation description</td>
-            <td colspan="3" class="pmf-val-col">${esc(desc)}</td>
+            <td class="pmf-lbl-shaded">Observation description</td>
+            <td colspan="5" class="pmf-val-white">${esc(desc)}</td>
           </tr>
           <tr>
-            <td class="pmf-lbl-col">Immediate corrective and preventive actions</td>
-            <td colspan="3" class="pmf-val-col">${esc(imm)}</td>
+            <td class="pmf-lbl-shaded">Immediate corrective and preventive actions</td>
+            <td colspan="5" class="pmf-val-white">${esc(imm)}</td>
           </tr>
           <tr>
-            <td class="pmf-lbl-col">Further corrective and preventive actions</td>
-            <td colspan="3" class="pmf-val-col">${esc(fur)}</td>
+            <td class="pmf-lbl-shaded">Further corrective and preventive actions</td>
+            <td colspan="5" class="pmf-val-white">${esc(fur)}</td>
           </tr>
           <tr>
-            <td class="pmf-lbl-col">Comp. date</td>
-            <td colspan="3" class="pmf-val-col" style="min-height:24px;">${compText}</td>
+            <td class="pmf-lbl-shaded" style="vertical-align:middle !important;">Comp. date</td>
+            <td colspan="5" class="pmf-val-white" style="min-height:24px;vertical-align:middle !important;">${compText}</td>
           </tr>
           <tr>
             <td class="pmf-sig-lbl">Name:</td>
             <td class="pmf-sig-val">${esc(obsName)}</td>
             <td class="pmf-sig-lbl">Position:</td>
             <td class="pmf-sig-val">${esc(obsPos)}</td>
-          </tr>
-          <tr>
             <td class="pmf-sig-lbl">Signature:</td>
             <td class="pmf-sig-val">${sigImg("obs")}</td>
+          </tr>
+          <tr>
             <td class="pmf-sig-lbl">Date:</td>
-            <td class="pmf-sig-val">${esc(dStr)}</td>
+            <td colspan="5" class="pmf-sig-val">${esc(dStr)}</td>
           </tr>
         </table>
 
         <table class="pmf-table">
           <colgroup>
-            <col style="width:24%;">
-            <col style="width:26%;">
-            <col style="width:25%;">
-            <col style="width:25%;">
+            <col style="width:20%;">
+            <col style="width:16%;">
+            <col style="width:16%;">
+            <col style="width:18%;">
+            <col style="width:16%;">
+            <col style="width:14%;">
           </colgroup>
-          <tr><td colspan="4" class="pmf-sec-hdr">CLOSE-OUT REQUEST (by contractor)</td></tr>
+          <tr><td colspan="6" class="pmf-sec-hdr">CLOSE-OUT REQUEST (by contractor)</td></tr>
           <tr>
-            <td class="pmf-lbl-col">Descriptions and evidence</td>
-            <td colspan="3" class="pmf-val-col">${esc(reqDesc)}</td>
+            <td class="pmf-lbl-shaded">Descriptions and evidence</td>
+            <td colspan="5" class="pmf-val-white">${esc(reqDesc)}</td>
           </tr>
           <tr>
             <td class="pmf-sig-lbl">Name:</td>
             <td class="pmf-sig-val">${esc(reqName)}</td>
             <td class="pmf-sig-lbl">Position:</td>
             <td class="pmf-sig-val">${esc(reqPos)}</td>
-          </tr>
-          <tr>
             <td class="pmf-sig-lbl">Signature:</td>
             <td class="pmf-sig-val">${sigImg("req")}</td>
+          </tr>
+          <tr>
             <td class="pmf-sig-lbl">Date:</td>
-            <td class="pmf-sig-val"></td>
+            <td colspan="5" class="pmf-sig-val"></td>
           </tr>
         </table>
 
         <table class="pmf-table">
           <colgroup>
-            <col style="width:24%;">
-            <col style="width:26%;">
-            <col style="width:25%;">
-            <col style="width:25%;">
+            <col style="width:20%;">
+            <col style="width:16%;">
+            <col style="width:16%;">
+            <col style="width:18%;">
+            <col style="width:16%;">
+            <col style="width:14%;">
           </colgroup>
-          <tr><td colspan="4" class="pmf-sec-hdr">CLOSE-OUT (by supervision consultant)</td></tr>
+          <tr><td colspan="6" class="pmf-sec-hdr">CLOSE-OUT (by supervision consultant)</td></tr>
           <tr>
-            <td class="pmf-lbl-col">Comments:</td>
-            <td colspan="3" class="pmf-val-col">${closeCommentText}</td>
+            <td class="pmf-lbl-shaded">Comments:</td>
+            <td colspan="5" class="pmf-val-white">${closeCommentText}</td>
           </tr>
           <tr>
             <td class="pmf-sig-lbl">Name:</td>
             <td class="pmf-sig-val">${esc(closeName)}</td>
             <td class="pmf-sig-lbl">Position:</td>
             <td class="pmf-sig-val">${esc(closePos)}</td>
-          </tr>
-          <tr>
             <td class="pmf-sig-lbl">Signature:</td>
             <td class="pmf-sig-val">${sigImg("close")}</td>
+          </tr>
+          <tr>
             <td class="pmf-sig-lbl">Date:</td>
-            <td class="pmf-sig-val"></td>
+            <td colspan="5" class="pmf-sig-val"></td>
           </tr>
         </table>
       </div>`;
@@ -616,3 +629,6 @@
 </script>
 </body>
 </html>
+```[cite: 17, 18, 20]
+
+الصق هذا الكود في **`observations.html`** على GitHub (`Commit changes`) ثم حدّث الصفحة بـ **Ctrl + F5**؛ وإذا كان هناك أي تعديل آخر في الألوان أو الترويسة فحدّد لي العنصر بالضبط لنضبطه فوراً[cite: 17, 20].
