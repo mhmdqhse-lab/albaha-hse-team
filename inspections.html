@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>تفاتيش العمل - HSE Site Inspections</title>
+<title>نماذج التفتيش - 00_HSE_FM_002.01</title>
 <style>
   :root {
     --nwc-blue: #0077b6;
     --nwc-dark: #005582;
     --nwc-teal: #009688;
-    --nwc-tint: #e6f4f9;
+    --nwc-fill: #D9E2F3;
     --bg: #f1f5f9;
     --card: #ffffff;
     --text: #0f172a;
@@ -32,38 +32,38 @@
   }
   .section-title {
     display: block; font-weight: bold; font-size: 18px; color: var(--nwc-blue);
-    margin-bottom: 10px; border-bottom: 1.5px solid var(--nwc-tint); padding-bottom: 6px;
+    margin-bottom: 10px; border-bottom: 1.5px solid #e6f4f9; padding-bottom: 6px;
   }
   .sub-label { display: block; font-size: 15px; font-weight: bold; color: #334155; margin-bottom: 4px; }
-  select, input[type="text"], input[type="number"], input[type="date"], textarea {
-    width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
-    border-radius: 10px; font-size: 16px; background: #fff; color: var(--text);
+  select, input[type="text"], input[type="number"], input[type="date"] {
+    width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1;
+    border-radius: 10px; font-size: 15.5px; background: #fff; color: var(--text);
     margin-bottom: 10px; outline: none;
   }
-  select:focus, input:focus, textarea:focus { border-color: var(--nwc-blue); }
+  select:focus, input:focus { border-color: var(--nwc-blue); }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   @media (max-width: 650px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
+  .subsec-banner {
+    background: #D9E2F3; color: #000; border: 1px solid #94a3b8; border-radius: 8px;
+    padding: 8px 12px; margin: 14px 0 8px; font-weight: bold; font-size: 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .subsec-banner .en { direction: ltr; font-family: Arial, sans-serif; font-size: 13.5px; }
   .checklist-item {
     border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
     margin-bottom: 8px; background: #f8fafc;
   }
-  .checklist-q { font-size: 15.5px; font-weight: bold; color: #0f172a; margin-bottom: 4px; line-height: 1.4; }
-  .checklist-en { font-size: 12.5px; color: #475569; direction: ltr; text-align: left; margin-bottom: 8px; font-family: Arial, sans-serif; }
-  .radio-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .checklist-q { font-size: 15.5px; font-weight: bold; color: #0f172a; margin-bottom: 3px; line-height: 1.4; }
+  .checklist-en { font-size: 12.5px; color: #334155; direction: ltr; text-align: left; margin-bottom: 7px; font-family: Arial, sans-serif; }
+  .radio-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .radio-pill {
-    display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px;
-    border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 14.5px; font-weight: bold;
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px;
+    border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 14px; font-weight: bold;
   }
   .radio-pill input { margin: 0; width: auto; }
-  .stats-bar {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
-    background: #e6f4f9; border: 1px solid #7dd3fc; border-radius: 10px; padding: 10px 12px; font-weight: bold;
-  }
-  .stat-badge { padding: 3px 10px; border-radius: 8px; font-size: 14px; background: #fff; }
-  .stat-no { color: #b91c1c; border: 1px solid #fca5a5; }
-  .stat-yes { color: #15803d; border: 1px solid #86efac; }
+  .ppe-group-label { font-size: 13px; font-weight: bold; color: #005582; margin-left: 6px; }
 
   .photo-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .photo-thumb { position: relative; width: 92px; height: 72px; border-radius: 8px; overflow: hidden; border: 1px solid #94a3b8; }
@@ -74,7 +74,7 @@
   }
 
   .sig-pad-wrapper { border: 1.5px dashed var(--nwc-blue); border-radius: 10px; background: #fff; margin-bottom: 8px; touch-action: none; }
-  canvas.sig-canvas { width: 100%; height: 90px; display: block; border-radius: 10px; cursor: crosshair; }
+  canvas.sig-canvas { width: 100%; height: 85px; display: block; border-radius: 10px; cursor: crosshair; }
   .btn-small { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 14px; font-weight: bold; cursor: pointer; color: #0f172a; }
 
   .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
@@ -85,27 +85,50 @@
   }
   .btn-cloud { background: #0f3d24; color: #fff; grid-column: span 2; }
   .btn-pdf { background: #dc2626; color: #fff; }
-  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn-doc { background: #0077b6; color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; grid-column: span 2; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
 
+  /* ===== Official NWC Print Layout ===== */
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
-  .insp-page {
+  .nwc-sheet {
     width: 210mm; min-height: 297mm; margin: 0 auto 14px auto; background: #ffffff;
-    padding: 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15); color: #000000; direction: rtl;
-    page-break-after: always; break-after: page; display: flex; flex-direction: column;
+    padding: 9mm 9mm 8mm 9mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    color: #000000; direction: ltr; display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
   }
-  .insp-page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
-  .insp-title { text-align: center; font-weight: bold; font-size: 18px; margin: 0 0 8px; padding: 6px; background: #D9E2F3; border: 1px solid #000; }
-  table.insp-table { width: 100%; border-collapse: collapse; font-size: 13px; color: #000; margin-bottom: 8px; }
-  table.insp-table td, table.insp-table th { border: 1px solid #000; padding: 4px 6px; vertical-align: middle; }
-  .th-blue { background: #D9E2F3; font-weight: bold; text-align: center; }
-  .td-center { text-align: center; font-weight: bold; }
-  .td-no { background: #fee2e2; color: #991b1b; font-weight: bold; text-align: center; }
-  .td-yes { background: #dcfce7; color: #166534; font-weight: bold; text-align: center; }
-  .insp-footer {
-    margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between;
-    font-size: 11px; color: #000; direction: ltr; font-family: Arial, sans-serif;
+  .nwc-sheet:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+
+  .nwc-top-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid #000; padding: 6px 10px; margin-bottom: 6px; background: #fff;
   }
+  .nwc-brand { text-align: right; direction: rtl; font-weight: bold; color: #0077b6; font-size: 15px; line-height: 1.25; }
+  .nwc-brand .en { font-family: Arial, sans-serif; font-size: 11px; color: #005582; display: block; direction: ltr; }
+  .nwc-form-title { text-align: center; flex: 1; padding: 0 8px; }
+  .nwc-form-title .en { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; color: #000; display: block; }
+  .nwc-form-title .ar { font-size: 16px; font-weight: bold; color: #000; display: block; direction: rtl; }
+
+  table.nwc-table {
+    width: 100%; border-collapse: collapse; color: #000000; margin-bottom: 6px;
+    font-size: 12.5px; direction: ltr;
+  }
+  table.nwc-table td, table.nwc-table th {
+    border: 1px solid #000000; padding: 3px 5px; vertical-align: middle; line-height: 1.3;
+  }
+  .nwc-hdr { background-color: #D9E2F3; font-weight: bold; text-align: center; color: #000; }
+  .nwc-lbl { background-color: #D9E2F3; font-weight: bold; text-align: center; font-size: 11.5px; line-height: 1.2; }
+  .nwc-val { background-color: #ffffff; text-align: center; font-weight: bold; font-size: 12.5px; direction: rtl; }
+  .nwc-num { text-align: center; font-weight: bold; width: 26px; font-family: Arial, sans-serif; font-size: 11.5px; }
+  .nwc-en { text-align: left; direction: ltr; font-family: Arial, sans-serif; font-size: 10.5px; width: 39%; }
+  .nwc-ar { text-align: right; direction: rtl; font-size: 13px; width: 41%; }
+  .nwc-chk { text-align: center; width: 30px; font-size: 14px; font-family: Arial, sans-serif; }
+  .nwc-footer {
+    margin-top: auto; padding-top: 6px; border-top: 1px solid #000;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10.5px; font-family: Arial, sans-serif; color: #000; direction: ltr;
+  }
+
   .photos-only-table { width: 100%; height: 242mm; border-collapse: collapse; margin-top: 6px; }
   .photos-only-table td { border: 1px solid #000; text-align: center; vertical-align: middle; height: 50%; padding: 8px; }
   .photos-only-table img { max-width: 100%; max-height: 108mm; object-fit: contain; display: block; margin: 0 auto; }
@@ -122,9 +145,10 @@
     body { background: #fff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
     .no-print, .toast { display: none !important; }
     .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #fff !important; overflow: visible !important; }
-    .insp-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 6mm !important; box-shadow: none !important; }
-    .th-blue { background: #D9E2F3 !important; }
-    @page { size: A4 portrait; margin: 8mm; }
+    .nwc-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 5mm !important; box-shadow: none !important; }
+    .nwc-hdr, .nwc-lbl { background-color: #D9E2F3 !important; }
+    table.nwc-table tr { page-break-inside: avoid; }
+    @page { size: A4 portrait; margin: 7mm; }
   }
 </style>
 </head>
@@ -136,14 +160,18 @@
     <a href="archive.html" style="background:#b68d40;">📂 أرشيف التقارير</a>
   </div>
   <div class="app-header">
-    <h1>تفاتيش العمل (HSE SITE INSPECTIONS)</h1>
+    <h1>نماذج التفتيش المعتمدة (00_HSE_FM_002.01)</h1>
     <p>شركة المياه الوطنية – وحدة أعمال الباحة | إشراف: شركة مجموعة العمرو للاستشارات الهندسية</p>
   </div>
 
   <div class="card">
-    <span class="section-title">1. بيانات المشروع والتفتيش</span>
+    <span class="section-title">1. اختيار النموذج وبيانات المشروع</span>
 
     <div class="grid-2">
+      <div>
+        <span class="sub-label">اختر نموذج التفتيش المعتمد:</span>
+        <select id="checklistSelect" onchange="onChecklistChange()"></select>
+      </div>
       <div>
         <span class="sub-label">تصفية حسب مهندس / مراقب السلامة:</span>
         <select id="inspectorFilter" onchange="filterProjects()">
@@ -165,10 +193,6 @@
           </optgroup>
         </select>
       </div>
-      <div>
-        <span class="sub-label">اختر نموذج التفتيش:</span>
-        <select id="checklistSelect" onchange="onChecklistChange()"></select>
-      </div>
     </div>
 
     <span class="sub-label">المشروع / المقاول:</span>
@@ -176,23 +200,46 @@
 
     <div class="grid-3">
       <div>
-        <span class="sub-label">القطاع / الوحدة:</span>
-        <input type="text" id="sectorUnitInput" value="القطاع الجنوبي - وحدة أعمال الباحة" oninput="renderReport()">
+        <span class="sub-label">القطاع (Sector):</span>
+        <input type="text" id="sectorInput" value="الجنوبي" oninput="renderOfficialForm()">
       </div>
       <div>
-        <span class="sub-label">موقع العمل (Site):</span>
-        <input type="text" id="siteInput" oninput="renderReport()">
+        <span class="sub-label">خدمات المياه / الوحدة (WDS's/CBU's):</span>
+        <input type="text" id="unitInput" value="وحدة أعمال الباحة" oninput="renderOfficialForm()">
       </div>
       <div>
-        <span class="sub-label">عدد العاملين (Crew Total):</span>
-        <input type="number" id="crewInput" min="0" placeholder="مثال: 12" oninput="renderReport()">
+        <span class="sub-label">الجهة المشرفة (Supervision):</span>
+        <input type="text" id="supervisionInput" value="شركة مجموعة العمرو للاستشارات" oninput="renderOfficialForm()">
       </div>
     </div>
 
+    <div class="grid-3">
+      <div>
+        <span class="sub-label">اسم الموقع / العنوان (Site / Address):</span>
+        <input type="text" id="siteInput" oninput="renderOfficialForm()">
+      </div>
+      <div>
+        <span class="sub-label">عدد العاملين (Crew Total):</span>
+        <input type="number" id="crewInput" min="0" placeholder="0" oninput="renderOfficialForm()">
+      </div>
+      <div>
+        <span class="sub-label">التاريخ (Date):</span>
+        <input type="date" id="inspDate" onchange="renderOfficialForm()">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-title" id="activeChecklistTitle">2. بنود قائمة التحقق</span>
+    <div id="checklistItemsContainer"></div>
+  </div>
+
+  <div class="card">
+    <span class="section-title">3. القائم بالتفتيش ومسؤول الموقع والصور</span>
     <div class="grid-2">
       <div>
-        <span class="sub-label">القائم بأعمال التفتيش (Inspector):</span>
-        <select id="inspectorNameSelect" onchange="renderReport()">
+        <span class="sub-label">القائم بأعمال التفتيش (Inspector) - الاسم:</span>
+        <select id="inspectorNameSelect" onchange="renderOfficialForm()">
           <option value="محمد حامد">محمد حامد</option>
           <option value="م. عثمان عبدالمنعم">م. عثمان عبدالمنعم</option>
           <option value="م. سراقة بانقا">م. سراقة بانقا</option>
@@ -203,41 +250,23 @@
           <option value="عباس مصطفى">عباس مصطفى</option>
           <option value="عبدالله شكاك">عبدالله شكاك</option>
         </select>
-      </div>
-      <div>
-        <span class="sub-label">التاريخ (Date):</span>
-        <input type="date" id="inspDate" onchange="renderReport()">
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <span class="section-title" id="activeChecklistTitle">2. بنود التفتيش</span>
-    <div class="stats-bar" id="statsBar"></div>
-    <div id="checklistItemsContainer"></div>
-
-    <span class="sub-label">ملاحظات وإجراءات تصحيحية إضافية:</span>
-    <textarea id="notesInput" rows="3" placeholder="اكتب الملاحظات أو الإجراءات التصحيحية المطلوبة..." oninput="renderReport()"></textarea>
-  </div>
-
-  <div class="card">
-    <span class="section-title">3. التوقيعات والصور المرفقة</span>
-    <div class="grid-2">
-      <div>
-        <span class="sub-label">توقيع القائم بالتفتيش (Inspector):</span>
-        <div class="sig-pad-wrapper"><canvas id="sigInsp" class="sig-canvas" width="400" height="90"></canvas></div>
+        <span class="sub-label">المسمى الوظيفي (Title):</span>
+        <input type="text" id="inspectorTitleInput" value="مراقب أمن وسلامة" oninput="renderOfficialForm()">
+        <div class="sig-pad-wrapper"><canvas id="sigInsp" class="sig-canvas" width="400" height="85"></canvas></div>
         <button type="button" class="btn-small" onclick="clearSignature('insp')">🗑️ مسح توقيع المفتش</button>
       </div>
       <div>
-        <span class="sub-label">مسؤول الموقع (Site Responsible) - الاسم والتوقيع:</span>
-        <input type="text" id="siteRespName" placeholder="اسم مسؤول الموقع" oninput="renderReport()" style="margin-bottom:6px;">
-        <div class="sig-pad-wrapper"><canvas id="sigResp" class="sig-canvas" width="400" height="90"></canvas></div>
-        <button type="button" class="btn-small" onclick="clearSignature('resp')">🗑️ مسح توقيع المسؤول</button>
+        <span class="sub-label">مسؤول الموقع (Site Responsible) - الاسم:</span>
+        <input type="text" id="siteRespName" placeholder="الاسم" oninput="renderOfficialForm()">
+        <span class="sub-label">المسمى الوظيفي (Title):</span>
+        <input type="text" id="siteRespTitle" placeholder="المسمى الوظيفي" oninput="renderOfficialForm()">
+        <div class="sig-pad-wrapper"><canvas id="sigResp" class="sig-canvas" width="400" height="85"></canvas></div>
+        <button type="button" class="btn-small" onclick="clearSignature('resp')">🗑️ مسح توقيع مسؤول الموقع</button>
       </div>
     </div>
 
     <div style="margin-top:12px;">
-      <span class="sub-label">صور الموقع (حد أقصى صورتان لكل صفحة في الطباعة):</span>
+      <span class="sub-label">صور الموقع المرفقة (صورتان لكل صفحة إضافية):</span>
       <label class="btn-small" style="display:inline-block;cursor:pointer;background:#e6f4f9;border-color:#0077b6;color:#005582;">
         📷 اختيار صور من الجهاز
         <input type="file" accept="image/*" multiple style="display:none;" onchange="handlePhotos(this.files)">
@@ -247,25 +276,28 @@
   </div>
 
   <div class="card">
-    <span class="section-title">4. الحفظ والمشاركة</span>
+    <span class="section-title">4. الحفظ والطباعة والمشاركة</span>
     <div class="export-grid">
       <button type="button" class="action-btn btn-cloud" onclick="saveInspectionToCloud(this)">☁️ حفظ التفتيش والصور في السحابة</button>
       <button type="button" class="action-btn btn-pdf" onclick="triggerPrint()">📄 طباعة / حفظ PDF</button>
+      <button type="button" class="action-btn btn-doc" onclick="downloadPrintableDoc()">📥 تحميل ملف للمشاركة/الطباعة</button>
       <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال ملخص واتساب</a>
-      <button type="button" class="action-btn btn-reset" onclick="resetInspection()">🔄 تفريغ البنود لنموذج جديد</button>
+      <button type="button" class="action-btn btn-reset" onclick="resetInspection()">🔄 تفريغ النموذج</button>
     </div>
   </div>
 </div>
 
-<div class="doc-preview-wrap" id="reportPagesContainer"></div>
+<div class="doc-preview-wrap" id="officialPreviewContainer"></div>
 <div id="toast" class="toast">تم التنفيذ بنجاح ✓</div>
 
 <script>
   const CLOUD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjjXUcuOl3vjFlHkYCNWNivMwleGF0zXVz4tznVDMU1Vlv5AcBVnRSoDl0C--tRRXh/exec";
-  const FOOTER_REF = "00_HSE_FM_002.01 - Inspection Forms نماذج التفتيش";
+  const FOOTER_CODE = "00_HSE_FM_002.01 - Inspection Forms نماذج التفتيش";
+  const FOOTER_DATE = "05/10/2020";
+
   let sitePhotos = [];
   let sigs = { insp: "", resp: "" };
-  let answers = {};
+  let state = {};
 
   const projects = [
     { id: 0, sector: "تهامة", company: "شركة منار الوطنية للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بالمناطق المحيطة بخزان ناوان والأحسبة - منطقة الباحة", contract: "141250115", location: "الباحة - المخواة - ناوان والأحسبة", inspector: "محمد حامد" },
@@ -292,273 +324,586 @@
     { id: 21, sector: "السراة", company: "شركة الخط الذهبي للمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بمركز بني كبير بمحافظة بلجرشي - مرحلة أولى", contract: "141240081", location: "الباحة - بلجرشي - بني كبير", inspector: "عبدالله شكاك" }
   ];
 
-  const checklists = [
+  const forms = [
     {
       id: "gas",
-      title: "قائمة التحقق من وصلات وأسطوانات الغازات المضغوطة (Compressed Gas Checklist)",
-      items: [
-        ["هل الأسطوانات مميزة بالألوان كل نوع منفصل عن بقية الأنواع؟", "Are the cylinders marked in color each type separate from other types?"],
-        ["هل اسم الغاز ومواصفاته وتاريخ الفحص مدون على الأسطوانة أو مكتوب على لوحة مثبتة بشكل دائم؟", "Is the name, specifications of the gas and inspection date recorded on the cylinder or permanent plate?"],
-        ["هل منظمات الضغط الخاصة بالأسطوانات تعمل بشكل جيد؟", "Do cylinder pressure regulators work well?"],
-        ["هل يتم التأكد من عدم وجود أي تسربات في المنظمات والخراطيم؟", "Is it ensured that there are no leaks in regulators and hoses?"],
-        ["هل تم تدريب العاملين على طرق تداول وتخزين الغازات المضغوطة؟", "Have workers been trained to handle and store compressed gases methods?"],
-        ["هل تم الفصل بين الغازات غير المتوافقة مع بعضها؟", "Are the incompatible gases separated?"],
-        ["هل يتم التخزين في وضع رأسي ومؤمن ضد السقوط؟", "Is the storage upright and secure against falls?"],
-        ["هل أماكن التخزين بعيدة عن مصادر الحرارة؟", "Are storage areas far from heat sources?"],
-        ["هل يتم ربط الأسطوانات بواسطة سلاسل أو وسائل تثبيت لمنع حركتها؟", "Are the cylinders attached by chains or fixing devices to prevent movement?"],
-        ["هل يرتدي العاملون واقي للعين (نظارة سلامة أو واقي للوجه) عند استخدام الأسطوانات؟", "Do employees wear eye/face protection when using compressed gas cylinders?"],
-        ["هل يتم فتح أو غلق المحابس الخاصة بأسطوانات الأوكسجين بشكل آمن؟", "Are oxygen cylinder valves opened or closed securely?"],
-        ["هل يتم تسخين أسطوانات الغاز المضغوط للحصول على ضغط أكبر؟", "Are compressed gas cylinders heated for greater pressure?"],
-        ["هل ضغط تشغيل أسطوانات غاز الأسيتيلين أقل من 1 كجم/سم²؟", "Is the operating pressure of acetylene cylinders less than 1 kg/cm2?"],
-        ["هل يتم إغلاق محابس الأسطوانات غير المستخدمة؟", "Are unused cylinder valves closed?"],
-        ["هل يتم تخزين الأسطوانات في أماكن جافة وجيدة التهوية وبعيدة عن حرارة الشمس المباشرة؟", "Are compressed gas cylinders stored in dry, well-ventilated places away from direct sun heat?"],
-        ["هل يتم تداول الأسطوانات بالطرق الصحيحة والآمنة؟", "Are compressed gas cylinders circulated in the correct and safe ways?"],
-        ["هل يتم الفصل بين أسطوانات الأوكسجين والغازات القابلة للاشتعال بمسافة لا تقل عن 6م أو حاجز مقاوم للحريق؟", "Are oxygen and flammable gas cylinders separated by at least 6m or a fire-resistant barrier?"],
-        ["هل مخزن أسطوانات الغاز مزود بفتحات تهوية علوية وسفلية؟", "Is the gas cylinder store equipped with upper and lower ventilation holes?"],
-        ["هل يتم حفظ الأسطوانات الفارغة في مكان مستقل عن المعبأة وتمييزها؟", "Are empty cylinders stored separately from filled ones and distinguished?"],
-        ["هل يتم وضع الغطاء العلوي على مجموعة المحابس لحمايتها عند السقوط؟", "Is the top cover placed on stopcocks to protect them if the cylinder falls?"]
+      type: "standard",
+      titleEn: "Compressed Gas Checklist",
+      titleAr: "قائمة التحقق من وصلات وأسطوانات الغازات المضغوطة",
+      metaMode: "site_operator",
+      sections: [
+        {
+          en: "During working",
+          ar: "متطلبات السلامة أثناء العمل",
+          items: [
+            ["Are the cylinders marked in color each type separate from the other types?", "هل الأسطوانات مميزة بالألوان كل نوع منفصل عن بقية الأنواع؟"],
+            ["Is the name and specifications of the gas and the date of inspection recorded on the cylinder or written on a plate permanently installed on the cylinder?", "هل اسم الغاز ومواصفاته وتاريخ الفحص مدون على الأسطوانة أو مكتوب على لوحة مثبتة بشكل دائم على الأسطوانة؟"],
+            ["Do cylinder pressure regulators work well?", "هل منظمات الضغط الخاصة بالأسطوانات تعمل بشكل جيد ؟"],
+            ["Is it ensured that there are no leaks in organizations and hoses?", "هل يتم التأكد من عدم وجود أي تسربات في المنظمات والخراطيم؟"],
+            ["Have workers been trained to handle and store compressed gases methods?", "هل تم تدريب العاملين على طرق تداول وتخزين الغازات المضغوطة؟"],
+            ["Are the incompatible gases separated?", "هل تم الفصل بين الغازات غير المتوافقة مع بعضها؟"],
+            ["Is the storage upright and secure against falls?", "هل يتم التخزين في وضع رأسي ومؤمن ضد السقوط؟"],
+            ["Are storage areas far from heat sources?", "هل أماكن التخزين بعيدة عن مصادر الحرارة؟"],
+            ["Are the cylinders attached by chains or other fixing devices to prevent movement?", "هل يتم ربط الأسطوانات بواسطة سلاسل أو أي وسائل تثبيت أخرى لمنع حركتها؟"],
+            ["Do employees wear eye protection (safety glasses or face protection) when using compressed gas cylinders?", "هل يرتدي العاملون واقي للعين نظارة سلامة أو واقي للوجه عند استخدام أسطوانات الغاز المضغوطة؟"],
+            ["Are oxygen cylinder valves opened or closed securely?", "هل يتم فتح أو غلق المحابس الخاصة بأسطوانات الأوكسجين بشكل آمن؟"],
+            ["Are compressed gas cylinders heated for greater pressure?", "هل يتم تسخين أسطوانات الغاز المضغوط للحصول على ضغط أكبر ؟"],
+            ["Is the operating pressure of acetylene cylinders according to the specifications (less than 1 kg/cm2)?", "هل ضغط تشغيل أسطوانات غاز الأسيتيلين وفق المواصفات أقل من 1 كيلوجرام / السنتيمتر المربع؟"],
+            ["Are unused cylinder valves closed?", "هل يتم إغلاق محابس الأسطوانات غير المستخدمة؟"],
+            ["Is the air pressure discharged with compressed gas cylinders before closing them?", "هل يتم تفريغ ضغط الهواء بأسطوانات الغازات المضغوطة قبل إغلاقها؟"],
+            ["Are there instructions for how to safely handle compressed cylinders?", "هل توجد التعليمات الإرشادية لطريقة التعامل الآمن مع الأسطوانات المضغوطة؟"]
+          ]
+        },
+        {
+          en: "Handling & Storage Requirements",
+          ar: "متطلبات التداول والتخزين",
+          items: [
+            ["Are compressed gas cylinders stored in dry, well-ventilated places away from direct sun heat?", "هل يتم تخزين أسطوانات الغازات المضغوطة في أماكن جافة وجيدة التهوية وبعيدة عن حرارة الشمس المباشرة؟"],
+            ["Are compressed gas cylinders circulated in the correct and safe ways?", "هل يتم تداول أسطوانات الغازات المضغوطة بالطرق الصحيحة والآمنة؟"],
+            ["Are flammable materials such as petroleum and volatile liquids stored next to compressed gas cylinders?", "هل يتم تخزين مواد قابلة للاشتعال كالمواد البترولية والسوائل المتطايرة إلى جوار أسطوانات الغازات المضغوطة؟"],
+            ["Are the cylinders stored next to lifting machines, elevators, scaffolds and places where they may be exposed to shocks?", "هل يتم تخزين الأسطوانات بجوار آلات الرفع والمصاعد والسقالات والأماكن التي قد تتعرض فيها للصدمات؟"],
+            ["Are cylinders stored near emergency exits?", "هل يتم تخزين الأسطوانات بالقرب من مخارج الطوارئ؟"],
+            ["Are oxygen cylinders and flammable gas cylinders separated by a distance of not less than 6 meters or separated by a wall (barrier) of a height not less than 1.6 meters and be fire resistant for at least half an hour?", "هل يتم الفصل بين أسطوانات الأوكسجين وأسطوانات الغازات قابلة للاشتعال بمسافة لا تقل عن 6 متر أو الفصل بينهما بحائط (حاجز) لا يقل ارتفاعه عن 1.6 متر ويكون مقاوماً للحريق لمدة لا تقل عن نصف ساعة؟"],
+            ["Is the gas cylinder store equipped with upper and lower ventilation holes to dissipate gas when leaked?", "هل مخزن أسطوانات الغاز مزود بفتحات تهوية علوية وسفلية لتبديد الغاز عند تسربه؟"],
+            ["Is natural ventilation sufficient in the places where gas is used?", "هل التهوية الطبيعية كافية داخل أماكن استخدام الغاز؟"],
+            ["Are electrical installations and fittings safe to prevent any electrical sparks that may cause gas ignition in the event of leakage?", "هل التركيبات والتوصيلات الكهربائية من الأنواع المأمونة المانعة لحدوث أي شرر كهربائي قد يسبب اشتعال الغاز في حالة تسربه؟"],
+            ["Are empty cylinders stored in a separate place from the filled ones, distinguishing the empty ones from the filled ones?", "هل يتم حفظ الأسطوانات الفارغة في مكان مستقل عن الأسطوانات المعبأة، مع تمييز الأسطوانات الفارغة عن المعبأة؟"],
+            ["Are the cylinders stored on flat, fire-resistant floors, and the cylinders do not touch the floor to avoid rusting?", "هل يتم تخزين الأسطوانات على أرضيات مستوية ومقاومة للحريق، والأسطوانات لا تلامس الأرض لتلافي فعل الصدأ؟"],
+            ["Are empty cylinders stored in separate groups according to their gas content and away from the filled cylinders?", "هل يتم تخزين الأسطوانات الفارغة في مجاميع منفصلة حسب محتواها من الغاز وبعيداً عن الأسطوانات المعبأة؟"],
+            ["Is the top cover placed on the stopcocks on the top of the drum to protect it in case the drum falls?", "هل يتم وضع الغطاء العلوي على مجموعة المحابس أعلى الأسطوانة لحمايتها في حالة سقوط الأسطوانة؟"]
+          ]
+        }
       ]
     },
     {
       id: "ppe",
-      title: "نموذج تفتيش معدات الحماية الشخصية (PPE Inspection Checklist)",
+      type: "ppe",
+      titleEn: "5. PERSONAL PROTECTION EQUIPMENT",
+      titleAr: "وسائل ومعدات الحماية الشخصية",
+      metaMode: "project_contract",
+      topQuestionEn: "Does contractor comply to provide workers appropriate personal protective equipment according to risk assessment?",
+      topQuestionAr: "هل المقاول ملتزم بتوفير أدوات الحماية الشخصية المناسبة للعمال بناء على تقييم المخاطر؟",
       items: [
-        ["هل المقاول ملتزم بتوفير أدوات الحماية الشخصية المناسبة للعمال بناءً على تقييم المخاطر؟", "Does contractor comply to provide workers appropriate PPE according to risk assessment?"],
-        ["الحماية من السقوط (Fall Protection)", "Fall Protection"],
-        ["حماية الرأس (Head Protection)", "Head Protection"],
-        ["حماية الجهاز التنفسي (Respirator Protection)", "Respirator Protection"],
-        ["حماية السمع (Hearing Protection)", "Hearing Protection"],
-        ["حماية العين (Eye Protection)", "Eye Protection"],
-        ["حماية اليد (Hand Protection)", "Hand Protection"],
-        ["حماية القدم (Foot Protection)", "Foot Protection"],
-        ["حماية الجسد (Body Protection)", "Body protection"],
-        ["أجهزة كشف الغازات (Gas Detectors)", "Gas detectors"],
-        ["رافعة ثلاثية الأرجل (Tripod)", "Tripod"],
-        ["الحماية من أعمال اللحام (Welding Protection)", "Welding Protection"],
-        ["طفايات حريق مناسبة (Fire Extinguishers)", "Fire Extinguishers"],
-        ["صناديق إسعافات أولية (First Aid Kits)", "First Aid Kits"],
-        ["نوافخ هواء (Air Blowers)", "Air blowers"]
+        ["Fall Protection", "الحماية من السقوط"],
+        ["Head Protection", "حماية الرأس"],
+        ["Respirator Protection", "حماية الجهاز التنفس"],
+        ["Hearing Protection", "حماية السمع"],
+        ["Eye Protection", "حماية العين"],
+        ["Hand Protection", "حماية اليد"],
+        ["Foot Protection", "حماية القدم"],
+        ["Body protection", "حماية الجسد"],
+        ["Gas detectors", "أجهزة كشف الغازات"],
+        ["Tripod", "رافعة ثلاثية الأرجل"],
+        ["Welding Protection", "الحماية من أعمال اللحام"],
+        ["Fire Extinguishers", "طفايات حريق مناسبة"],
+        ["First Aid Kits", "صناديق اسعافات أولية"],
+        ["Air blowers", "نوافخ هواء"]
       ]
     },
     {
       id: "machinery",
-      title: "قائمة التحقق من وسائل الحماية عند التعامل مع الآلات والمعدات (Machinery & Equipment Checklist)",
-      items: [
-        ["هل يتم ارتداء الملابس ومهمات الوقاية الشخصية المناسبة أثناء تنفيذ العمل؟", "Are appropriate clothing and PPE being worn during work?"],
-        ["هل أجزاء نقل الحركة عليها حاجز واقي؟", "Do the transmission parts have a protective barrier?"],
-        ["هل أماكن انحشار الأيادي والأصابع عليها حواجز واقية؟", "Are the places where hands and fingers are jammed protected by barriers?"],
-        ["هل الحواجز الواقية مثبتة في أماكنها؟", "Are protective barriers fixed in place?"],
-        ["هل حواجز وقف الحركة في حالة تشغيل وغير معطلة؟", "Are stoppages in operation and not disabled?"],
-        ["هل أزرار الإيقاف الاضطرارية واضحة ومميزة وفي متناول المشغل؟", "Are emergency stop buttons clear, distinct and accessible to the operator?"],
-        ["هل مفاتيح التشغيل يمكن إغلاقها ويتم رفعها عند عدم التشغيل؟", "Are power switches lockable and lifted when machines are not in use?"],
-        ["هل يمكن إغلاق الآلة أو المعدة وعزلها في حالات الصيانة بصورة آمنة؟", "Can the machine or equipment be safely closed and isolated during maintenance?"],
-        ["هل توجد حواجز للرايش المتطاير؟", "Are there barriers to the swarf?"],
-        ["هل أنظمة الإضاءة في المعدة والخاصة بالتشغيل تعمل بشكل جيد؟", "Do the operating equipment lighting systems work well?"],
-        ["هل دليل التشغيل والصيانة متاح للعاملين عليها؟", "Is the operation and maintenance manual available to staff?"],
-        ["هل توجد تعليمات وإرشادات السلامة؟", "Are there safety instructions and guidelines?"],
-        ["هل يتم فصل التغذية ولا يتم مغادرة الآلة قبل توقفها نهائياً؟", "Is machine power disconnected and not left alone before complete shutdown?"],
-        ["هل تم تنظيف الآلة وما حولها من مخلفات التشغيل؟", "Was the machine and its surroundings cleaned from operating waste?"],
-        ["هل التهوية بالموقع جيدة ولا يوجد تراكم للأبخرة والأغبرة؟", "Is ventilation on site good with no accumulation of vapors and dust?"],
-        ["هل يتم وضع الآلات في أماكن مناسبة من حيث سهولة الحركة؟", "Are machines placed in suitable places for ease of movement?"]
+      type: "standard",
+      titleEn: "Machinery and Equipment Checklist",
+      titleAr: "قائمة التحقق من وسائل الحماية عند التعامل مع الآلات والمعدات",
+      metaMode: "project_contract",
+      sections: [
+        {
+          en: "Operation Safety Requirements",
+          ar: "متطلبات السلامة أثناء العمل",
+          items: [
+            ["Are appropriate clothing and PPE being worn during work?", "هل يتم ارتداء الملابس، ومهمات الوقاية الشخصية المناسبة أثناء تنفيذ العمل؟"],
+            ["Do the transmission parts have a protective barrier?", "هل أجزاء نقل الحركة عليها حاجز واقي؟"],
+            ["Are the places where the hands and fingers are jammed have protective barriers?", "هل أماكن انحشار الإيادي والأصابع عليها حواجز واقية؟"],
+            ["Are protective barriers fixed in place?", "هل الحواجز الواقية مثبتة في أماكنها؟"],
+            ["Are stoppages in operation and not disabled?", "هل حواجز وقف الحركة في حالة تشغيل وغير معطلة؟"],
+            ["Are the emergency stop buttons clear, distinct and accessible to the operator?", "هل أزرار الإيقاف الاضطرارية واضحة ومميزة وفي متناول المشغل؟"],
+            ["Are the power switches can be closed, and are the power switches lifted when the machines are not turned on?", "هل مفاتيح التشغيل يمكن إغلاقها، وهل يتم رفع مفاتيح التشغيل في حالة عدم تشغيل الماكينات؟"],
+            ["Can the machine or equipment be safely closed and isolated in maintenance situations?", "هل يمكن إغلاق الآلة أو المعدة وعزلها في حالات الصيانة بصورة آمنة؟"],
+            ["Are there barriers to the swarf?", "هل توجد حواجز للرايش المتطاير؟"],
+            ["Do the operating equipment lighting systems work well?", "هل أنظمة الاضاءة في المعدة والخاصة بالتشغيل تعمل بشكل جيد؟"],
+            ["Is the operation and maintenance manual available to its staff?", "هل دليل التشغيل والصيانة متاح للعاملين عليها؟"],
+            ["Are there safety instructions and guidelines?", "هل توجد تعليمات وإرشادات السلامة؟"],
+            ["Is the machine powering disconnected and the machine is not left alone before it is completely shut down?", "هل يتم فصل التغذية عن الآلة ولا يتم مغادرة الآلة قبل توقفها عن العمل نهائيا؟"],
+            ["Was the machine and its surroundings cleaned from operating waste?", "هل تم تنظيف الآلة وما حولها من مخلفات التشغيل؟"],
+            ["Is ventilation on site good and there is no accumulation of vapors and dust on site?", "هل التهوية بالموقع جيدة ولا يوجد تراكم للأبخرة والأغبرة بالموقع؟"],
+            ["Are machines placed in suitable places for ease of movement?", "هل يتم وضع الآلات في أماكن مناسبة من حيث سهولة الحركة؟"]
+          ]
+        }
       ]
     },
     {
       id: "exits",
-      title: "نموذج التفتيش الدوري على مسالك ومخارج الطوارئ (Emergency Exits Inspection Checklist)",
-      items: [
-        ["هل يوجد مخارج طوارئ كافية بالموقع؟", "Are there enough emergency exits on site?"],
-        ["هل مسالك الطوارئ خالية من أي عوائق؟", "Are the emergency routes free from obstruction?"],
-        ["هل مخارج الطوارئ سهلة الفتح ولا يوجد عليها أقفال تعوق الخروج والهروب؟", "Are emergency exits easy to open and have no locks blocking exit/escape?"],
-        ["هل أبواب المخارج مقاومة للحريق ومطابقة للمواصفات وتفتح للخارج؟", "Are exit doors fire resistant, compliant with specifications, and opening outward?"],
-        ["هل عرض مسار الوصول للمخرج مطابق للمواصفات؟", "Does the exit path width accommodate to specifications?"],
-        ["هل أرضية مخارج الطوارئ متساوية مع الأرضية من الخارج والداخل؟", "Is the flooring of emergency exits level from outside and inside?"],
-        ["هل مخارج الطوارئ مزودة من الخارج بدرابزين وحواجز للحماية من السقوط؟", "Are emergency exits equipped with handrails and barriers against falling?"],
-        ["هل أبواب الطوارئ عليها علامة مخرج؟", "Do emergency doors have an exit sign?"],
-        ["هل يتم فحص علامات المخارج المضاءة شهرياً؟", "Are illuminated exit signs checked monthly?"],
-        ["هل إشارات ولافتات الخروج مطابقة للمواصفات؟", "Are exit signs and signals compliant with specifications?"],
-        ["هل توجد إضاءة طوارئ؟", "Is there emergency lighting?"],
-        ["هل الإضاءة في مسالك الطوارئ تعمل بشكل جيد؟", "Does lighting in emergency routes work well?"],
-        ["هل توجد لافتات تبين الطريق إلى مسالك ومخارج الطوارئ؟", "Are there signs indicating the way to emergency routes and exits?"],
-        ["هل يتم إجراء مسح سنوي على وسائل وعلامات وإضاءة مخارج ومسالك الطوارئ وإصلاحها؟", "Is an annual survey conducted on emergency exits/routes signs, lighting and repair?"],
-        ["هل تم تأمين مناطق للتجمع؟", "Is there a meeting point?"],
-        ["هل توجد خطة طوارئ متاحة ومعلنة للعاملين؟", "Is there a contingency plan publicly available to staff?"],
-        ["هل يوجد تدريب على خطة الطوارئ؟", "Is there emergency plan training?"]
+      type: "standard",
+      titleEn: "Emergency Exits Inspection checklist",
+      titleAr: "نموذج التفتيش الدوري على مسالك ومخارج الطوارئ",
+      metaMode: "project_contract",
+      sections: [
+        {
+          en: "Requirements",
+          ar: "المتطلبات",
+          items: [
+            ["Are there enough emergency exits on site?", "هل يوجد مخارج طوارئ كافية بالموقع؟"],
+            ["Are the emergency routes free from obstruction?", "هل مسالك الطوارئ خالية من أي عوائق؟"],
+            ["Are emergency exits easy to open and have no locks to block exit and escape?", "هل مخارج الطوارئ سهلة الفتح ولا يوجد عليها أقفال تعوق الخروج والهروب؟"],
+            ["Are the exit doors fire resistant and accommodate to the specifications and open to the outside?", "هل أبواب المخارج مقاومة للحريق ومطابقة للمواصفات وتفتح للخارج؟"],
+            ["Does the exit path width accommodate to the specifications?", "هل عرض مسار الوصول للمخرج مطابق للمواصفات؟"],
+            ["Is the flooring of the emergency exits equivalent to the floor from the outside and inside?", "هل أرضية مخارج الطوارئ متساوية مع الأرضية من الخارج والداخل؟"],
+            ["Are emergency exits equipped with handrails and safety barriers to protect against the risk of falling?", "هل مخارج الطوارئ مزودة من الخارج بدرابزين وحواجز مطابقة للمواصفات للحماية من خطر السقوط؟"],
+            ["Do emergency doors have an exit sign?", "هل أبواب الطوارئ عليها علامة مخرج؟"],
+            ["Are the signs of illuminated exits checked monthly?", "هل يتم فحص علامات المخارج المضاءة شهريا؟"],
+            ["Are exit signs and signals accommodate to specifications?", "هل إشارات ولافتات الخروج مطابقة للمواصفات؟"],
+            ["Is there an emergency lighting?", "هل توجد إضاءة طوارئ؟"],
+            ["Does lighting in emergency routes work well?", "هل الإضاءة في مسالك الطوارئ تعمل بشكل جيد؟"],
+            ["Are there signs indicating the way to emergency routes and exits?", "هل توجد لافتات تبين الطريق إلى مسالك ومخارج الطوارئ؟"],
+            ["Is an annual survey conducted on the means, signs, lighting and repair of emergency exits and routes?", "هل يتم إجراء مسح سنوي على وسائل وعلامات وإضاءة مخارج ومسالك الطوارئ وإصلاحها؟"],
+            ["Is there a meeting point?", "هل تم تأمين مناطق للتجمع؟"],
+            ["Is there a contingency plan publicly available to staff?", "هل توجد خطة طوارئ متاحة ومعلنة للعاملين؟"],
+            ["Is there an emergency plan training?", "هل يوجد تدريب على خطة الطوارئ؟"]
+          ]
+        }
       ]
     },
     {
       id: "housekeeping",
-      title: "قائمة التحقق من النظافة والترتيب في مواقع العمل (Housekeeping Checklist)",
-      items: [
-        ["هل الأرضيات نظيفة ولا تشكل خطر الانزلاق؟", "Are floors clean and do not pose a risk of slipping?"],
-        ["هل الأرضيات آمنة وخالية من مخاطر التعثر؟", "Are floors safe and free from risk of tripping?"],
-        ["هل مستوى نظافة الموقع جيد ولا يوجد مخلفات؟", "Is site cleanliness good with no waste?"],
-        ["هل الحاويات الخاصة بالتخلص من المواد الزائدة والمخلفات متوفرة؟", "Are containers for waste materials disposal available?"],
-        ["هل يتم تفريغ حاويات المخلفات يومياً؟", "Are waste containers emptied daily?"],
-        ["هل يوجد تراكم للأتربة والغبار؟", "Is there an accumulation of dirt and dust?"],
-        ["هل الساحات خالية من الخردة؟", "Are fields free of scrap?"],
-        ["هل الساحة خالية من الأعشاب والأخشاب والمواد القابلة للاشتعال؟", "Is the field free of herbs, wood and flammable materials?"],
-        ["هل تخزين المواد عشوائياً بساحة الموقع قد يشكل عائقاً أثناء الحالات الطارئة؟", "Could random storage of materials in the site be an obstacle during emergencies?"],
-        ["هل يوجد أوراق مكدسة بشكل عشوائي بالمكاتب؟", "Are there randomly stacked papers in offices?"],
-        ["هل يتم التخزين أسفل الدرج؟", "Is there storage under the stairs?"]
+      type: "standard",
+      titleEn: "Housekeeping Checklist",
+      titleAr: "قائمة التحقق من النظافة والترتيب في مواقع العمل",
+      metaMode: "project_contract",
+      sections: [
+        {
+          en: "Requirements",
+          ar: "المتطلبات",
+          items: [
+            ["Are the floors clean and do not pose a risk of slipping?", "هل الأرضيات نظيفة ولا تشكل خطر الانزلاق؟"],
+            ["Are the floors safe and free from the risk of tripping?", "هل الارضيات آمنة وخالية من مخاطر التعثر؟"],
+            ["Is the cleanliness of the site good and there is no waste?", "هل مستوى نظافة الموقع جيد ولا يوجد مخلفات؟"],
+            ["Are containers for waste materials disposal available?", "هل الحاويات الخاصة بالتخلص من المواد الزائدة والمخلفات متوفرة؟"],
+            ["Are waste containers emptied daily?", "هل يتم تفريغ حاويات المخلفات يوميا؟"],
+            ["Is there an accumulation of dirt and dust?", "هل يوجد تراكم للأتربة والغبار؟"],
+            ["Are the fields free of scrap?", "هل الساحات خالية من الخردة؟"],
+            ["Is the field free of herbs, wood and flammable materials?", "هل الساحة خالية من الأعشاب والأخشاب والمواد القابلة للاشتعال؟"],
+            ["Is storing materials randomly might be an obstacle during emergencies?", "هل تخزين المواد عشوائيا بساحة الموقع قد يشكل عائق أثناء الحالات الطارئة؟"],
+            ["Are there randomly stacked papers in offices?", "هل يوجد أوراق مكدسة بشكل عشوائي بالمكاتب؟"],
+            ["Is there a storing under the stairs?", "هل يتم التخزين أسفل الدرج؟"]
+          ]
+        }
       ]
     },
     {
       id: "scaffolds",
-      title: "قائمة التحقق من سلامة السقالات (Scaffolding Safety Checklist)",
-      items: [
-        ["هل تم إقامة السقالات على أرضية ثابتة بعرض كافٍ؟", "Are scaffolding installed on a fixed floor with sufficient width?"],
-        ["هل تم تركيب السقالات بطريقة صحيحة وآمنة؟", "Are scaffolds installed correctly and securely?"],
-        ["هل يتم تركيب وتعديل السقالات بواسطة متخصصين ومؤهلين لهذا العمل؟", "Are scaffolding installed and modified by qualified professionals?"],
-        ["هل الوصلات المستخدمة خالية من العيوب وتحقق متطلبات الأمان؟", "Are connectors used flawless and meet safety requirements?"],
-        ["هل تم تثبيت السقالات بإحكام لمنع تأرجحها أو سقوطها؟", "Are scaffolding fastened to prevent swinging or falling?"],
-        ["هل تمتد السقالة بطول المكان الجاري العمل به؟", "Does the scaffold extend along the workplace length?"],
-        ["هل توجد ممرات آمنة وذات متانة مخصصة للتنقل من أسفل إلى أعلى؟", "Are there safe and durable corridors for bottom-up navigation?"],
-        ["هل تم تسوير المكان أسفل السقالة بدرابزين أو حبال لمنع مرور الأشخاص أسفلها؟", "Has the area under the scaffold been fenced with handrails/ropes?"],
-        ["هل تم تزويد منصات السقالات بحواجز لمنع سقوط المواد لا تقل عن 4 بوصة؟", "Are scaffolding platforms equipped with toe-boards/barriers at least 4 inches high?"],
-        ["هل لوح السقالة المخصص لوقوف الأفراد لا يقل عن 24 بوصة؟", "Is the scaffolding standing platform at least 24 inches wide?"],
-        ["هل تم تزويد العاملين بخوذة السلامة؟", "Have staff been provided with a safety helmet?"],
-        ["هل حبال وأحزمة السلامة في حالة جيدة؟", "Are ropes and safety belts in good condition?"],
-        ["هل تم تزويد السقالات بدرابزين الحماية لحماية العاملين من السقوط بارتفاع لا يقل عن 42 بوصة؟", "Are scaffolds equipped with guardrails at least 42 inches high?"],
-        ["هل السقالة مزودة بسلالم مناسبة وآمنة لصعود ونزول الأفراد؟", "Is the scaffold equipped with safe ladders for ascent and descent?"],
-        ["هل توجد عوارض تقوية بين ارتفاعات السقالة؟", "Are there reinforcement beams between scaffolding heights?"],
-        ["هل يتم ارتداء الملابس ومهمات الوقاية الشخصية المناسبة أثناء تنفيذ العمل؟", "Are clothing and appropriate PPE being worn during work?"]
+      type: "standard",
+      titleEn: "Scaffolding Safety checklist",
+      titleAr: "قائمة التحقق من سلامة السقالات",
+      metaMode: "site_operator",
+      sections: [
+        {
+          en: "Safety Requirements",
+          ar: "متطلبات السلامة",
+          items: [
+            ["Are the scaffolding installed on a fixed floor with sufficient width?", "هل تم إقامة السقالات على أرضية ثابتة بعرض كافي؟"],
+            ["Are scaffolds installed correctly and securely?", "هل تم تركيب السقالات بطريقة صحيحة وآمنة؟"],
+            ["Are scaffolding installed and modified by qualified professionals?", "هل يتم تركيب وتعديل السقالات بواسطة متخصصين ومؤهلين لهذا العمل؟"],
+            ["Are the connectors used flawless and meet the safety requirements?", "هل الوصلات المستخدمة خالية من العيوب وتحقق متطلبات الأمان؟"],
+            ["Are the scaffolding fastened to prevent it from swinging or falling?", "هل تم تثبيت السقالات بإحكام لمنع تأرجحها أو سقوطها ؟"],
+            ["Does the scaffold extend in the length of the work place?", "هل تمتد السقالة بطول المكان الجاري العمل به؟"],
+            ["Are there safe and durable corridors for bottom-up navigation?", "هل توجد ممرات آمنة وذات متانة مخصصة للتنقل من أسفل إلى أعلى؟"],
+            ["Has the place been fenced under the scaffold with handrails or ropes to prevent people from passing under it?", "هل تم تسوير المكان أسفل السقالة بدرابزين أو بحبال لمنع مرور الأشخاص أسفلها؟"],
+            ["Are scaffolding platforms equipped with barriers to prevent material fall at least (4 inches)?", "هل تم تزويد منصات السقالات بحواجز لمنع سقوط المواد لا تقل عن (4 بوصة)؟"],
+            ["Is the scaffolding board for standing at least 24 inches?", "هل لوح السقالة المخصص لوقوف الافراد لا يقل عن 24 بوصة؟"],
+            ["Have the staff been provided with a safety helmet?", "هل تم تزويد العاملين بخوذة السلامة؟"],
+            ["Are the cords and safety belts in good condition?", "هل حبال وأحزمة السلامة في حالة جيدة؟"],
+            ["Are scaffolds equipped with protection railings to protect workers from falling at least 42 inches high?", "هل تم تزويد السقالات بدرابزين الحماية لحماية العاملين من السقوط لا يقل ارتفاعها عن 42 بوصة؟"],
+            ["Is the scaffold equipped with ladders suitable and safe for the ascent and descent of individuals?", "هل السقالة مزودة بسلالم مناسبة وآمنة لصعود ونزول الأفراد؟"],
+            ["Are there reinforcement beams between scaffolding heights?", "هل توجد عوارض تقوية بين ارتفاعات السقالة؟"],
+            ["Are clothing and appropriate PPE being worn during work?", "هل يتم ارتداء الملابس، ومهمات الوقاية الشخصية المناسبة أثناء تنفيذ العمل؟"]
+          ]
+        }
       ]
     },
     {
       id: "construction",
-      title: "قائمة التحقق لموقع مشروع إنشائي (Construction Project Checklist)",
-      items: [
-        ["هل توجد ملصقات وتحذيرات خاصة بالسلامة بالموقع؟", "Are there safety labels and warnings on site?"],
-        ["هل يوجد صندوق إسعافات أولية بالموقع؟", "Is there a first aid kit on site?"],
-        ["هل يوجد بالموقع أرقام هواتف الطوارئ بشكل واضح؟", "Does the site have emergency phone numbers clearly posted?"],
-        ["هل تم تحديد مسارات مرور العمال؟", "Have workers' passageways been defined?"],
-        ["هل الموقع منظم ونظيف بشكل عام؟", "Is the site organized and clean in general?"],
-        ["هل يتم التخلص يومياً من مخلفات البناء؟", "Is construction waste being disposed daily?"],
-        ["هل نظام التدعيم مناسب لنوع التربة؟", "Is the shoring system suitable for the soil type?"],
-        ["هل تم تغطية الفتحات المكشوفة وتأمين المعدات؟", "Are exposed holes covered and equipment secured?"],
-        ["هل يتم استخدام إضاءة تحذيرية بالقرب من أماكن الخطر؟", "Is there warning lighting near danger areas?"],
-        ["هل يتوفر بالموقع العدد الكافي والأنواع المناسبة من وسائل الإطفاء؟", "Is there a sufficient number and appropriate types of fire extinguishers on site?"],
-        ["هل يتم فحص وسائل الإطفاء بشكل دوري وتتوفر خطط إخلاء؟", "Are fire extinguishers checked periodically and evacuation plans available?"],
-        ["هل يتم تخزين المواد القابلة للاشتعال في أماكن وعبوات مصرح بها؟", "Are flammable materials stored in authorized containers and locations?"],
-        ["هل يتم تأريض المعدات الكهربائية وصيانتها وتوفير لوحات تحذيرية كهربائية؟", "Is electrical equipment grounded/maintained with electrical warning signs?"],
-        ["هل يتم فحص وصيانة المعدات والآليات الثقيلة وتزويدها بوسائل إنذار وفلاشات تحذيرية؟", "Are heavy vehicles inspected/maintained with alarms and warning lights?"],
-        ["هل يتم إجراء فحص سنوي للأوناش والروافع واستخراج تصريح أعمال ساخنة عند الحاجة؟", "Are hoists/cranes inspected annually and Hot Work Permits issued before hot work?"]
+      type: "standard",
+      titleEn: "Construction project Checklist",
+      titleAr: "قائمة التحقق لموقع مشروع إنشائي",
+      metaMode: "site_contractor",
+      sections: [
+        {
+          en: "General Requirements", ar: "الموقع العام",
+          items: [
+            ["Are there safety labels and warnings on site?", "هل توجد ملصقات وتحذيرات خاصة بالسلامة بالموقع؟"],
+            ["Is there a first aid kit on site?", "هل يوجد صندوق إسعافات أولية بالموقع؟"],
+            ["Does the site have emergency phone numbers?", "هل يوجد بالموقع أرقام تليفونات الطوارئ بشكل واضح؟"],
+            ["Have workers' Passageways been defined?", "هل تم تحديد مسارات مرور العمال؟"]
+          ]
+        },
+        {
+          en: "Housekeeping", ar: "الترتيب والنظافة",
+          items: [
+            ["Is the site organized and clean in general?", "هل الموقع منظم ونظيف بشكل عام؟"],
+            ["Is construction waste being disposed daily?", "هل يتم التخلص يومياً من مخلفات البناء؟"],
+            ["Is the shoring system suitable for the soil type?", "هل نظام التدعيم مناسب لنوع التربة؟"],
+            ["Are there procedures for the disposal of hazardous substances?", "هل توجد إجراءات للتخلص من المواد الخطرة؟"],
+            ["Are the Passageways clean?", "هل الممرات ومسارات المشي نظيفة؟"],
+            ["Is there an adequate lighting?", "هل توجد إضاءة ملائمة؟"],
+            ["Are waste transport containers being provided and used?", "هل تم توفير واستخدام حاويات نقل المخلفات؟"],
+            ["Is there a potable water?", "هل تم توفير مياه صالحة للشرب؟"]
+          ]
+        },
+        {
+          en: "Safety Requirements", ar: "متطلبات السلامة",
+          items: [
+            ["Are exposed holes covered?", "هل تم تغطية الفتحات المكشوفة؟"],
+            ["Is the equipment secured?", "هل تم تأمين المعدات؟"],
+            ["Is there warning lights near the danger areas?", "هل يتم استخدام إضاءة تحذيرية بالقرب من أماكن الخطر؟"]
+          ]
+        },
+        {
+          en: "Fire protection", ar: "الوقاية من الحريق",
+          items: [
+            ["Is there sufficient number and appropriate types of fire extinguishers on site?", "هل يتوفر بالموقع العدد الكافي والأنواع المناسبة من وسائل الإطفاء؟"],
+            ["Have workers been trained to use firefighting methods?", "هل تم تدريب العمال على استخدام وسائل الإطفاء؟"],
+            ["Are fire extinguishers checked regularly?", "هل يتم فحص وسائل الإطفاء بشكل دوري؟"],
+            ["Are there evacuation plans in case of fire?", "هل توجد خطط إخلاء في حالة الحريق؟"]
+          ]
+        },
+        {
+          en: "Flammable substance", ar: "المواد القابلة للاشتعال",
+          items: [
+            ["Are the empty containers of flammable materials and liquids being disposed of?", "هل يتم التخلص من عبوات المواد والسوائل القابلة للاشتعال الفارغة؟"],
+            ["Are flammable materials and liquids placed in authorized containers only?", "هل يتم وضع المواد والسوائل القابلة للاشتعال في العبوات المصرح باستخدامها فقط؟"],
+            ["Are flammable materials and liquids stored in the appropriate places?", "هل يتم تخزين المواد والسوائل القابلة للاشتعال في الأماكن المناسبة؟"],
+            ["Are the flammable materials being appropriately marked?", "هل يتم تمييز المواد القابلة للاشتعال بشكل مناسب؟"]
+          ]
+        },
+        {
+          en: "Electrical Safety", ar: "السلامة الكهربائية",
+          items: [
+            ["Are electricity boxes being covered?", "هل يتم تغطية علب الكهرباء؟"],
+            ["Are electrical equipment properly stored and organized?", "هل يتم تخزين وتنظيم المعدات الكهربائية بشكل ملائم؟"],
+            ["Are electrical equipment and tools being maintained?", "هل يتم صيانة المعدات والأدوات الكهربائية؟"],
+            ["Are there maintenance records?", "هل توجد كروت وسجلات الصيانة؟"],
+            ["Is electrical equipment properly being grounded?", "هل يتم تأريض المعدات الكهربائية بشكل ملائم؟"],
+            ["Are invalid equipment marked until repaired or replaced?", "هل يتم تمييز المعدات غير الصالحة لحين إصلاحها أو استبدالها؟"],
+            ["Are electrical equipment used by trained and authorized staff?", "هل يتم استخدام المعدات الكهربائية بواسطة الأشخاص المدربين والمصرح لهم ؟"],
+            ["Does the site have warning and electrical safety signs?", "هل يوجد بالموقع لافتات تحذيرية وارشادية بالسلامة الكهربائية؟"]
+          ]
+        },
+        {
+          en: "PPE's", ar: "أدوات الحماية الشخصية",
+          items: [
+            ["Are PPE suitable for potential risks?", "هل ادوات الوقاية الشخصية مناسبة للمخاطر المحتملة؟"],
+            ["Have workers been trained to use personal protective tasks?", "هل تم تدريب العمال على استخدام مهمات الوقاية الشخصية؟"],
+            ["Are personal protective equipment checked before and after use?", "هل يتم فحص ادوات الوقاية الشخصية قبل وبعد الاستخدام؟"],
+            ["Is fall protection provided?", "هل تم توفير وسائل الحماية من السقوط؟"],
+            ["Is head protection provided?", "هل تم توفير وسائل حماية الرأس؟"],
+            ["Is face protection provided?", "هل تم توفير وسائل حماية الوجه؟"],
+            ["Were the means of protecting hands and feet provided?", "هل تم توفير وسائل حماية اليدين والقدمين؟"],
+            ["Are protective masks provided?", "هل تم توفير كمامات واقية؟"],
+            ["Is PPE cleaned and stored well?", "هل يتم تنظيف معدات الوقاية الشخصية وتخزينها بشكل جيد؟"],
+            ["Are employees committed to wearing PPE regularly?", "هل يلتزم العاملين بارتداء أدوات الحماية والوقاية الشخصية الكاملة باستمرار ؟"]
+          ]
+        },
+        {
+          en: "Hand Tools", ar: "العدد اليدوية",
+          items: [
+            ["Are the appropriate tools bring used for work?", "هل يتم استخدام العدد المناسبة للعمل؟"],
+            ["Are hand tools being checked before use?", "هل يتم فحص العدد اليدوية قبل الاستخدام؟"],
+            ["Are hand tools stored properly?", "هل يتم تخزين وحفظ العدد اليدوية بشكل ملائم؟"]
+          ]
+        },
+        {
+          en: "Ladders", ar: "السلالم",
+          items: [
+            ["Are the stairs checked and kept in good condition?", "هل يتم فحص السلالم والحفاظ عليها في حالة جيدة؟"],
+            ["Are the appropriate stairs used for each task?", "هل يتم استخدام السلالم المناسبة لكل مهمة؟"],
+            ["Are stairs secured from slipping or falling?", "هل يتم تأمين السلالم من الانزلاق أو السقوط؟"],
+            ["Do stairs extend one meter above the work surface?", "هل تمتد السلالم فوق سطح العمل بمسافة واحد متر؟"],
+            ["Are stairs compliant to the specifications and safe?", "هل السلالم مطابقة للمواصفات وآمنة؟"]
+          ]
+        },
+        {
+          en: "Scaffolds", ar: "السقالات",
+          items: [
+            ["Are scaffolds installed correctly?", "هل تم تركيب السقالات بطريقة صحيحة؟"],
+            ["Are the connectors used flawless and meet safety requirements?", "هل الوصلات المستخدمة خالية من العيوب وتحقق متطلبات الأمان؟"],
+            ["Are scaffolding set up on a fixed floor?", "هل تم إقامة السقالات على أرضية ثابتة؟"],
+            ["Are workers save from the risk of falling?", "هل تم حماية العاملين من مخاطر السقوط؟"],
+            ["Have workers been protected from the risk of material fall?", "هل تم وقاية العاملين من مخاطر سقوط المواد؟"],
+            ["Are safety ropes in good condition?", "هل احبال السلامة في حالة جيدة؟"],
+            ["Are the safety belts in good condition?", "هل أحزمة السلامة في حالة جيدة؟"],
+            ["Are scaffolds equipped with protection railings?", "هل تم تزويد السقالات بدرابزين للحماية؟"],
+            ["Are scaffolding installed from safe materials?", "هل تم تركيب منصات السقالة من مواد آمنة؟"]
+          ]
+        },
+        {
+          en: "Heavy Vehicles", ar: "المعدات والآليات الثقيلة",
+          items: [
+            ["Are heavy equipment inspected and maintained?", "هل يتم عمل فحص وصيانة للمعدات الثقيلة؟"],
+            ["Is heavy equipment equipped with audio alarms?", "هل تم تزويد المعدات الثقيلة بوسائل إنذار سمعية؟"],
+            ["Do the lights, ballasts and warning signals of the equipment work well?", "هل أضواء وكوابح وإشارات تحذير المعدات تعمل بشكل جيد؟"],
+            ["Is the equipment placed in a safe place when not in use?", "هل توضع المعدات في مكان آمن عندما لا يتم استخدامها؟"],
+            ["Do heavy equipment contain flash warning lights?", "هل تحتوي المعدات الثقيلة على فلاشات تحذيرية ضوئية؟"]
+          ]
+        },
+        {
+          en: "Hoists & Cranes", ar: "الأوناش والرافع",
+          items: [
+            ["Is there an annual inspection of hoists and cranes?", "هل يتم عمل فحص سنوي للأوناش والروافع؟"],
+            ["Are specialized operators selected?", "هل يتم اختيار مشغلين مختصين؟"],
+            ["Do operators test hoists and cranes daily before use?", "هل يقوم المشغلون باختبار الأوناش والروافع يومياً قبل الاستخدام؟"],
+            ["Is a load test done?", "هل يتم عمل اختبار للأحمال؟"],
+            ["Are hoists and cranes equipped with audiovisual alarms?", "هل تم تزويد الأوناش والروافع بوسائل إنذار سمعية وضوئية؟"],
+            ["Are hoists and cranes equipped with a signboard for loads?", "هل تم تزويد الأوناش والروافع بلوحة توضيحية للأحمال؟"]
+          ]
+        },
+        {
+          en: "Welding & Cutting", ar: "أعمال اللحام والقطع",
+          items: [
+            ["Are the welders and cutters qualified?", "هل القائمين بأعمال اللحام والقطع مؤهلين؟"],
+            ["Are welding cylinders and equipment properly stored?", "هل يتم تخزين أسطوانات ومعدات اللحام بشكل ملائم؟"],
+            ["Is personal protective equipment used?", "هل يتم استخدام مهمات الوقاية الشخصية؟"],
+            ["Are there fire extinguishers near workplaces?", "هل توجد طفايات حريق بالقرب من أماكن العمل؟"],
+            ["Is a \"Hot Permit to work\" made before starting?", "هل يتم عمل \"تصريح أعمال ساخنة\" قبل البدء ؟"],
+            ["Is the welding equipment grounded?", "هل يتم تأريض معدات اللحام؟"],
+            ["Is the workplace checked for hazardous materials before starting?", "هل يتم فحص مكان العمل من حيث وجود مواد خطرة قبل البدء؟"],
+            ["Is there a proper ventilation in the workplace?", "هل توجد تهوية مناسبة في مكان العمل؟"]
+          ]
+        }
       ]
     },
     {
       id: "crane",
-      title: "قائمة التحقق من الرافعات المتحركة (Mobile Cranes Checklist)",
-      items: [
-        ["هل تقف معدة الرفع على أرضية صلبة ومتماسكة؟", "Does lifting equipment stand on a solid and consistent floor?"],
-        ["هل تخضع معدة الرفع للصيانة والفحص الدوري من جهة خارجية معتمدة؟", "Is lift equipment serviced and inspected by a certified third party?"],
-        ["هل جميع الخطافات تستخدم وفق توصيات الجهة الصانعة؟", "Are all hooks used in accordance with manufacturer recommendations?"],
-        ["هل توجد لوحة توضح الحمولة القصوى لمعدة الرفع؟", "Is there a load chart/board showing maximum load capacity?"],
-        ["هل تم تأمين منطقة العمل ووضع العلامات التحذيرية قبل العمل؟", "Is work area secured and warning signs set before work?"],
-        ["هل أذرع التشغيل وأنظمة التحكم سليمة وعليها علامات واضحة؟", "Are operating arms and control systems intact and clearly marked?"],
-        ["هل تم التأكد من سلامة وايرات الرفع وعدم وجود عيوب بها؟", "Is wire rope safety ensured with no defects?"],
-        ["هل مشغل معدة الرفع مؤهل ومدرك بتعليمات السلامة؟", "Is the crane operator qualified and aware of safety instructions?"],
-        ["هل يتوفر جهاز يبين زاوية ميلان البوم وطول الامتداد ونصف قطر الحمل؟", "Are Boom Angle Indicator and Load Radius indicators clear to the operator?"],
-        ["هل حالة الطقس والرياح مستقرة ولا تشكل خطورة على عمل الرافعة؟", "Is weather and wind stable without posing risk to lifting work?"],
-        ["هل سلة حمل الأفراد مفحوصة ومزودة بدرابزين وباب مؤمّن وحبل توجيه (Tag Line)؟", "Is personnel basket certified with guardrails, locked door, and tag line?"]
+      type: "standard",
+      titleEn: "Mobile Cranes Checklist",
+      titleAr: "قائمة التحقق من الرافعات المتحركة",
+      metaMode: "site_operator",
+      sections: [
+        {
+          en: "Mobile Cranes", ar: "الأوناش المتحركة",
+          items: [
+            ["Does the lifting equipment stand on a solid and consistent floor?", "هل تقف معدة الرفع على أرضية صلبة ومتماسكة؟"],
+            ["Is the lift equipment fully serviced by a third party?", "هل تخضع معدة الرفع بشكل كامل للصيانة الدورية من جهة خارجية؟"],
+            ["Are all hooks used in accordance with the manufacturer's recommendations?", "هل جميع الخطافات تستخدم وفقا لتوصيات الجهة الصانعة؟"],
+            ["Is there a board showing the maximum load capacity of the lifting equipment?", "هل توجد لوحة توضح الحمولة القصوى لمعدة الرفع؟"],
+            ["Is the work area secured and warning labels set before work?", "هل تم تأمين منطقة العمل ووضع العلامات التحذيرية قبل العمل؟"],
+            ["Are operating arms intact and clearly marked?", "هل أذرع التشغيل سليمة وعليها علامات واضحة؟"],
+            ["Is the safety of cable wires ensured and it has no defects?", "هل تم التأكد من سلامة وايرات الرفع وعدم وجود عيوب بها؟"],
+            ["Is the lift equipment operator qualified and aware of safety instructions?", "هل مشغل معدة الرفع مؤهل ومدرك بتعليمات السلامة؟"],
+            ["Are the control and guidance systems intact and clearly marked?", "هل أنظمة التحكم والتوجيه سليمة وعليها علامات واضحة؟"],
+            ["Is there protective barrier on driver's cab?", "يوجد حاجز واقي على كبينة السائق؟"],
+            ["Does the mobile lifting equipment have warning lights?", "هل يوجد على معدة الرفع المتحركة أضواء تحذيرية؟"],
+            ["Is the lifting hook unharmed?", "هل خطاف الرفع سليم من التلفيات؟"],
+            ["Is there a device that shows the Boom Angle Indicator and this device is in a clear place for the winch operator?", "هل يوجد جهاز يبين زاوية ميلان البوم (Boom Angle Indicator) ويكون هذا الجهاز في مكان واضح لمشغل الونش؟"],
+            ["Is there a device that shows the length of boom and the distance between it and the middle of the wheels of the crane (Load Radius)?", "هل يتوفر جهاز يبين طول امتداد البوم والمسافة بينها وبين منتصف عجلات الونش (Load Radius)؟"],
+            ["Is weather and wind stable and does not pose risk to the work of lifting equipment?", "هل حالة الطقس والرياح مستقرة ولا تشكل خطورة على عمل معدة الرفع ؟"],
+            ["Are employees committed on wearing PPE?", "هل العاملين ملتزمين بارتداء مهمات الوقاية الشخصية؟"],
+            ["Is there a record to examine and test the lifting equipment?", "هل يوجد سجل الفحص واختبار معدة الرفع؟"]
+          ]
+        },
+        {
+          en: "Personal Basket", ar: "سلة حمل الأفراد",
+          items: [
+            ["Is the basket checked by an external specialist?", "هل تم فحص السلة من قبل جهة مختصة خارجية؟"],
+            ["Is there a plate on the basket showing the weight of the basket and its maximum load?", "هل توجد لوحة تثبت على السلة تبين وزن السلة وحمولتها القصوى؟"],
+            ["Is there a handrail with upper, middle and foot protection?", "هل يتوفر دربزين مكون من جزء علوي وجزء أوسط وجزء لحماية القدم؟"],
+            ["Is there a bottom barrier to prevent the fall of equipment and materials from the basket?", "هل يوجد حاجز سفلي لمنع سقوط المعدات والمواد من السلة ؟"],
+            ["Availability of a door for the basket so that it is locked and does not open outside in the case of lifting personnel and is equipped with a device to tighten it and prevents the opening of the door during uplifting the basket?", "توفر باب للسلة بحيث يكون مؤمنا ولا يفتح للخارج في حالة رفع الأفراد ويكون مزودا بجهاز لإحكام إغلاقه ويمنع فتح الباب أثناء ارتفاع السلة؟"],
+            ["The necessity for the upper part of the basket (roof) to protect workers from the dangers of falling materials, with the height of this ceiling being appropriate to the length of individuals?", "ضرورة توفر جزء علوي للسلة (سقف) لحماية العاملين من مخاطر المواد المتساقطة، مع ضرورة أن يكون ارتفاع هذا السقف مناسبا لطول الأفراد؟"],
+            ["Is there a special rope (Tag Line) to be used to move the basket while lifting it?", "هل يوجد حبل خاص (Tag Line) لاستخدامه في تحريك السلة أثناء رفعها؟"],
+            ["The necessity of the workers in the basket to use the helmet?", "ضرورة أن يقوم العاملين الموجودين بالسلة باستخدام خوذة الراس؟"],
+            ["Are workers insured from falling hazards and provided with safety belts and ropes?", "هل تم تأمين العاملين من مخاطر السقوط وتوفير أحزمة وحبال السلامة؟"]
+          ]
+        }
       ]
     },
     {
       id: "ladders",
-      title: "قائمة التحقق من مخاطر العمل على ارتفاعات - السلالم (Ladders Checklist)",
-      items: [
-        ["هل يتم فحص السلالم والمحافظة عليها في حالة جيدة؟", "Are ladders checked and maintained in good condition?"],
-        ["هل جميع درجات السلم سليمة ولا يوجد بها عيوب؟", "Are all ladder steps intact and without defects?"],
-        ["هل الدرجات غير مغطاة بالبوية أو الدهان؟", "Are steps not covered with paint?"],
-        ["هل الدرجات خالية من الزيوت أو الشحوم؟", "Are steps free of oil or grease?"],
-        ["هل يوجد أرجل مانعة للانزلاق عند الأطراف السفلية للسلم؟", "Are there non-slip feet at the bottom of the ladder?"],
-        ["هل السلالم مطابقة للمواصفات وذات متانة كافية للعمل بها؟", "Are ladders compliant and sufficiently durable for work?"],
-        ["هل تم وقاية العاملين من مخاطر السقوط وسقوط المواد؟", "Have workers been protected from falling and falling materials?"],
-        ["هل يتم تغطية الفتحات الأرضية بحواجز مناسبة لأبعاد الفتحات؟", "Are floor openings covered with appropriate barriers?"]
+      type: "standard",
+      titleEn: "Ladders Checklist",
+      titleAr: "قائمة التحقق من مخاطر العمل على ارتفاعات (السلالم)",
+      metaMode: "site_operator",
+      sections: [
+        {
+          en: "Requirements", ar: "المتطلبات",
+          items: [
+            ["Are the stairs checked and maintained to be in a good condition?", "هل يتم فحص السلالم والمحافظة عليها في حالة جيدة؟"],
+            ["Are all the steps of the ladder intact and without defects?", "هل جميع درجات السلم سليمة ولا يوجد بها عيوب؟"],
+            ["Are the steps not covered with paint?", "هل الدرجات غير مغطاة بالبوية أو الدهان؟"],
+            ["Are steps free of oil or grease?", "هل الدرجات خالية من الزيوت أو الشحوم؟"],
+            ["Are there non-slip legs at the bottom edges of the ladder?", "هل يوجد أرجل مانعة للانزلاق عند الأطراف السفلية للسلم؟"],
+            ["Are stairs identical and safe?", "هل السلالم مطابقة وآمنة؟"],
+            ["Are stairs sufficiently durable to work with?", "هل السلالم ذات متانة كافية للعمل بها؟"],
+            ["Have workers been protected from the risk of falling?", "هل تم وقاية العاملين من مخاطر السقوط؟"],
+            ["Have workers been protected from the risk of material fall?", "هل تم وقاية العاملين من مخاطر سقوط المواد؟"],
+            ["Are floor openings covered with appropriate barriers to the dimensions of these openings?", "هل يتم تغطية الفتحات الأرضية بحواجز مناسبة لأبعاد هذه الفتحات؟"]
+          ]
+        }
       ]
     },
     {
       id: "fire",
-      title: "نموذج التفتيش الدوري على معدات ووسائل إنذار وإطفاء الحريق (Fire Alarm & Firefighting Checklist)",
-      items: [
-        ["هل توجد النوعيات المناسبة من طفايات الحريق لمختلف أنواع الحرائق المحتملة؟", "Are appropriate types of fire extinguishers available for potential fires?"],
-        ["هل عدد طفايات الحريق كافٍ لتغطية الموقع ومواقعها واضحة وسهلة الوصول؟", "Is extinguisher count sufficient with clear and accessible locations?"],
-        ["هل تم تعليق الطفايات بارتفاع مناسب وتتوفر بطاقة الصيانة ومفتاح الأمان؟", "Are extinguishers mounted at proper height with maintenance card and safety pin?"],
-        ["هل توجد بطانيات حريق ويتم فحصها دورياً وتخزينها بشكل آمن؟", "Are fire blankets available, periodically checked, and safely stored?"],
-        ["هل حنفيات الحريق مرقمة وفي حالة جيدة ولا يوجد بها تسرب للمياه؟", "Are fire hydrants numbered, in good condition, and free of leaks?"],
-        ["هل صناديق وخراطيم الحريق بحالة جيدة وموزعة وتُفحص شهرياً؟", "Are fire cabinets and hoses in good condition, well distributed, and checked monthly?"],
-        ["هل يتوفر نظام الإطفاء بالمرشات الآلية ويعمل بحالة جيدة ويُفحص كل 6 أشهر؟", "Is sprinkler system available, operational, and checked every six months?"],
-        ["هل يعمل نظام الإنذار المبكر بشكل جيد وتُفحص لوحات الإنذار الرئيسية يومياً؟", "Does early warning alarm work well and main panels checked daily?"]
+      type: "standard",
+      titleEn: "Fire Alarm Equipment Inspection Checklist",
+      titleAr: "نموذج التفتيش الدوري على معدات ووسائل إنذار وإطفاء الحريق",
+      metaMode: "project_contract",
+      sections: [
+        {
+          en: "Fire Extinguishers", ar: "طفايات الحريق",
+          items: [
+            ["Are there appropriate types of fire extinguishers for different types of potential fires on site?", "هل توجد النوعيات المناسبة من طفايات الحريق لمختلف أنواع الحرائق المحتملة بالموقع؟"],
+            ["Is the number of fire extinguishers sufficient to cover the site?", "هل عدد طفايات الحريق كافي لتغطية الموقع؟"],
+            ["Are the extinguisher locations clear and accessible?", "هل مواقع الطفايات واضحة وسهل الوصول لها؟"],
+            ["Are extinguishers attached at an appropriate height?", "هل تم تعليق الطفايات بارتفاع مناسب؟"],
+            ["Are extinguishers inspected and maintained periodically?", "هل يتم فحص وصيانة الطفايات دوريا؟"],
+            ["Is there a maintenance card on the extinguisher?", "هل يوجد بطاقة الصيانة على الطفاية؟"],
+            ["Do fire extinguishers have a safety key?", "هل تحتوي طفايات الحريق على مفتاح أمان؟"]
+          ]
+        },
+        {
+          en: "Fire Blankets", ar: "بطانيات الحريق",
+          items: [
+            ["Is there a fire blanket, especially in laboratories?", "هل يوجد بطانية حريق وخصوصا بالمختبرات؟"],
+            ["Are they periodically checked and validated?", "هل يتم فحصها دوريا والتأكد من صلاحيتها؟"],
+            ["Is it stored safely?", "هل يتم تخزينها بشكل آمن؟"]
+          ]
+        },
+        {
+          en: "Fire Hydrants", ar: "حنفيات الحريق",
+          items: [
+            ["Are the Water taps numbered and in good condition?", "هل حنفيات المياه مرقمة وفي حالة جيدة؟"],
+            ["Are hoses and hose fittings in good condition?", "هل البلوف ووصلات الخراطيم بحالة جيدة؟"],
+            ["Is there a water leak from the tap?", "هل يوجد تسرب للمياه من الحنفية؟"],
+            ["Are the Water taps appropriately distributed and cover all over the site?", "هل حنفيات المياه موزعة بشكل مناسب وتغطي جميع أنحاء الموقع؟"],
+            ["Are the Water taps checked annually?", "هل يتم فحص مواقع حنفيات المياه سنويا؟"]
+          ]
+        },
+        {
+          en: "Fire Cabinets", ar: "صناديق وخراطيم الحريق",
+          items: [
+            ["Are fire boxes in good condition?", "هل صناديق الحريق بحالة جيدة؟"],
+            ["Are the water hoses in good condition?", "هل خراطيم المياه بحالة جيدة؟"],
+            ["Is there a water leakage from the hoses?", "هل يوجد تسرب للمياه من الخراطيم؟"],
+            ["Are fire boxes distributed appropriately and cover all parts of the site?", "هل صناديق الحريق موزعة بشكل مناسب وتغطي جميع أنحاء الموقع؟"],
+            ["Are the boxes and hoses checked monthly?", "هل يتم فحص صناديق وخراطيم المياه شهريا؟"]
+          ]
+        },
+        {
+          en: "Sprinklers Systems", ar: "أنظمة الإطفاء بالماء الثابتة",
+          items: [
+            ["Is the fire sprinkler system available on site?", "هل يتوفر بالموقع نظام الإطفاء بالمرشات الآلية؟"],
+            ["Are there illustrative boards to distribute systems, their locations and how they work?", "هل يوجد لوحات توضيحية لتوزيع الأنظمة وأماكنها وكيفية عملها؟"],
+            ["Is the automatic extinguishing system working in good condition and fit for operation?", "هل نظام الإطفاء الآلي يعمل بحالة جيدة وصالح للتشغيل؟"],
+            ["Is the dashboard clear and has special marks?", "هل لوحة التشغيل الرئيسية واضحة وعليها علامات مميزة؟"],
+            ["Is the automatic operating system checked every six months?", "هل يتم فحص نظام التشغيل الأوتوماتيكي كل ستة أشهر؟"],
+            ["Is there a system maintenance log?", "هل يوجد سجل صيانة للنظام؟"]
+          ]
+        },
+        {
+          en: "Fire Alarm Systems", ar: "أنظمة الإنذار المبكر ضد الحريق",
+          items: [
+            ["Does the early warning system work well?", "هل يعمل نظام الإنذار المبكر بشكل جيد؟"],
+            ["Is the automatic alarm system maintained, examined and tested monthly?", "هل يتم صيانة وفحص واختبار نظام الإنذار الآلي بشكل شهري؟"],
+            ["Are the main alarm panels checked daily for malfunctions?", "هل يتم فحص لوحات الإنذار الرئيسية يوميا لاكتشاف الأعطال؟"],
+            ["Are there illustrative boards to distribute systems, their locations and how they work?", "هل يوجد لوحات توضيحية لتوزيع الأنظمة وأماكنها وكيفية عملها؟"]
+          ]
+        }
       ]
     }
   ];
 
-  function escapeHtml(s) {
+  function esc(s) {
     return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
 
+  function chk(cond) { return cond ? "☑" : "☐"; }
+
   function populateChecklists() {
     const sel = document.getElementById("checklistSelect");
-    sel.innerHTML = checklists.map((c, idx) => `<option value="${idx}">${escapeHtml(c.title)}</option>`).join("");
+    sel.innerHTML = forms.map((f, i) => `<option value="${i}">${i + 1}. ${esc(f.titleAr)} — ${esc(f.titleEn)}</option>`).join("");
     onChecklistChange();
   }
 
-  function getActiveChecklist() {
+  function getActiveForm() {
     const idx = parseInt(document.getElementById("checklistSelect").value || "0", 10);
-    return checklists[idx] || checklists[0];
+    return forms[idx] || forms[0];
+  }
+
+  function ensureFormState(fId) {
+    if (!state[fId]) state[fId] = { top: "", eval: {}, evid: {}, ans: {} };
+    return state[fId];
   }
 
   function onChecklistChange() {
-    const cl = getActiveChecklist();
-    document.getElementById("activeChecklistTitle").textContent = "2. " + cl.title;
-    renderChecklistItems();
-    renderReport();
+    const f = getActiveForm();
+    document.getElementById("activeChecklistTitle").textContent = "2. " + f.titleAr + " (" + f.titleEn + ")";
+    renderInputControls();
+    renderOfficialForm();
   }
 
-  function renderChecklistItems() {
-    const cl = getActiveChecklist();
-    if (!answers[cl.id]) answers[cl.id] = {};
+  function renderInputControls() {
+    const f = getActiveForm();
+    const st = ensureFormState(f.id);
     const box = document.getElementById("checklistItemsContainer");
 
-    box.innerHTML = cl.items.map((pair, i) => {
-      const val = answers[cl.id][i] || "";
-      return `
-        <div class="checklist-item">
-          <div class="checklist-q">${i + 1}. ${escapeHtml(pair[0])}</div>
-          <div class="checklist-en">${escapeHtml(pair[1])}</div>
+    if (f.type === "ppe") {
+      let html = `
+        <div class="checklist-item" style="background:#e6f4f9;border-color:#7dd3fc;">
+          <div class="checklist-q">${esc(f.topQuestionAr)}</div>
+          <div class="checklist-en">${esc(f.topQuestionEn)}</div>
           <div class="radio-group">
-            <label class="radio-pill"><input type="radio" name="ans_${cl.id}_${i}" value="YES" ${val === "YES" ? "checked" : ""} onchange="setAnswer('${cl.id}', ${i}, 'YES')"> نعم (YES)</label>
-            <label class="radio-pill"><input type="radio" name="ans_${cl.id}_${i}" value="NO" ${val === "NO" ? "checked" : ""} onchange="setAnswer('${cl.id}', ${i}, 'NO')"> لا (NO)</label>
-            <label class="radio-pill"><input type="radio" name="ans_${cl.id}_${i}" value="NA" ${val === "NA" ? "checked" : ""} onchange="setAnswer('${cl.id}', ${i}, 'NA')"> غير منطبق (NA)</label>
+            <label class="radio-pill"><input type="radio" name="ppe_top" value="YES" ${st.top==="YES"?"checked":""} onchange="setPpeTop('YES')"> Yes</label>
+            <label class="radio-pill"><input type="radio" name="ppe_top" value="NO" ${st.top==="NO"?"checked":""} onchange="setPpeTop('NO')"> No</label>
           </div>
-        </div>
-      `;
-    }).join("");
-    updateStats();
-  }
+        </div>`;
 
-  function setAnswer(clId, idx, val) {
-    if (!answers[clId]) answers[clId] = {};
-    answers[clId][idx] = val;
-    updateStats();
-    renderReport();
-  }
+      html += f.items.map((pair, i) => {
+        const ev = st.eval[i] || "";
+        const ed = st.evid[i] || "";
+        return `
+          <div class="checklist-item">
+            <div class="checklist-q">${i + 1}. ${esc(pair[1])}</div>
+            <div class="checklist-en">${esc(pair[0])}</div>
+            <div class="radio-group" style="margin-bottom:6px;">
+              <span class="ppe-group-label">التقييم (Evaluate):</span>
+              <label class="radio-pill"><input type="radio" name="ppe_ev_${i}" value="YES" ${ev==="YES"?"checked":""} onchange="setPpeVal('eval',${i},'YES')"> Yes</label>
+              <label class="radio-pill"><input type="radio" name="ppe_ev_${i}" value="NO" ${ev==="NO"?"checked":""} onchange="setPpeVal('eval',${i},'NO')"> No</label>
+              <label class="radio-pill"><input type="radio" name="ppe_ev_${i}" value="NA" ${ev==="NA"?"checked":""} onchange="setPpeVal('eval',${i},'NA')"> N/A</label>
+            </div>
+            <div class="radio-group">
+              <span class="ppe-group-label">الدليل (Evidence):</span>
+              <label class="radio-pill"><input type="radio" name="ppe_ed_${i}" value="YES" ${ed==="YES"?"checked":""} onchange="setPpeVal('evid',${i},'YES')"> Yes</label>
+              <label class="radio-pill"><input type="radio" name="ppe_ed_${i}" value="NO" ${ed==="NO"?"checked":""} onchange="setPpeVal('evid',${i},'NO')"> No</label>
+            </div>
+          </div>`;
+      }).join("");
+      box.innerHTML = html;
+      return;
+    }
 
-  function updateStats() {
-    const cl = getActiveChecklist();
-    const map = answers[cl.id] || {};
-    let yesC = 0, noC = 0, naC = 0;
-    cl.items.forEach((_, i) => {
-      if (map[i] === "YES") yesC++;
-      else if (map[i] === "NO") noC++;
-      else if (map[i] === "NA") naC++;
+    let html = "";
+    f.sections.forEach((sec, sIdx) => {
+      html += `<div class="subsec-banner"><span>${esc(sec.ar)}</span><span class="en">${esc(sec.en)}</span></div>`;
+      sec.items.forEach((pair, iIdx) => {
+        const key = `${sIdx}_${iIdx}`;
+        const val = st.ans[key] || "";
+        html += `
+          <div class="checklist-item">
+            <div class="checklist-q">${iIdx + 1}. ${esc(pair[1])}</div>
+            <div class="checklist-en">${esc(pair[0])}</div>
+            <div class="radio-group">
+              <label class="radio-pill"><input type="radio" name="ans_${f.id}_${key}" value="YES" ${val==="YES"?"checked":""} onchange="setStdAns('${f.id}','${key}','YES')"> YES</label>
+              <label class="radio-pill"><input type="radio" name="ans_${f.id}_${key}" value="NO" ${val==="NO"?"checked":""} onchange="setStdAns('${f.id}','${key}','NO')"> NO</label>
+              <label class="radio-pill"><input type="radio" name="ans_${f.id}_${key}" value="NA" ${val==="NA"?"checked":""} onchange="setStdAns('${f.id}','${key}','NA')"> NA</label>
+            </div>
+          </div>`;
+      });
     });
-    document.getElementById("statsBar").innerHTML = `
-      <span class="stat-badge stat-yes">مطابق (YES): ${yesC}</span>
-      <span class="stat-badge stat-no">غير مطابق (NO): ${noC}</span>
-      <span class="stat-badge">غير منطبق (NA): ${naC}</span>
-      <span class="stat-badge">الإجمالي: ${cl.items.length}</span>
-    `;
+    box.innerHTML = html;
   }
+
+  function setPpeTop(v) { ensureFormState("ppe").top = v; renderOfficialForm(); }
+  function setPpeVal(kind, i, v) { ensureFormState("ppe")[kind][i] = v; renderOfficialForm(); }
+  function setStdAns(fId, key, v) { ensureFormState(fId).ans[key] = v; renderOfficialForm(); }
 
   function filterProjects() {
     const f = document.getElementById("inspectorFilter").value;
@@ -589,7 +934,7 @@
   function onProjectChange() {
     const p = getSelectedProject();
     document.getElementById("siteInput").value = p.location;
-    renderReport();
+    renderOfficialForm();
   }
 
   function handlePhotos(files) {
@@ -598,7 +943,7 @@
       reader.onload = e => {
         sitePhotos.push(e.target.result);
         renderThumbs();
-        renderReport();
+        renderOfficialForm();
       };
       reader.readAsDataURL(file);
     });
@@ -609,14 +954,13 @@
       <div class="photo-thumb">
         <img src="${src}" alt="صورة">
         <button type="button" onclick="removePhoto(${i})">×</button>
-      </div>
-    `).join("");
+      </div>`).join("");
   }
 
   function removePhoto(i) {
     sitePhotos.splice(i, 1);
     renderThumbs();
-    renderReport();
+    renderOfficialForm();
   }
 
   function setupSig(canvasId, key) {
@@ -631,137 +975,365 @@
       return { x: ((t ? t.clientX : e.clientX) - r.left) * (canvas.width / r.width), y: ((t ? t.clientY : e.clientY) - r.top) * (canvas.height / r.height) };
     };
     canvas.addEventListener("mousedown", e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    canvas.addEventListener("mousemove", e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderReport(); });
+    canvas.addEventListener("mousemove", e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderOfficialForm(); });
     window.addEventListener("mouseup", () => { drawing = false; });
     canvas.addEventListener("touchstart", e => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
-    canvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderReport(); }, { passive: false });
+    canvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderOfficialForm(); }, { passive: false });
     canvas.addEventListener("touchend", () => { drawing = false; });
   }
 
   function clearSignature(key) {
-    const canvasId = key === "insp" ? "sigInsp" : "sigResp";
-    const c = document.getElementById(canvasId);
+    const c = document.getElementById(key === "insp" ? "sigInsp" : "sigResp");
     c.getContext("2d").clearRect(0, 0, c.width, c.height);
     sigs[key] = "";
-    renderReport();
+    renderOfficialForm();
   }
 
-  function renderReport() {
-    const p = getSelectedProject();
-    const cl = getActiveChecklist();
-    const map = answers[cl.id] || {};
-    const sectorUnit = document.getElementById("sectorUnitInput").value.trim();
-    const site = document.getElementById("siteInput").value.trim() || p.location;
-    const crew = document.getElementById("crewInput").value.trim() || "-";
-    const inspName = document.getElementById("inspectorNameSelect").value;
-    const inspDate = document.getElementById("inspDate").value;
-    const respName = document.getElementById("siteRespName").value.trim() || "-";
-    const notes = document.getElementById("notesInput").value.trim() || "-";
-    const totalPages = 1 + Math.ceil(sitePhotos.length / 2);
-
-    const inspSigImg = sigs.insp ? `<img src="${sigs.insp}" style="max-height:28px;max-width:95px;display:block;margin:0 auto;">` : "";
-    const respSigImg = sigs.resp ? `<img src="${sigs.resp}" style="max-height:28px;max-width:95px;display:block;margin:0 auto;">` : "";
-
-    const rowsHtml = cl.items.map((pair, i) => {
-      const a = map[i] || "-";
-      const cls = a === "NO" ? "td-no" : (a === "YES" ? "td-yes" : "td-center");
+  function buildMetaTableHtml(f, p, sector, unit, sup, site, crew, dStr) {
+    if (f.metaMode === "site_operator") {
       return `
+        <table class="nwc-table">
+          <tr>
+            <td class="nwc-lbl" style="width:18%;">Sector<br>القطاع</td>
+            <td class="nwc-val" style="width:32%;">${esc(sector)}</td>
+            <td class="nwc-lbl" style="width:18%;">WDS's/CBU's<br>خدمات المياه / الوحدة</td>
+            <td class="nwc-val" style="width:32%;">${esc(unit)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">Site<br>اسم الموقع</td>
+            <td class="nwc-val">${esc(p.name)}</td>
+            <td class="nwc-lbl">Supervision<br>الجهة المشرفة</td>
+            <td class="nwc-val">${esc(sup)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">Operator<br>مقاول التشغيل</td>
+            <td class="nwc-val">${esc(p.company)}</td>
+            <td class="nwc-lbl">Address<br>العنوان</td>
+            <td class="nwc-val">${esc(site)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">Crew Total / عدد العاملين</td>
+            <td class="nwc-val">${esc(crew)}</td>
+            <td class="nwc-lbl">Date / التاريخ</td>
+            <td class="nwc-val" style="direction:ltr;">${esc(dStr)}</td>
+          </tr>
+        </table>`;
+    }
+    if (f.metaMode === "site_contractor") {
+      return `
+        <table class="nwc-table">
+          <tr>
+            <td class="nwc-lbl" style="width:18%;">Sector<br>القطاع</td>
+            <td class="nwc-val" style="width:32%;">${esc(sector)}</td>
+            <td class="nwc-lbl" style="width:18%;">WDS's/CBU's<br>خدمات المياه / الوحدة</td>
+            <td class="nwc-val" style="width:32%;">${esc(unit)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">Site<br>اسم المشروع</td>
+            <td class="nwc-val">${esc(p.name)}</td>
+            <td class="nwc-lbl">Supervision<br>الجهة المشرفة</td>
+            <td class="nwc-val">${esc(sup)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">Contractor<br>اسم المقاول</td>
+            <td class="nwc-val">${esc(p.company)}</td>
+            <td class="nwc-lbl">Address<br>العنوان</td>
+            <td class="nwc-val">${esc(site)}</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">Crew Total / عدد العاملين</td>
+            <td class="nwc-val">${esc(crew)}</td>
+            <td class="nwc-lbl">Date / التاريخ</td>
+            <td class="nwc-val" style="direction:ltr;">${esc(dStr)}</td>
+          </tr>
+        </table>`;
+    }
+    return `
+      <table class="nwc-table">
         <tr>
-          <td class="td-center" style="width:6%;">${i + 1}</td>
-          <td style="width:44%;">${escapeHtml(pair[0])}</td>
-          <td style="width:35%;direction:ltr;text-align:left;font-family:Arial,sans-serif;font-size:11.5px;">${escapeHtml(pair[1])}</td>
-          <td class="${cls}" style="width:15%;">${escapeHtml(a)}</td>
+          <td class="nwc-lbl" style="width:18%;">Sector<br>القطاع</td>
+          <td class="nwc-val" style="width:32%;">${esc(sector)}</td>
+          <td class="nwc-lbl" style="width:18%;">WDS’s/ CBU’s<br>خدمات المياه/ الوحدة</td>
+          <td class="nwc-val" style="width:32%;">${esc(unit)}</td>
         </tr>
-      `;
-    }).join("");
+        <tr>
+          <td class="nwc-lbl">Project Name<br>اسم المشروع</td>
+          <td class="nwc-val">${esc(p.name)}</td>
+          <td class="nwc-lbl">Supervision<br>الجهة المشرفة</td>
+          <td class="nwc-val">${esc(sup)}</td>
+        </tr>
+        <tr>
+          <td class="nwc-lbl">Contractor<br>المقاول</td>
+          <td class="nwc-val">${esc(p.company)}</td>
+          <td class="nwc-lbl">Contract # (PO)<br>رقم العقد</td>
+          <td class="nwc-val" style="direction:ltr;">${esc(p.contract)}</td>
+        </tr>
+        <tr>
+          <td class="nwc-lbl">Crew Total / عدد العاملين</td>
+          <td class="nwc-val">${esc(crew)}</td>
+          <td class="nwc-lbl">Date / التاريخ</td>
+          <td class="nwc-val" style="direction:ltr;">${esc(dStr)}</td>
+        </tr>
+      </table>`;
+  }
 
-    const page1 = `
-      <div class="insp-page">
-        <div class="insp-title">${escapeHtml(cl.title)}</div>
-        <table class="insp-table">
-          <tr>
-            <td class="th-blue" style="width:18%;">المقاول</td>
-            <td class="td-center" style="width:32%;">${escapeHtml(p.company)}</td>
-            <td class="th-blue" style="width:18%;">القطاع / الوحدة</td>
-            <td class="td-center" style="width:32%;">${escapeHtml(sectorUnit)}</td>
-          </tr>
-          <tr>
-            <td class="th-blue">المشروع (عقد ${escapeHtml(p.contract)})</td>
-            <td class="td-center">${escapeHtml(p.name)}</td>
-            <td class="th-blue">الموقع / عدد العاملين</td>
-            <td class="td-center">${escapeHtml(site)} | ${escapeHtml(crew)}</td>
-          </tr>
-          <tr>
-            <td class="th-blue">الإدارة المشرفة</td>
-            <td class="td-center">شركة مجموعة العمرو للاستشارات الهندسية</td>
-            <td class="th-blue">تاريخ التفتيش</td>
-            <td class="td-center">${escapeHtml(inspDate)}</td>
-          </tr>
-        </table>
+  function renderOfficialForm() {
+    const f = getActiveForm();
+    const st = ensureFormState(f.id);
+    const p = getSelectedProject();
+    const sector = document.getElementById("sectorInput").value.trim();
+    const unit = document.getElementById("unitInput").value.trim();
+    const sup = document.getElementById("supervisionInput").value.trim();
+    const site = document.getElementById("siteInput").value.trim() || p.location;
+    const crew = document.getElementById("crewInput").value.trim();
+    const dStr = document.getElementById("inspDate").value;
+    const inspName = document.getElementById("inspectorNameSelect").value;
+    const inspTitle = document.getElementById("inspectorTitleInput").value.trim();
+    const respName = document.getElementById("siteRespName").value.trim();
+    const respTitle = document.getElementById("siteRespTitle").value.trim();
+    const inspSigImg = sigs.insp ? `<img src="${sigs.insp}" style="max-height:26px;max-width:95px;display:block;margin:0 auto;">` : "";
+    const respSigImg = sigs.resp ? `<img src="${sigs.resp}" style="max-height:26px;max-width:95px;display:block;margin:0 auto;">` : "";
 
-        <table class="insp-table">
-          <thead>
+    const headerBanner = `
+      <div class="nwc-top-header">
+        <div class="nwc-form-title">
+          <span class="en">${esc(f.titleEn)}</span>
+          <span class="ar">${esc(f.titleAr)}</span>
+        </div>
+        <div class="nwc-brand">
+          شركة المياه الوطنية
+          <span class="en">National Water Company</span>
+        </div>
+      </div>`;
+
+    const metaTable = buildMetaTableHtml(f, p, sector, unit, sup, site, crew, dStr);
+    let bodyTable = "";
+    let sigTable = "";
+
+    if (f.type === "ppe") {
+      const rows = f.items.map((pair, i) => {
+        const ev = st.eval[i] || "";
+        const ed = st.evid[i] || "";
+        return `
+          <tr>
+            <td class="nwc-chk">${chk(ed === "NO")}</td>
+            <td class="nwc-chk">${chk(ed === "YES")}</td>
+            <td class="nwc-chk">${chk(ev === "NA")}</td>
+            <td class="nwc-chk">${chk(ev === "NO")}</td>
+            <td class="nwc-chk">${chk(ev === "YES")}</td>
+            <td style="text-align:right;direction:rtl;font-weight:bold;padding:4px 8px;">
+              <span style="font-family:Arial,sans-serif;font-size:11px;display:block;text-align:left;direction:ltr;">${esc(pair[0])}</span>
+              ${esc(pair[1])}
+            </td>
+          </tr>`;
+      }).join("");
+
+      bodyTable = `
+        <table class="nwc-table">
+          <tr><td colspan="6" class="nwc-hdr">${esc(f.titleEn)} &nbsp;&nbsp; ${esc(f.titleAr)}</td></tr>
+          <tr>
+            <td class="nwc-lbl" style="width:9%;">No</td>
+            <td class="nwc-lbl" style="width:9%;">Yes</td>
+            <td colspan="4" rowspan="2" style="padding:5px 8px;text-align:right;direction:rtl;font-weight:bold;">
+              <div style="font-family:Arial,sans-serif;font-size:11px;text-align:left;direction:ltr;margin-bottom:3px;">${esc(f.topQuestionEn)}</div>
+              ${esc(f.topQuestionAr)}
+            </td>
+          </tr>
+          <tr>
+            <td class="nwc-chk">${chk(st.top === "NO")}</td>
+            <td class="nwc-chk">${chk(st.top === "YES")}</td>
+          </tr>
+          <tr>
+            <td colspan="2" class="nwc-hdr">Evidence / الدليل</td>
+            <td colspan="3" class="nwc-hdr">Evaluate / التقييم</td>
+            <td rowspan="2" class="nwc-hdr" style="width:48%;">Personal Protective Equipment<br>أدوات الحماية الشخصية ومعدات الوقاية</td>
+          </tr>
+          <tr>
+            <td class="nwc-lbl">No</td>
+            <td class="nwc-lbl">Yes</td>
+            <td class="nwc-lbl">N/A</td>
+            <td class="nwc-lbl">No</td>
+            <td class="nwc-lbl">Yes</td>
+          </tr>
+          ${rows}
+        </table>`;
+
+      sigTable = `
+        <table class="nwc-table">
+          <tr>
+            <td class="nwc-lbl" style="width:16%;">Sign / التوقيع</td>
+            <td class="nwc-val" style="width:18%;">${inspSigImg}</td>
+            <td class="nwc-lbl" style="width:16%;">Date / التاريخ</td>
+            <td class="nwc-val" style="width:17%;direction:ltr;">${esc(dStr)}</td>
+            <td class="nwc-lbl" style="width:16%;">Name / مختص السلامة</td>
+            <td class="nwc-val" style="width:17%;">${esc(inspName)}</td>
+          </tr>
+        </table>`;
+    } else {
+      let secTables = "";
+      f.sections.forEach((sec, sIdx) => {
+        const rows = sec.items.map((pair, iIdx) => {
+          const val = st.ans[`${sIdx}_${iIdx}`] || "";
+          return `
             <tr>
-              <th class="th-blue">#</th>
-              <th class="th-blue">متطلب التفتيش</th>
-              <th class="th-blue">Requirement</th>
-              <th class="th-blue">الحالة</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
+              <td class="nwc-num">${iIdx + 1}</td>
+              <td class="nwc-en">${esc(pair[0])}</td>
+              <td class="nwc-chk">${chk(val === "YES")}</td>
+              <td class="nwc-chk">${chk(val === "NO")}</td>
+              <td class="nwc-chk">${chk(val === "NA")}</td>
+              <td class="nwc-ar">${esc(pair[1])}</td>
+            </tr>`;
+        }).join("");
 
-        <table class="insp-table">
-          <tr><td class="th-blue" colspan="4">ملاحظات وإجراءات تصحيحية</td></tr>
-          <tr><td colspan="4" style="white-space:pre-wrap;min-height:42px;vertical-align:top;">${escapeHtml(notes)}</td></tr>
+        secTables += `
+          <table class="nwc-table">
+            <thead>
+              <tr>
+                <th class="nwc-hdr">#</th>
+                <th class="nwc-hdr" style="text-align:left;">${esc(sec.en)}</th>
+                <th class="nwc-hdr">YES</th>
+                <th class="nwc-hdr">NO</th>
+                <th class="nwc-hdr">NA</th>
+                <th class="nwc-hdr" style="text-align:right;direction:rtl;">${esc(sec.ar)}</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>`;
+      });
+      bodyTable = secTables;
+
+      sigTable = `
+        <table class="nwc-table">
+          <tr><td colspan="4" class="nwc-hdr">Inspector / القائم بأعمال التفتيش</td></tr>
           <tr>
-            <td class="th-blue" style="width:22%;">القائم بالتفتيش</td>
-            <td class="td-center" style="width:28%;">${escapeHtml(inspName)}<br>${inspSigImg}</td>
-            <td class="th-blue" style="width:22%;">مسؤول الموقع</td>
-            <td class="td-center" style="width:28%;">${escapeHtml(respName)}<br>${respSigImg}</td>
+            <td class="nwc-lbl" style="width:30%;">Name:- &nbsp;&nbsp; الاسم:</td>
+            <td class="nwc-lbl" style="width:26%;">Title / المسمى الوظيفي</td>
+            <td class="nwc-lbl" style="width:24%;">Signature / التوقيع</td>
+            <td class="nwc-lbl" style="width:20%;">Date / التاريخ</td>
           </tr>
-        </table>
+          <tr style="height:30px;">
+            <td class="nwc-val">${esc(inspName)}</td>
+            <td class="nwc-val">${esc(inspTitle)}</td>
+            <td class="nwc-val">${inspSigImg}</td>
+            <td class="nwc-val" style="direction:ltr;">${esc(dStr)}</td>
+          </tr>
+          <tr><td colspan="4" class="nwc-hdr">Site Responsible / مسؤول الموقع</td></tr>
+          <tr>
+            <td class="nwc-lbl">Name:- &nbsp;&nbsp; الاسم:</td>
+            <td class="nwc-lbl">Title / المسمى الوظيفي</td>
+            <td class="nwc-lbl">Signature / التوقيع</td>
+            <td class="nwc-lbl">Date / التاريخ</td>
+          </tr>
+          <tr style="height:30px;">
+            <td class="nwc-val">${esc(respName)}</td>
+            <td class="nwc-val">${esc(respTitle)}</td>
+            <td class="nwc-val">${respSigImg}</td>
+            <td class="nwc-val" style="direction:ltr;">${esc(dStr)}</td>
+          </tr>
+        </table>`;
+    }
 
-        <div class="insp-footer">
-          <span>${FOOTER_REF}</span>
-          <span>1 of ${totalPages}</span>
+    const totalExtra = Math.ceil(sitePhotos.length / 2);
+    const mainPage = `
+      <div class="nwc-sheet">
+        ${headerBanner}
+        ${metaTable}
+        ${bodyTable}
+        ${sigTable}
+        <div class="nwc-footer">
+          <span>${FOOTER_CODE}</span>
+          <span>${FOOTER_DATE}</span>
         </div>
       </div>`;
 
     let photoPages = "";
     for (let i = 0; i < sitePhotos.length; i += 2) {
-      const pNum = 2 + Math.floor(i / 2);
       const topImg = `<img src="${sitePhotos[i]}" alt="صورة 1">`;
       const botImg = sitePhotos[i + 1] ? `<img src="${sitePhotos[i + 1]}" alt="صورة 2">` : "";
       photoPages += `
-        <div class="insp-page">
-          <div class="insp-title">${escapeHtml(cl.title)} — صور الموقع</div>
+        <div class="nwc-sheet">
+          ${headerBanner}
           <table class="photos-only-table">
             <tr><td>${topImg}</td></tr>
             <tr><td>${botImg}</td></tr>
           </table>
-          <div class="insp-footer">
-            <span>${FOOTER_REF}</span>
-            <span>${pNum} of ${totalPages}</span>
+          <div class="nwc-footer">
+            <span>${FOOTER_CODE}</span>
+            <span>${FOOTER_DATE}</span>
           </div>
         </div>`;
     }
 
-    document.getElementById("reportPagesContainer").innerHTML = page1 + photoPages;
+    document.getElementById("officialPreviewContainer").innerHTML = mainPage + photoPages;
 
-    const noList = [];
-    cl.items.forEach((pair, i) => { if (map[i] === "NO") noList.push(`${i + 1}. ${pair[0]}`); });
+    const noList = collectNonCompliances(f, st);
     const waText = encodeURIComponent(
-      `تفتيش سلامة: ${cl.title}\nالمقاول: ${p.company}\nالمشروع: ${p.name}\nالموقع: ${site}\nالتاريخ: ${inspDate}\nالمفتش: ${inspName}\nالبنود غير المطابقة (NO): ${noList.length ? "\n" + noList.join("\n") : "لا يوجد"}\nملاحظات: ${notes}`
+      `نموذج تفتيش: ${f.titleAr}\nالمقاول: ${p.company}\nالمشروع: ${p.name}\nالموقع: ${site}\nالتاريخ: ${dStr}\nالمفتش: ${inspName}\nالبنود (NO): ${noList.length ? "\n" + noList.join("\n") : "لا يوجد"}`
     );
     document.getElementById("waBtn").href = `https://wa.me/?text=${waText}`;
   }
 
+  function collectNonCompliances(f, st) {
+    const out = [];
+    if (f.type === "ppe") {
+      if (st.top === "NO") out.push("- عدم التزام المقاول بتوفير أدوات الحماية الشخصية حسب تقييم المخاطر");
+      f.items.forEach((pair, i) => {
+        if (st.eval[i] === "NO") out.push(`- ${i + 1}. ${pair[1]} (Evaluate: NO)`);
+        if (st.evid[i] === "NO") out.push(`- ${i + 1}. ${pair[1]} (Evidence: NO)`);
+      });
+    } else {
+      f.sections.forEach((sec, sIdx) => {
+        sec.items.forEach((pair, iIdx) => {
+          if (st.ans[`${sIdx}_${iIdx}`] === "NO") {
+            out.push(`- [${sec.ar} #${iIdx + 1}] ${pair[1]}`);
+          }
+        });
+      });
+    }
+    return out;
+  }
+
   function triggerPrint() {
-    renderReport();
+    renderOfficialForm();
     setTimeout(() => {
-      try { window.print(); } catch (e) { showToast("يرجى استخدام خيار الطباعة في المتصفح"); }
+      try { window.print(); } catch (e) { showToast("استخدم زر التحميل لحفظ النموذج"); }
     }, 80);
+  }
+
+  function downloadPrintableDoc() {
+    renderOfficialForm();
+    const f = getActiveForm();
+    const p = getSelectedProject();
+    const bodyHtml = document.getElementById("officialPreviewContainer").innerHTML;
+    const fullHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${esc(f.titleAr)}</title><style>
+      body { font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; margin: 10px; color: #000; background: #fff; }
+      .nwc-sheet { width: 100%; margin-bottom: 16px; }
+      .nwc-top-header { display: flex; justify-content: space-between; align-items: center; border: 1px solid #000; padding: 6px 10px; margin-bottom: 6px; }
+      .nwc-brand { text-align: right; direction: rtl; font-weight: bold; color: #0077b6; font-size: 15px; }
+      .nwc-brand .en { font-family: Arial, sans-serif; font-size: 11px; color: #005582; display: block; direction: ltr; }
+      .nwc-form-title { text-align: center; flex: 1; }
+      .nwc-form-title .en { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; display: block; }
+      .nwc-form-title .ar { font-size: 16px; font-weight: bold; display: block; direction: rtl; }
+      table.nwc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 6px; direction: ltr; }
+      table.nwc-table td, table.nwc-table th { border: 1px solid #000; padding: 3px 5px; vertical-align: middle; }
+      .nwc-hdr, .nwc-lbl { background: #D9E2F3; font-weight: bold; text-align: center; }
+      .nwc-val { text-align: center; font-weight: bold; direction: rtl; }
+      .nwc-num { text-align: center; font-weight: bold; width: 26px; }
+      .nwc-en { text-align: left; direction: ltr; font-family: Arial, sans-serif; font-size: 10.5px; }
+      .nwc-ar { text-align: right; direction: rtl; font-size: 13px; }
+      .nwc-chk { text-align: center; width: 30px; font-size: 14px; }
+      .nwc-footer { display: flex; justify-content: space-between; border-top: 1px solid #000; padding-top: 5px; font-size: 10.5px; font-family: Arial, sans-serif; direction: ltr; }
+    </style></head><body>${bodyHtml}</body></html>`;
+    const blob = new Blob(["\ufeff", fullHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Inspection_${f.id}_${p.contract || "NWC"}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("تم تنزيل ملف التفتيش ✓");
   }
 
   function getActiveSessionMember(fallbackName) {
@@ -773,17 +1345,14 @@
   }
 
   async function saveInspectionToCloud(btnEl) {
-    renderReport();
+    renderOfficialForm();
     const originalText = btnEl ? btnEl.textContent : "";
+    const f = getActiveForm();
+    const st = ensureFormState(f.id);
     const p = getSelectedProject();
-    const cl = getActiveChecklist();
-    const map = answers[cl.id] || {};
     const inspName = document.getElementById("inspectorNameSelect").value;
     const site = document.getElementById("siteInput").value.trim() || p.location;
-    const notes = document.getElementById("notesInput").value.trim();
-
-    const noItems = [];
-    cl.items.forEach((pair, i) => { if (map[i] === "NO") noItems.push(`- ${i + 1}: ${pair[0]}`); });
+    const noItems = collectNonCompliances(f, st);
 
     const payload = {
       reportType: "SiteInspections",
@@ -792,7 +1361,7 @@
       contractor: p.company,
       location: site,
       visitDate: document.getElementById("inspDate").value,
-      summary: `نموذج التفتيش: ${cl.title}\nعدد البنود غير المطابقة (NO): ${noItems.length}\n${noItems.length ? noItems.join("\n") + "\n" : ""}\nملاحظات: ${notes || "-"}`,
+      summary: `نموذج: ${f.titleAr} (${f.titleEn})\nعقد: ${p.contract}\nعدد البنود (NO): ${noItems.length}\n${noItems.length ? noItems.join("\n") : "جميع البنود المختارة مطابقة"}`,
       photos: sitePhotos
     };
 
@@ -804,7 +1373,7 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      showToast("تم حفظ تقرير التفتيش والصور في السحابة بنجاح ✓");
+      showToast("تم حفظ التفتيش والصور في السحابة بنجاح ✓");
     } catch (err) {
       showToast("تعذر الحفظ في السحابة: " + err.message);
     } finally {
@@ -813,17 +1382,17 @@
   }
 
   function resetInspection() {
-    const cl = getActiveChecklist();
-    answers[cl.id] = {};
-    document.getElementById("notesInput").value = "";
+    const f = getActiveForm();
+    state[f.id] = { top: "", eval: {}, evid: {}, ans: {} };
     document.getElementById("siteRespName").value = "";
+    document.getElementById("siteRespTitle").value = "";
     sitePhotos = [];
     renderThumbs();
     clearSignature("insp");
     clearSignature("resp");
-    renderChecklistItems();
-    renderReport();
-    showToast("تم تفريغ بنود التفتيش ✓");
+    renderInputControls();
+    renderOfficialForm();
+    showToast("تم تفريغ النموذج ✓");
   }
 
   function showToast(msg) {
