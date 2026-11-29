@@ -59,16 +59,32 @@
   .btn-whatsapp { background: #25D366; color: #fff; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
 
-  /* ===== Official Form Preview (PMF-015-HSE-012_03) ===== */
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
   .pmf-page {
     width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff;
     padding: 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     color: #000000; direction: ltr; font-family: Arial, Tahoma, sans-serif;
   }
+  .pmf-header-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #1f3864; padding-bottom: 6px; margin-bottom: 10px;
+  }
   .pmf-doc-title {
     font-size: 17px; font-weight: bold; color: #1f3864; text-align: left;
-    margin: 0 0 8px; letter-spacing: 0.3px;
+    margin: 0; letter-spacing: 0.3px;
+  }
+  .pmf-nwc-logo-box {
+    display: flex; align-items: center; gap: 8px; direction: rtl; text-align: right;
+  }
+  .pmf-nwc-logo-box img {
+    max-height: 40px; width: auto; object-fit: contain;
+  }
+  .pmf-nwc-text {
+    font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif;
+    font-weight: bold; color: #0077b6; font-size: 14px; line-height: 1.2;
+  }
+  .pmf-nwc-text span {
+    display: block; font-family: Arial, sans-serif; font-size: 10.5px; color: #005582; direction: ltr;
   }
   table.pmf-table {
     width: 100%; border-collapse: collapse; color: #000000; font-size: 12px; margin-bottom: 10px;
@@ -410,7 +426,16 @@
 
     document.getElementById("officialPreview").innerHTML = `
       <div class="pmf-page">
-        <div class="pmf-doc-title">HSE OBSERVATION RECORD</div>
+        <div class="pmf-header-bar">
+          <div class="pmf-doc-title">HSE OBSERVATION RECORD</div>
+          <div class="pmf-nwc-logo-box">
+            <img src="المياه.png" alt="شعار شركة المياه الوطنية">
+            <div class="pmf-nwc-text">
+              شركة المياه الوطنية
+              <span>National Water Company</span>
+            </div>
+          </div>
+        </div>
 
         <table class="pmf-table">
           <tr>
