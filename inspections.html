@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>نماذج التفتيش - 00_HSE_FM_002.01</title>
+<title>00_HSE_FM_002.01 - Inspection Forms نماذج التفتيش</title>
 <style>
   :root {
     --nwc-blue: #0077b6;
     --nwc-dark: #005582;
     --nwc-teal: #009688;
-    --nwc-fill: #D9E2F3;
     --bg: #f1f5f9;
     --card: #ffffff;
     --text: #0f172a;
@@ -40,7 +39,6 @@
     border-radius: 10px; font-size: 15.5px; background: #fff; color: var(--text);
     margin-bottom: 10px; outline: none;
   }
-  select:focus, input:focus { border-color: var(--nwc-blue); }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   @media (max-width: 650px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
@@ -89,7 +87,6 @@
   .btn-whatsapp { background: #25D366; color: #fff; grid-column: span 2; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
 
-  /* ===== Official NWC Print Layout ===== */
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
   .nwc-sheet {
     width: 210mm; min-height: 297mm; margin: 0 auto 14px auto; background: #ffffff;
@@ -160,7 +157,7 @@
     <a href="archive.html" style="background:#b68d40;">📂 أرشيف التقارير</a>
   </div>
   <div class="app-header">
-    <h1>نماذج التفتيش المعتمدة (00_HSE_FM_002.01)</h1>
+    <h1>00_HSE_FM_002.01 - Inspection Forms نماذج التفتيش</h1>
     <p>شركة المياه الوطنية – وحدة أعمال الباحة | إشراف: شركة مجموعة العمرو للاستشارات الهندسية</p>
   </div>
 
@@ -169,7 +166,7 @@
 
     <div class="grid-2">
       <div>
-        <span class="sub-label">اختر نموذج التفتيش المعتمد:</span>
+        <span class="sub-label">اختر نموذج التفتيش:</span>
         <select id="checklistSelect" onchange="onChecklistChange()"></select>
       </div>
       <div>
@@ -266,7 +263,7 @@
     </div>
 
     <div style="margin-top:12px;">
-      <span class="sub-label">صور الموقع المرفقة (صورتان لكل صفحة إضافية):</span>
+      <span class="sub-label">صور الموقع المرفقة:</span>
       <label class="btn-small" style="display:inline-block;cursor:pointer;background:#e6f4f9;border-color:#0077b6;color:#005582;">
         📷 اختيار صور من الجهاز
         <input type="file" accept="image/*" multiple style="display:none;" onchange="handlePhotos(this.files)">
@@ -1233,7 +1230,6 @@
         </table>`;
     }
 
-    const totalExtra = Math.ceil(sitePhotos.length / 2);
     const mainPage = `
       <div class="nwc-sheet">
         ${headerBanner}
