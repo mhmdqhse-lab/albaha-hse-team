@@ -93,7 +93,7 @@
   @media print {
     body { background: #fff; padding: 0; }
     .no-print { display: none !important; }
-    .doc-preview-wrap { padding: 0; background: #fff; }
+    .doc-preview-wrap { padding: 0; background: #fff; overflow: visible; }
     .sw-page { box-shadow: none; width: 100%; margin: 0; }
   }
 </style>
@@ -236,7 +236,7 @@
     <span class="section-title">4. الحفظ والمشاركة</span>
     <div class="export-grid">
       <button type="button" class="action-btn btn-cloud" onclick="saveStopWorkToCloud(this)">☁️ حفظ أمر الإيقاف والصور في السحابة</button>
-      <button type="button" class="action-btn btn-pdf" onclick="window.print()">📄 طباعة / حفظ PDF</button>
+      <button type="button" class="action-btn btn-pdf" onclick="openPrintWindow()">📄 طباعة / حفظ PDF</button>
       <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال إشعار واتساب</a>
       <button type="button" class="action-btn btn-reset" onclick="resetForm()">🔄 نموذج جديد</button>
     </div>
@@ -527,6 +527,28 @@
 
     const waMsg = encodeURIComponent(`أمر إيقاف عمل\nالمقاول: ${p.company}\nالمشروع: ${p.name}\nالموقع: ${worksite}\nالتاريخ: ${dStr}\nالوصف:\n${desc}\nالإجراء التصحيحي:\n${corr}\nمُصدر الإيقاف: ${issuer}`);
     document.getElementById("waBtn").href = `https://wa.me/?text=${waMsg}`;
+  }
+
+  function openPrintWindow() {
+    renderStopWork();
+    const htmlContent = document.getElementById("officialPagesContainer").innerHTML;
+    const win = window.open("", "_blank", "width=900,height=1100");
+    if (!win) {
+      window.print();
+      return;
+    }
+    win.document.open();
+    win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>أمر إيقاف عمل</title><style>
+      @page { size: A4 portrait; margin: 10mm; }
+      * { box-sizing: border-box; font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; }
+      body { margin: 0; padding: 0; background: #fff; color: #000; }
+      table.sw-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #000; margin-bottom: 10px; }
+      table.sw-table td, table.sw-table th { border: 1px solid #000; padding: 6px 8px; vertical-align: middle; }
+      .sw-fill-hdr, .sw-fill-lbl { background-color: #D9E2F3 !important; font-weight: bold; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sw-val-cell { background-color: #fff; text-align: center; font-weight: bold; }
+      .sw-body-rtl { background-color: #fff; text-align: right; line-height: 1.55; min-height: 65px; white-space: pre-wrap; vertical-align: top !important; }
+    </style></head><body>${htmlContent}<script>window.onload=function(){setTimeout(function(){window.focus();window.print();},250);};<\/script></body></html>`);
+    win.document.close();
   }
 
   function getActiveSessionMember(fallbackName) {
