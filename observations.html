@@ -3,48 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>سجل ملاحظات السلامة - Safety Observations</title>
+<title>HSE OBSERVATION RECORD - PMF-015-HSE-012_03</title>
 <style>
   :root {
     --alamr-deep: #0f3d24;
     --alamr-primary: #1a633b;
-    --warn-amber: #b45309;
-    --bg: #f6f8f7;
+    --nwc-blue: #0077b6;
+    --nwc-dark: #005582;
+    --bg: #f1f5f9;
     --card: #ffffff;
-    --text: #111827;
-    --border: #dce5df;
+    --text: #0f172a;
   }
   * { box-sizing: border-box; font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; }
   body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); padding-bottom: 50px; font-size: 16px; }
   .nav-back { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
   .nav-back a { background: var(--alamr-primary); color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: bold; }
   .app-header {
-    background: linear-gradient(135deg, #92400e, #d97706);
+    background: linear-gradient(135deg, var(--nwc-dark), var(--nwc-blue));
     color: #fff; padding: 16px; border-radius: 14px; margin-bottom: 14px;
-    box-shadow: 0 4px 12px rgba(180, 83, 9, 0.22); text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 119, 182, 0.22); text-align: center;
   }
-  .app-header h1 { margin: 0 0 4px; font-size: 22px; }
+  .app-header h1 { margin: 0 0 4px; font-size: 22px; font-family: Arial, Tahoma, sans-serif; }
   .app-header p { margin: 0; font-size: 15px; opacity: 0.96; }
+
   .card {
     background: var(--card); border-radius: 14px; padding: 15px;
-    margin-bottom: 14px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   }
   .section-title {
-    display: block; font-weight: bold; font-size: 18px; color: var(--warn-amber);
-    margin-bottom: 10px; border-bottom: 1.5px solid #fef3c7; padding-bottom: 6px;
+    display: block; font-weight: bold; font-size: 18px; color: var(--nwc-dark);
+    margin-bottom: 10px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px;
   }
   .sub-label { display: block; font-size: 15px; font-weight: bold; color: #334155; margin-bottom: 4px; }
-  select, input[type="text"], input[type="date"], textarea {
-    width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
-    border-radius: 10px; font-size: 16px; background: #fff; color: var(--text);
+  select, input[type="text"], input[type="date"], input[type="time"], textarea {
+    width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1;
+    border-radius: 10px; font-size: 15.5px; background: #fff; color: var(--text);
     margin-bottom: 10px; outline: none;
   }
+  textarea { resize: vertical; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
 
-  .sig-pad-wrapper { border: 1.5px dashed #d97706; border-radius: 10px; background: #fff; margin-bottom: 8px; touch-action: none; }
-  canvas#sigCanvas { width: 100%; height: 95px; display: block; border-radius: 10px; cursor: crosshair; }
-  .btn-small { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 14px; font-weight: bold; cursor: pointer; color: #0f172a; }
+  .sig-pad-wrapper { border: 1.5px dashed #0077b6; border-radius: 10px; background: #fff; margin-bottom: 6px; touch-action: none; }
+  canvas.sig-canvas { width: 100%; height: 75px; display: block; border-radius: 10px; cursor: crosshair; }
+  .btn-small { padding: 6px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 13.5px; font-weight: bold; cursor: pointer; color: #0f172a; margin-bottom: 8px; }
 
   .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
   .action-btn {
@@ -57,16 +59,47 @@
   .btn-whatsapp { background: #25D366; color: #fff; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
 
+  /* ===== Official Form Preview (PMF-015-HSE-012_03) ===== */
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
-  .obs-page {
+  .pmf-page {
     width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff;
-    padding: 12mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15); color: #000; direction: rtl;
+    padding: 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    color: #000000; direction: ltr; font-family: Arial, Tahoma, sans-serif;
   }
-  table.obs-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #000; margin-bottom: 10px; }
-  table.obs-table td, table.obs-table th { border: 1px solid #000; padding: 6px 8px; vertical-align: middle; }
-  .th-hdr { background: #D9E2F3; font-weight: bold; text-align: center; }
-  .td-val { text-align: center; font-weight: bold; }
-  .td-body { text-align: right; white-space: pre-wrap; line-height: 1.55; min-height: 85px; vertical-align: top !important; }
+  .pmf-doc-title {
+    font-size: 17px; font-weight: bold; color: #1f3864; text-align: left;
+    margin: 0 0 8px; letter-spacing: 0.3px;
+  }
+  table.pmf-table {
+    width: 100%; border-collapse: collapse; color: #000000; font-size: 12px; margin-bottom: 10px;
+  }
+  table.pmf-table td, table.pmf-table th {
+    border: 1px solid #000000; padding: 5px 7px; vertical-align: middle; line-height: 1.35;
+  }
+  .pmf-meta-lbl {
+    font-weight: bold; background-color: #ffffff; text-align: left; width: 17%; white-space: nowrap;
+  }
+  .pmf-meta-val {
+    background-color: #ffffff; text-align: left; width: 33%; font-weight: normal; direction: auto;
+  }
+  .pmf-sec-hdr {
+    background-color: #d9e2f3; font-weight: bold; text-align: left; font-size: 12.5px; color: #000000;
+  }
+  .pmf-row-lbl {
+    width: 24%; font-weight: bold; text-align: left; vertical-align: top !important; background-color: #ffffff;
+  }
+  .pmf-row-val {
+    width: 76%; text-align: left; vertical-align: top !important; background-color: #ffffff; white-space: pre-wrap; min-height: 44px;
+  }
+  .pmf-comp-line {
+    text-align: left; font-size: 12px; color: #000000; padding: 4px 2px;
+  }
+  .pmf-sign-lbl {
+    font-weight: bold; font-size: 11.5px; text-align: left; background-color: #ffffff;
+  }
+  .pmf-sign-val {
+    font-size: 12px; text-align: left; background-color: #ffffff; min-height: 24px;
+  }
 
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -77,12 +110,13 @@
 
   @media print {
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+    body { background: #fff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
     .no-print, .toast { display: none !important; }
-    .doc-preview-wrap { padding: 0 !important; background: #fff !important; overflow: visible !important; }
-    .obs-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 8mm !important; box-shadow: none !important; }
-    .th-hdr { background: #D9E2F3 !important; }
-    @page { size: A4 portrait; margin: 10mm; }
+    .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #fff !important; overflow: visible !important; }
+    .pmf-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 6mm !important; box-shadow: none !important; }
+    .pmf-sec-hdr { background-color: #d9e2f3 !important; }
+    table.pmf-table tr { page-break-inside: avoid; }
+    @page { size: A4 portrait; margin: 8mm; }
   }
 </style>
 </head>
@@ -94,12 +128,12 @@
     <a href="archive.html" style="background:#b68d40;">📂 أرشيف التقارير</a>
   </div>
   <div class="app-header">
-    <h1>سجل ملاحظات السلامة (SAFETY OBSERVATIONS)</h1>
-    <p>شركة مجموعة العمرو للاستشارات الهندسية – وحدة أعمال الباحة</p>
+    <h1>HSE OBSERVATION RECORD</h1>
+    <p>PMF-015-HSE-012_03 – شركة مجموعة العمرو للاستشارات الهندسية</p>
   </div>
 
   <div class="card">
-    <span class="section-title">1. بيانات الموقع والملاحظة</span>
+    <span class="section-title">1. بيانات السجل والمشروع</span>
 
     <span class="sub-label">تصفية حسب مهندس / مراقب السلامة:</span>
     <select id="inspectorFilter" onchange="filterProjects()">
@@ -126,85 +160,133 @@
 
     <div class="grid-2">
       <div>
-        <span class="sub-label">موقع العمل:</span>
-        <input type="text" id="worksiteInput" oninput="renderObs()">
+        <span class="sub-label">Business Unit:</span>
+        <input type="text" id="buInput" value="Al-Baha Business Unit" oninput="renderForm()">
       </div>
       <div>
-        <span class="sub-label">التاريخ:</span>
-        <input type="date" id="obsDate" onchange="renderObs()">
+        <span class="sub-label">Ref:</span>
+        <input type="text" id="refInput" placeholder="Ref" oninput="renderForm()">
       </div>
     </div>
 
     <div class="grid-2">
       <div>
-        <span class="sub-label">درجة الخطورة (Severity):</span>
-        <select id="severitySelect" onchange="renderObs()">
-          <option value="عالية (High)">عالية (High)</option>
-          <option value="متوسطة (Medium)" selected>متوسطة (Medium)</option>
-          <option value="منخفضة (Low)">منخفضة (Low)</option>
-        </select>
+        <span class="sub-label">Sup Consultant:</span>
+        <input type="text" id="supConsultantInput" value="Al-Amr Group for Engineering Consultancy" oninput="renderForm()">
       </div>
       <div>
-        <span class="sub-label">حالة الملاحظة (Status):</span>
-        <select id="statusSelect" onchange="renderObs()">
-          <option value="مفتوحة (Open)" selected>مفتوحة (Open)</option>
-          <option value="مغلقة (Closed)">مغلقة (Closed)</option>
-        </select>
+        <span class="sub-label">Observation Location:</span>
+        <input type="text" id="obsLocInput" oninput="renderForm()">
       </div>
     </div>
 
     <div class="grid-2">
       <div>
-        <span class="sub-label">راصد الملاحظة:</span>
-        <select id="observerSelect" onchange="renderObs()">
-          <option value="محمد حامد">محمد حامد</option>
-          <option value="م. عثمان عبدالمنعم">م. عثمان عبدالمنعم</option>
-          <option value="م. سراقة بانقا">م. سراقة بانقا</option>
-          <option value="فارس الزهراني">فارس الزهراني</option>
-          <option value="محجوب محمد">محجوب محمد</option>
-          <option value="سعد الزهراني">سعد الزهراني</option>
-          <option value="عبدالعزيز الزهراني">عبدالعزيز الزهراني</option>
-          <option value="عباس مصطفى">عباس مصطفى</option>
-          <option value="عبدالله شكاك">عبدالله شكاك</option>
-        </select>
+        <span class="sub-label">Observation Date:</span>
+        <input type="date" id="obsDateInput" onchange="renderForm()">
       </div>
       <div>
-        <span class="sub-label">المسؤول عن المعالجة من المقاول:</span>
-        <input type="text" id="actionOwnerInput" placeholder="اسم مسؤول السلامة/الموقع لدى المقاول" oninput="renderObs()">
+        <span class="sub-label">Observation Time:</span>
+        <input type="time" id="obsTimeInput" value="09:00" onchange="renderForm()">
       </div>
     </div>
   </div>
 
   <div class="card">
-    <span class="section-title">2. وصف الملاحظة والإجراء التصحيحي والتوقيع</span>
-    <span class="sub-label">وصف الملاحظة المرصودة:</span>
-    <textarea id="obsDescInput" rows="3" placeholder="اكتب تفاصيل الملاحظة المرصودة في الموقع..." oninput="renderObs()"></textarea>
+    <span class="section-title">2. OBSERVATION: (by supervision consultant)</span>
 
-    <span class="sub-label">الإجراء التصحيحي المطلوب:</span>
-    <textarea id="obsActionInput" rows="3" placeholder="اكتب الإجراء التصحيحي المطلوب والمدة الزمنية..." oninput="renderObs()"></textarea>
+    <span class="sub-label">Observation description:</span>
+    <textarea id="obsDescInput" rows="3" placeholder="Observation description..." oninput="renderForm()"></textarea>
 
-    <span class="sub-label">التوقيع:</span>
-    <div class="sig-pad-wrapper"><canvas id="sigCanvas" width="400" height="95"></canvas></div>
-    <button type="button" class="btn-small" onclick="clearSig()">🗑️ مسح التوقيع</button>
+    <span class="sub-label">Immediate corrective and preventive actions:</span>
+    <textarea id="immActionInput" rows="3" placeholder="Immediate corrective and preventive actions..." oninput="renderForm()"></textarea>
+
+    <span class="sub-label">Further corrective and preventive actions:</span>
+    <textarea id="furtherActionInput" rows="3" placeholder="Further corrective and preventive actions..." oninput="renderForm()"></textarea>
+
+    <span class="sub-label">Comp. date (day / month / year):</span>
+    <div class="grid-2">
+      <input type="text" id="compDayInput" placeholder="DD" maxlength="2" oninput="renderForm()">
+      <input type="text" id="compMonthInput" placeholder="MM" maxlength="2" oninput="renderForm()">
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">Name:</span>
+        <input type="text" id="obsNameInput" value="محمد حامد" oninput="renderForm()">
+      </div>
+      <div>
+        <span class="sub-label">Position:</span>
+        <input type="text" id="obsPosInput" value="HSE Inspector" oninput="renderForm()">
+      </div>
+    </div>
+
+    <span class="sub-label">Signature:</span>
+    <div class="sig-pad-wrapper"><canvas id="sigObs" class="sig-canvas" width="400" height="75"></canvas></div>
+    <button type="button" class="btn-small" onclick="clearSig('obs')">🗑️ Clear Signature</button>
   </div>
 
   <div class="card">
-    <span class="section-title">3. الحفظ والمشاركة</span>
+    <span class="section-title">3. CLOSE-OUT REQUEST (by contractor)</span>
+
+    <span class="sub-label">Descriptions and evidence:</span>
+    <textarea id="closeReqDescInput" rows="3" placeholder="Descriptions and evidence..." oninput="renderForm()"></textarea>
+
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">Name:</span>
+        <input type="text" id="closeReqNameInput" placeholder="Name" oninput="renderForm()">
+      </div>
+      <div>
+        <span class="sub-label">Position:</span>
+        <input type="text" id="closeReqPosInput" placeholder="Position" oninput="renderForm()">
+      </div>
+    </div>
+
+    <span class="sub-label">Signature:</span>
+    <div class="sig-pad-wrapper"><canvas id="sigReq" class="sig-canvas" width="400" height="75"></canvas></div>
+    <button type="button" class="btn-small" onclick="clearSig('req')">🗑️ Clear Signature</button>
+  </div>
+
+  <div class="card">
+    <span class="section-title">4. CLOSE-OUT (by supervision consultant)</span>
+
+    <span class="sub-label">Comments (verification performed):</span>
+    <textarea id="closeCommentsInput" rows="3" placeholder="Mention the performed verification..." oninput="renderForm()"></textarea>
+
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">Name:</span>
+        <input type="text" id="closeOutNameInput" placeholder="Name" oninput="renderForm()">
+      </div>
+      <div>
+        <span class="sub-label">Position:</span>
+        <input type="text" id="closeOutPosInput" placeholder="Position" oninput="renderForm()">
+      </div>
+    </div>
+
+    <span class="sub-label">Signature:</span>
+    <div class="sig-pad-wrapper"><canvas id="sigClose" class="sig-canvas" width="400" height="75"></canvas></div>
+    <button type="button" class="btn-small" onclick="clearSig('close')">🗑️ Clear Signature</button>
+  </div>
+
+  <div class="card">
+    <span class="section-title">5. الحفظ والطباعة والمشاركة</span>
     <div class="export-grid">
-      <button type="button" class="action-btn btn-cloud" onclick="saveObsToCloud(this)">☁️ حفظ الملاحظة في السحابة</button>
+      <button type="button" class="action-btn btn-cloud" onclick="saveObsToCloud(this)">☁️ حفظ في السحابة</button>
       <button type="button" class="action-btn btn-pdf" onclick="triggerPrint()">📄 طباعة / حفظ PDF</button>
-      <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال عبر واتساب</a>
-      <button type="button" class="action-btn btn-reset" onclick="resetObs()">🔄 ملاحظة جديدة</button>
+      <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال واتساب</a>
+      <button type="button" class="action-btn btn-reset" onclick="resetForm()">🔄 نموذج جديد</button>
     </div>
   </div>
 </div>
 
-<div class="doc-preview-wrap" id="obsPagesContainer"></div>
+<div class="doc-preview-wrap" id="officialPreview"></div>
 <div id="toast" class="toast">تم التنفيذ بنجاح ✓</div>
 
 <script>
   const CLOUD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjjXUcuOl3vjFlHkYCNWNivMwleGF0zXVz4tznVDMU1Vlv5AcBVnRSoDl0C--tRRXh/exec";
-  let sigDataUrl = "";
+  let sigs = { obs: "", req: "", close: "" };
 
   const projects = [
     { id: 0, sector: "تهامة", company: "شركة منار الوطنية للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بالمناطق المحيطة بخزان ناوان والأحسبة - منطقة الباحة", contract: "141250115", location: "الباحة - المخواة - ناوان والأحسبة", inspector: "محمد حامد" },
@@ -231,7 +313,7 @@
     { id: 21, sector: "السراة", company: "شركة الخط الذهبي للمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بمركز بني كبير بمحافظة بلجرشي - مرحلة أولى", contract: "141240081", location: "الباحة - بلجرشي - بني كبير", inspector: "عبدالله شكاك" }
   ];
 
-  function escapeHtml(s) {
+  function esc(s) {
     return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
 
@@ -251,7 +333,7 @@
       sel.appendChild(opt);
     });
     if (f && !f.startsWith("eng_") && f !== "all") {
-      document.getElementById("observerSelect").value = f;
+      document.getElementById("obsNameInput").value = f;
     }
     onProjectChange();
   }
@@ -263,12 +345,12 @@
 
   function onProjectChange() {
     const p = getSelectedProject();
-    document.getElementById("worksiteInput").value = p.location;
-    renderObs();
+    document.getElementById("obsLocInput").value = p.location;
+    renderForm();
   }
 
-  function initSig() {
-    const canvas = document.getElementById("sigCanvas");
+  function setupSig(canvasId, key) {
+    const canvas = document.getElementById(canvasId);
     const ctx = canvas.getContext("2d");
     let drawing = false;
     ctx.lineWidth = 2.2;
@@ -279,77 +361,181 @@
       return { x: ((t ? t.clientX : e.clientX) - r.left) * (canvas.width / r.width), y: ((t ? t.clientY : e.clientY) - r.top) * (canvas.height / r.height) };
     };
     canvas.addEventListener("mousedown", e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    canvas.addEventListener("mousemove", e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigDataUrl = canvas.toDataURL(); renderObs(); });
+    canvas.addEventListener("mousemove", e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderForm(); });
     window.addEventListener("mouseup", () => { drawing = false; });
     canvas.addEventListener("touchstart", e => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
-    canvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigDataUrl = canvas.toDataURL(); renderObs(); }, { passive: false });
+    canvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderForm(); }, { passive: false });
     canvas.addEventListener("touchend", () => { drawing = false; });
   }
 
-  function clearSig() {
-    const c = document.getElementById("sigCanvas");
+  function clearSig(key) {
+    const map = { obs: "sigObs", req: "sigReq", close: "sigClose" };
+    const c = document.getElementById(map[key]);
     c.getContext("2d").clearRect(0, 0, c.width, c.height);
-    sigDataUrl = "";
-    renderObs();
+    sigs[key] = "";
+    renderForm();
   }
 
-  function renderObs() {
-    const p = getSelectedProject();
-    const site = document.getElementById("worksiteInput").value.trim() || p.location;
-    const dStr = document.getElementById("obsDate").value;
-    const sev = document.getElementById("severitySelect").value;
-    const st = document.getElementById("statusSelect").value;
-    const obsName = document.getElementById("observerSelect").value;
-    const owner = document.getElementById("actionOwnerInput").value.trim() || "-";
-    const desc = document.getElementById("obsDescInput").value.trim() || "-";
-    const act = document.getElementById("obsActionInput").value.trim() || "-";
-    const sigImg = sigDataUrl ? `<img src="${sigDataUrl}" style="max-height:28px;max-width:95px;display:block;margin:0 auto;">` : "";
+  function sigImg(key) {
+    return sigs[key] ? `<img src="${sigs[key]}" style="max-height:22px;max-width:90px;display:block;">` : "";
+  }
 
-    document.getElementById("obsPagesContainer").innerHTML = `
-      <div class="obs-page">
-        <h3 style="text-align:center;margin:0 0 10px;">سجل ملاحظات السلامة — SAFETY OBSERVATION</h3>
-        <table class="obs-table">
+  function renderForm() {
+    const p = getSelectedProject();
+    const bu = document.getElementById("buInput").value.trim();
+    const ref = document.getElementById("refInput").value.trim();
+    const sup = document.getElementById("supConsultantInput").value.trim();
+    const loc = document.getElementById("obsLocInput").value.trim();
+    const dStr = document.getElementById("obsDateInput").value;
+    const tStr = document.getElementById("obsTimeInput").value;
+
+    const desc = document.getElementById("obsDescInput").value.trim();
+    const imm = document.getElementById("immActionInput").value.trim();
+    const fur = document.getElementById("furtherActionInput").value.trim();
+    const dd = document.getElementById("compDayInput").value.trim() || "        ";
+    const mm = document.getElementById("compMonthInput").value.trim() || "        ";
+    const obsName = document.getElementById("obsNameInput").value.trim();
+    const obsPos = document.getElementById("obsPosInput").value.trim();
+
+    const reqDesc = document.getElementById("closeReqDescInput").value.trim();
+    const reqName = document.getElementById("closeReqNameInput").value.trim();
+    const reqPos = document.getElementById("closeReqPosInput").value.trim();
+
+    const verif = document.getElementById("closeCommentsInput").value.trim() || "&lt;mention the performed verification&gt;";
+    const closeName = document.getElementById("closeOutNameInput").value.trim();
+    const closePos = document.getElementById("closeOutPosInput").value.trim();
+
+    const compText = `The required date for completing the above mentioned actions is: ${esc(dd)} / ${esc(mm)} / 20`;
+    const closeCommentText = `After ${verif}, this HSE observation record is closed by the below signature.`;
+
+    document.getElementById("officialPreview").innerHTML = `
+      <div class="pmf-page">
+        <div class="pmf-doc-title">HSE OBSERVATION RECORD</div>
+
+        <table class="pmf-table">
           <tr>
-            <td class="th-hdr" style="width:18%;">المقاول</td>
-            <td class="td-val" style="width:32%;">${escapeHtml(p.company)}</td>
-            <td class="th-hdr" style="width:18%;">العقد / التاريخ</td>
-            <td class="td-val" style="width:32%;">${escapeHtml(p.contract)} | ${escapeHtml(dStr)}</td>
+            <td class="pmf-meta-lbl">Business Unit</td>
+            <td class="pmf-meta-val">${esc(bu)}</td>
+            <td class="pmf-meta-lbl">Ref</td>
+            <td class="pmf-meta-val">${esc(ref)}</td>
           </tr>
           <tr>
-            <td class="th-hdr">المشروع</td>
-            <td class="td-val">${escapeHtml(p.name)}</td>
-            <td class="th-hdr">موقع العمل</td>
-            <td class="td-val">${escapeHtml(site)}</td>
+            <td class="pmf-meta-lbl">Project</td>
+            <td class="pmf-meta-val">${esc(p.name)}</td>
+            <td class="pmf-meta-lbl">Observation Date</td>
+            <td class="pmf-meta-val">${esc(dStr)}</td>
           </tr>
           <tr>
-            <td class="th-hdr">درجة الخطورة</td>
-            <td class="td-val">${escapeHtml(sev)}</td>
-            <td class="th-hdr">الحالة</td>
-            <td class="td-val">${escapeHtml(st)}</td>
+            <td class="pmf-meta-lbl">Contractor</td>
+            <td class="pmf-meta-val">${esc(p.company)}</td>
+            <td class="pmf-meta-lbl">Observation Time</td>
+            <td class="pmf-meta-val">${esc(tStr)}</td>
           </tr>
           <tr>
-            <td class="th-hdr">الراصد والتوقيع</td>
-            <td class="td-val">${escapeHtml(obsName)}<br>${sigImg}</td>
-            <td class="th-hdr">مسؤول المعالجة</td>
-            <td class="td-val">${escapeHtml(owner)}</td>
+            <td class="pmf-meta-lbl">Sup Consultant</td>
+            <td class="pmf-meta-val">${esc(sup)}</td>
+            <td class="pmf-meta-lbl">Observation Location</td>
+            <td class="pmf-meta-val">${esc(loc)}</td>
           </tr>
         </table>
-        <table class="obs-table">
-          <tr><td class="th-hdr">وصف الملاحظة</td></tr>
-          <tr><td class="td-body">${escapeHtml(desc)}</td></tr>
+
+        <table class="pmf-table">
+          <tr><td colspan="2" class="pmf-sec-hdr">OBSERVATION: (by supervision consultant)</td></tr>
+          <tr>
+            <td class="pmf-row-lbl">Observation description</td>
+            <td class="pmf-row-val">${esc(desc)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-row-lbl">Immediate corrective and preventive actions</td>
+            <td class="pmf-row-val">${esc(imm)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-row-lbl">Further corrective and preventive actions</td>
+            <td class="pmf-row-val">${esc(fur)}</td>
+          </tr>
+          <tr>
+            <td class="pmf-row-lbl">Comp. date</td>
+            <td class="pmf-row-val" style="min-height:auto;">
+              <div class="pmf-comp-line">${compText}</div>
+              <table class="pmf-table" style="margin:6px 0 0;">
+                <tr>
+                  <td class="pmf-sign-lbl" style="width:25%;">Name:</td>
+                  <td class="pmf-sign-val" style="width:25%;">${esc(obsName)}</td>
+                  <td class="pmf-sign-lbl" style="width:25%;">Position:</td>
+                  <td class="pmf-sign-val" style="width:25%;">${esc(obsPos)}</td>
+                </tr>
+                <tr>
+                  <td class="pmf-sign-lbl">Signature:</td>
+                  <td class="pmf-sign-val">${sigImg("obs")}</td>
+                  <td class="pmf-sign-lbl">Date:</td>
+                  <td class="pmf-sign-val">${esc(dStr)}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
         </table>
-        <table class="obs-table">
-          <tr><td class="th-hdr">الإجراء التصحيحي المطلوب</td></tr>
-          <tr><td class="td-body">${escapeHtml(act)}</td></tr>
+
+        <table class="pmf-table">
+          <tr><td colspan="2" class="pmf-sec-hdr">CLOSE-OUT REQUEST (by contractor)</td></tr>
+          <tr>
+            <td class="pmf-row-lbl">Descriptions and evidence</td>
+            <td class="pmf-row-val">${esc(reqDesc)}</td>
+          </tr>
+          <tr>
+            <td colspan="2" style="padding:4px 6px;">
+              <table class="pmf-table" style="margin:0;">
+                <tr>
+                  <td class="pmf-sign-lbl" style="width:25%;">Name:</td>
+                  <td class="pmf-sign-val" style="width:25%;">${esc(reqName)}</td>
+                  <td class="pmf-sign-lbl" style="width:25%;">Position:</td>
+                  <td class="pmf-sign-val" style="width:25%;">${esc(reqPos)}</td>
+                </tr>
+                <tr>
+                  <td class="pmf-sign-lbl">Signature:</td>
+                  <td class="pmf-sign-val">${sigImg("req")}</td>
+                  <td class="pmf-sign-lbl">Date:</td>
+                  <td class="pmf-sign-val"></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <table class="pmf-table">
+          <tr><td colspan="2" class="pmf-sec-hdr">CLOSE-OUT (by supervision consultant)</td></tr>
+          <tr>
+            <td class="pmf-row-lbl">Comments:</td>
+            <td class="pmf-row-val">${closeCommentText}</td>
+          </tr>
+          <tr>
+            <td colspan="2" style="padding:4px 6px;">
+              <table class="pmf-table" style="margin:0;">
+                <tr>
+                  <td class="pmf-sign-lbl" style="width:25%;">Name:</td>
+                  <td class="pmf-sign-val" style="width:25%;">${esc(closeName)}</td>
+                  <td class="pmf-sign-lbl" style="width:25%;">Position:</td>
+                  <td class="pmf-sign-val" style="width:25%;">${esc(closePos)}</td>
+                </tr>
+                <tr>
+                  <td class="pmf-sign-lbl">Signature:</td>
+                  <td class="pmf-sign-val">${sigImg("close")}</td>
+                  <td class="pmf-sign-lbl">Date:</td>
+                  <td class="pmf-sign-val"></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
         </table>
       </div>`;
 
-    const waText = encodeURIComponent(`ملاحظة سلامة\nالخطورة: ${sev} | الحالة: ${st}\nالمقاول: ${p.company}\nالمشروع: ${p.name}\nالموقع: ${site}\nالتاريخ: ${dStr}\nالوصف:\n${desc}\nالإجراء التصحيحي:\n${act}\nالراصد: ${obsName}`);
-    document.getElementById("waBtn").href = `https://wa.me/?text=${waText}`;
+    const waMsg = encodeURIComponent(
+      `HSE OBSERVATION RECORD (PMF-015-HSE-012_03)\nProject: ${p.name}\nContractor: ${p.company}\nLocation: ${loc}\nDate: ${dStr} ${tStr}\nDescription: ${desc || "-"}\nImmediate Actions: ${imm || "-"}\nInspector: ${obsName || "-"}`
+    );
+    document.getElementById("waBtn").href = `https://wa.me/?text=${waMsg}`;
   }
 
   function triggerPrint() {
-    renderObs();
+    renderForm();
     setTimeout(() => { try { window.print(); } catch (e) {} }, 80);
   }
 
@@ -362,25 +548,23 @@
   }
 
   async function saveObsToCloud(btnEl) {
-    renderObs();
+    renderForm();
     const originalText = btnEl ? btnEl.textContent : "";
     const p = getSelectedProject();
-    const site = document.getElementById("worksiteInput").value.trim() || p.location;
-    const sev = document.getElementById("severitySelect").value;
-    const st = document.getElementById("statusSelect").value;
-    const obsName = document.getElementById("observerSelect").value;
-    const owner = document.getElementById("actionOwnerInput").value.trim();
+    const loc = document.getElementById("obsLocInput").value.trim() || p.location;
+    const obsName = document.getElementById("obsNameInput").value.trim();
     const desc = document.getElementById("obsDescInput").value.trim();
-    const act = document.getElementById("obsActionInput").value.trim();
+    const imm = document.getElementById("immActionInput").value.trim();
+    const fur = document.getElementById("furtherActionInput").value.trim();
 
     const payload = {
       reportType: "Observations",
       inspector: getActiveSessionMember(obsName),
       project: p.name,
       contractor: p.company,
-      location: site,
-      visitDate: document.getElementById("obsDate").value,
-      summary: `ملاحظة سلامة (${sev} - ${st})\nمسؤول المعالجة: ${owner || "-"}\n\nالوصف:\n${desc || "-"}\n\nالإجراء التصحيحي:\n${act || "-"}`,
+      location: loc,
+      visitDate: document.getElementById("obsDateInput").value,
+      summary: `HSE OBSERVATION RECORD (PMF-015-HSE-012_03)\nRef: ${document.getElementById("refInput").value.trim() || "-"}\nDescription:\n${desc || "-"}\n\nImmediate actions:\n${imm || "-"}\n\nFurther actions:\n${fur || "-"}`,
       photos: []
     };
 
@@ -392,21 +576,32 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      showToast("تم حفظ الملاحظة في السحابة بنجاح ✓");
+      showToast("تم حفظ سجل الملاحظة في السحابة بنجاح ✓");
     } catch (err) {
       showToast("تعذر الحفظ في السحابة: " + err.message);
     } finally {
-      if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText || "☁️ حفظ الملاحظة في السحابة"; }
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText || "☁️ حفظ في السحابة"; }
     }
   }
 
-  function resetObs() {
+  function resetForm() {
+    document.getElementById("refInput").value = "";
     document.getElementById("obsDescInput").value = "";
-    document.getElementById("obsActionInput").value = "";
-    document.getElementById("actionOwnerInput").value = "";
-    clearSig();
-    renderObs();
-    showToast("تم تجهيز ملاحظة جديدة ✓");
+    document.getElementById("immActionInput").value = "";
+    document.getElementById("furtherActionInput").value = "";
+    document.getElementById("compDayInput").value = "";
+    document.getElementById("compMonthInput").value = "";
+    document.getElementById("closeReqDescInput").value = "";
+    document.getElementById("closeReqNameInput").value = "";
+    document.getElementById("closeReqPosInput").value = "";
+    document.getElementById("closeCommentsInput").value = "";
+    document.getElementById("closeOutNameInput").value = "";
+    document.getElementById("closeOutPosInput").value = "";
+    clearSig("obs");
+    clearSig("req");
+    clearSig("close");
+    renderForm();
+    showToast("تم تفريغ النموذج ✓");
   }
 
   function showToast(msg) {
@@ -417,8 +612,10 @@
   }
 
   const today = new Date();
-  document.getElementById("obsDate").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
-  initSig();
+  document.getElementById("obsDateInput").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  setupSig("sigObs", "obs");
+  setupSig("sigReq", "req");
+  setupSig("sigClose", "close");
   filterProjects();
 </script>
 </body>
