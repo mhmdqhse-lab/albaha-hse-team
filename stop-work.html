@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>أمر إيقاف عمل - Stop Work Order</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أمر إيقاف عمل">
+<title>أمر إيقاف عمل - Stop Work Notice</title>
 <style>
   :root {
     --nwc-blue: #0077b6;
+    --nwc-dark: #005582;
     --nwc-teal: #009688;
     --nwc-tint: #e6f4f9;
     --bg: #f1f5f9;
@@ -16,8 +20,7 @@
   }
   * { box-sizing: border-box; font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; }
   body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); padding-bottom: 50px; font-size: 16px; }
-  .nav-back { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
-  .nav-back a { background: #1a633b; color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: bold; }
+
   .app-header {
     background: linear-gradient(135deg, var(--nwc-blue), var(--nwc-teal));
     color: #fff; padding: 16px; border-radius: 14px; margin-bottom: 14px;
@@ -25,6 +28,7 @@
   }
   .app-header h1 { margin: 0 0 4px; font-size: 22px; }
   .app-header p { margin: 0; font-size: 15px; opacity: 0.95; }
+
   .card {
     background: var(--card); border-radius: 14px; padding: 15px;
     margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
@@ -33,94 +37,255 @@
     display: block; font-weight: bold; font-size: 18px; color: var(--nwc-blue);
     margin-bottom: 10px; border-bottom: 1.5px solid var(--nwc-tint); padding-bottom: 6px;
   }
-  .sub-label { display: block; font-size: 15px; font-weight: bold; color: #334155; margin-bottom: 4px; }
+  .sub-label {
+    display: block; font-size: 15px; font-weight: bold; color: #334155; margin-bottom: 4px;
+  }
   select, input[type="text"], input[type="date"], input[type="time"], input[type="email"], textarea {
     width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
     border-radius: 10px; font-size: 16px; background: #fff; color: var(--text);
     margin-bottom: 10px; outline: none;
   }
+  select:focus, input:focus, textarea:focus { border-color: var(--nwc-blue); }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
   .stop-reason-box {
     background: #f0f9ff; border: 1.5px solid #7dd3fc; border-radius: 10px;
-    padding: 10px 12px; margin-bottom: 10px; max-height: 280px; overflow-y: auto;
+    padding: 10px 12px; margin-bottom: 10px;
   }
   .stop-reason-item {
     display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;
-    cursor: pointer; font-size: 15.5px; line-height: 1.45; padding: 6px;
-    background: #ffffff; border-radius: 8px; border: 1px solid #bae6fd;
+    cursor: pointer; font-size: 15.5px; line-height: 1.45;
   }
-  .stop-reason-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--nwc-blue); flex-shrink: 0; }
-  .reason-meta { display: block; font-size: 13px; color: #0369a1; font-weight: bold; margin-top: 2px; }
+  .stop-reason-item:last-child { margin-bottom: 0; }
+  .stop-reason-item input[type="checkbox"] {
+    width: 18px; height: 18px; margin-top: 3px; accent-color: var(--nwc-blue); flex-shrink: 0;
+  }
+
   .photo-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .photo-thumb { position: relative; width: 92px; height: 72px; border-radius: 8px; overflow: hidden; border: 1px solid #94a3b8; }
+  .photo-thumb {
+    position: relative; width: 92px; height: 72px; border-radius: 8px; overflow: hidden;
+    border: 1px solid #94a3b8;
+  }
   .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .photo-thumb button {
     position: absolute; top: 2px; left: 2px; background: #dc2626; color: #fff;
     border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer;
   }
-  .sig-pad-wrapper { border: 1.5px dashed var(--nwc-blue); border-radius: 10px; background: #fff; margin-bottom: 8px; touch-action: none; }
-  canvas#sigCanvas { width: 100%; height: 100px; display: block; border-radius: 10px; cursor: crosshair; }
+
+  .sig-pad-wrapper {
+    border: 1.5px dashed var(--nwc-blue); border-radius: 10px; background: #fff;
+    position: relative; margin-bottom: 8px; touch-action: none;
+  }
+  canvas#sigCanvas {
+    width: 100%; height: 100px; display: block; border-radius: 10px; cursor: crosshair;
+  }
   .sig-actions { display: flex; gap: 8px; margin-bottom: 10px; }
-  .btn-small { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 14px; font-weight: bold; cursor: pointer; color: #0f172a; }
-  .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .btn-small {
+    padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+    background: #f8fafc; font-size: 14px; font-weight: bold; cursor: pointer; color: #0f172a;
+  }
+
+  .export-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;
+  }
   .action-btn {
     width: 100%; padding: 13px 10px; border: none; border-radius: 12px;
     font-size: 16px; font-weight: bold; cursor: pointer; display: flex;
-    align-items: center; justify-content: center; gap: 6px; text-decoration: none; text-align: center;
+    align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    text-align: center;
   }
-  .btn-cloud { background: #0f3d24; color: #fff; grid-column: span 2; }
   .btn-pdf { background: #dc2626; color: #fff; }
-  .btn-doc { background: #0077b6; color: #fff; }
+  .btn-word { background: #0077b6; color: #fff; }
+  .btn-email { background: #009688; color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #334155; }
   .btn-whatsapp { background: #25D366; color: #fff; grid-column: span 2; }
-  .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
-  .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
-  .sw-page {
-    width: 210mm; min-height: 297mm; margin: 0 auto 14px auto; background: #ffffff;
-    padding: 12mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15); color: #000000; direction: rtl;
+
+  /* =========================================================
+     القالب الرسمي لأمر إيقاف العمل بدون مستطيل طولي وبدون نصوص زائدة
+     ========================================================= */
+  .doc-preview-wrap {
+    overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px;
   }
-  table.sw-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #000000; margin-bottom: 10px; }
-  table.sw-table td, table.sw-table th { border: 1px solid #000000; padding: 6px 8px; vertical-align: middle; }
-  .sw-fill-hdr { background-color: #D9E2F3; font-weight: bold; text-align: center; }
-  .sw-fill-lbl { background-color: #D9E2F3; font-weight: bold; text-align: center; }
-  .sw-val-cell { background-color: #ffffff; text-align: center; font-weight: bold; }
-  .sw-body-rtl { background-color: #ffffff; text-align: right; line-height: 1.55; min-height: 65px; white-space: pre-wrap; vertical-align: top !important; }
+
+  .sw-outer-grid { display: flex; align-items: stretch; gap: 8px; width: 100%; }
+  .sw-left-rail {
+    width: 14mm; border: 1.5px solid #0077b6; background-color: #e6f4f9;
+    display: flex; flex-direction: column; justify-content: space-between;
+    align-items: center; padding: 8px 2px; flex-shrink: 0;
+  }
+  .sw-left-rail-text {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 13px; font-weight: bold; color: #005582; letter-spacing: 0.5px; text-align: center;
+  }
+  .sw-main-col { flex: 1; min-width: 0; }
+
+  .sw-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 14px auto;
+    background: #ffffff;
+    padding: 10mm 12mm;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    color: #000000;
+    direction: ltr;
+    font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif;
+    font-size: 14px;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sw-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+    margin-bottom: 0;
+  }
+
+  .sw-top-banner {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #0077b6; padding-bottom: 6px; margin-bottom: 8px;
+  }
+  .sw-logo-box img {
+    height: 36px; width: auto; object-fit: contain; display: block;
+  }
+  .sw-doc-title {
+    text-align: center; flex: 1;
+  }
+  .sw-doc-title h2 {
+    margin: 0; font-size: 18px; color: #0077b6; font-weight: bold;
+  }
+  .sw-doc-title div {
+    font-size: 16px; color: #005582; font-weight: bold; direction: rtl;
+  }
+
+
+  .sw-section-with-rail {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 7px;
+    border: 1px solid #1e293b;
+  }
+  .sw-section-with-rail:last-child {
+    margin-bottom: 0;
+  }
+  .sw-rail-strip {
+    width: 9mm;
+    background-color: #e6f4f9;
+    border-right: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 1px;
+    flex-shrink: 0;
+  }
+  .sw-rail-vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 11px;
+    font-weight: bold;
+    color: #005582;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .sw-section-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .sw-section-content table.sw-table {
+    margin-bottom: 0;
+  }
+  .sw-section-content table.sw-table td:first-child,
+  .sw-section-content table.sw-table th:first-child {
+    border-left: none;
+  }
+
+  table.sw-table {
+    width: 100%; border-collapse: collapse; margin-bottom: 7px; font-size: 14px;
+  }
+  table.sw-table td, table.sw-table th {
+    border: 1px solid #1e293b; padding: 4px 7px; vertical-align: middle;
+  }
+  .sw-sec-hdr {
+    background-color: #e6f4f9; color: #005582; font-weight: bold;
+    text-align: left; padding: 5px 8px; font-size: 14.5px;
+  }
+  .sw-lbl-ltr {
+    background-color: #f8fafc; font-weight: bold; text-align: left; width: 22%; font-size: 13.5px;
+  }
+  .sw-val-rtl {
+    text-align: right; direction: rtl; font-weight: bold; width: 28%; font-size: 14.5px;
+  }
+  .sw-val-ltr {
+    text-align: left; direction: ltr; font-weight: bold; width: 28%; font-size: 14px;
+  }
+  .sw-sub-col-hdr {
+    background-color: #e6f4f9; font-weight: bold; text-align: center; font-size: 13.5px;
+  }
+  .sw-body-rtl {
+    text-align: right; direction: rtl; line-height: 1.5; padding: 6px 8px; min-height: 55px; font-size: 14.5px;
+  }
+  .sw-email-note {
+    background-color: #e6f4f9; color: #005582; font-weight: bold;
+    text-align: center; direction: rtl; padding: 5px 8px; font-size: 14px;
+  }
+
+  /* صفحة الصور: جدول صف صورة فوق وصورة تحت بدون أي كلام */
+  .photos-only-table {
+    width: 100%; height: 245mm; border-collapse: collapse; margin-top: 8px;
+  }
+  .photos-only-table td {
+    border: 1px solid #1e293b; text-align: center; vertical-align: middle;
+    height: 50%; padding: 8px; background: #ffffff;
+  }
+  .photos-only-table img {
+    max-width: 100%; max-height: 110mm; object-fit: contain; display: block; margin: 0 auto;
+  }
+
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     background: #005582; color: #fff; padding: 10px 20px; border-radius: 30px;
     font-size: 15px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 9999;
+    text-align: center; max-width: 90%;
   }
   .toast.show { opacity: 1; }
 
   @media print {
-    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
-    .no-print, .toast { display: none !important; }
-    .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #ffffff !important; overflow: visible !important; width: 100% !important; }
-    .sw-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 8mm !important; box-shadow: none !important; }
-    table.sw-table { width: 100% !important; page-break-inside: avoid; }
-    .sw-fill-hdr, .sw-fill-lbl { background-color: #D9E2F3 !important; }
+    body { background: #fff; padding: 0; margin: 0; }
+    .no-print { display: none !important; }
+    .doc-preview-wrap { padding: 0; background: #fff; overflow: visible; }
+  
+  .sw-outer-grid { display: flex; align-items: stretch; gap: 8px; width: 100%; }
+  .sw-left-rail {
+    width: 14mm; border: 1.5px solid #0077b6; background-color: #e6f4f9;
+    display: flex; flex-direction: column; justify-content: space-between;
+    align-items: center; padding: 8px 2px; flex-shrink: 0;
+  }
+  .sw-left-rail-text {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 13px; font-weight: bold; color: #005582; letter-spacing: 0.5px; text-align: center;
+  }
+  .sw-main-col { flex: 1; min-width: 0; }
+
+  .sw-page {
+      box-shadow: none; width: 100%; min-height: auto; margin: 0; padding: 0;
+    }
+    @page { size: A4 portrait; margin: 10mm; }
   }
 </style>
 </head>
 <body>
 
 <div class="no-print">
-  <div class="nav-back">
-    <a href="index.html">← العودة للبوابة الرئيسية</a>
-    <a href="archive.html" style="background:#b68d40;">📂 أرشيف التقارير</a>
-  </div>
   <div class="app-header">
     <h1>نموذج أمر إيقاف عمل (STOP WORK ORDER)</h1>
     <p>شركة مجموعة العمرو للاستشارات الهندسية – وحدة أعمال الباحة</p>
   </div>
 
+  <!-- 1. بيانات المشروع والمراقب -->
   <div class="card">
     <span class="section-title">1. بيانات المشروع والمقاول ومراقب السلامة</span>
 
     <span class="sub-label">تصفية حسب مهندس / مراقب السلامة:</span>
     <select id="inspectorFilter" onchange="filterProjects()">
-      <option value="all">-- جميع المشاريع (22 مشروعاً) --</option>
+      <option value="all">-- جميع المشاريع (21 مشروعاً) --</option>
       <optgroup label="مهندسو السلامة">
         <option value="eng_عثمان عبدالمنعم">م. عثمان عبدالمنعم (نطاق تهامة)</option>
         <option value="eng_سراقة بانقا">م. سراقة بانقا (نطاق السراة)</option>
@@ -162,7 +327,7 @@
     <div class="grid-2">
       <div>
         <span class="sub-label">مُصدر أمر الإيقاف (Name):</span>
-        <select id="issuerSelect" onchange="renderStopWork()">
+        <select id="issuerSelect" onchange="onIssuerChange()">
           <option value="محمد حامد">محمد حامد</option>
           <option value="م. عثمان عبدالمنعم">م. عثمان عبدالمنعم</option>
           <option value="م. سراقة بانقا">م. سراقة بانقا</option>
@@ -192,26 +357,26 @@
     </div>
   </div>
 
+  <!-- 2. أسباب إيقاف العمل -->
   <div class="card">
-    <span class="section-title">2. بنود إيقاف العمل ووصف المشكلة والإجراء التصحيحي</span>
-    <span class="sub-label">ابحث في بنود إيقاف العمل (بالرقم أو الكلمة):</span>
-    <input type="text" id="reasonSearch" placeholder="مثال: تدعيم، حفر، تصريح، إنارة، 18، 12..." oninput="filterReasons()">
+    <span class="section-title">2. وصف المشكلة وأسباب إيقاف العمل</span>
 
-    <span class="sub-label">اختر بنود إيقاف العمل المطبّقة:</span>
+    <span class="sub-label">بنود إيقاف العمل من اللائحة (اختر ما ينطبق):</span>
     <div class="stop-reason-box" id="stopReasonsList"></div>
 
-    <span class="sub-label">وصف المشكلة وأسباب الإيقاف (يُحدّث تلقائياً ويمكن التعديل يدوياً):</span>
-    <textarea id="descInput" rows="3" placeholder="يظهر هنا نص البنود المختارة وأي تفاصيل إضافية..." oninput="renderStopWork()"></textarea>
+    <span class="sub-label">وصف المشكلة / ملاحظات إضافية لإيقاف العمل (كتابة يدوية):</span>
+    <textarea id="descInput" rows="3" placeholder="اكتب وصف المشكلة أو الملاحظات الإضافية التي استدعت إيقاف العمل..." oninput="renderStopWork()"></textarea>
 
-    <span class="sub-label">الإجراء التصحيحي المطلوب (Corrective Action - يُحدّث تلقائياً حسب البند):</span>
-    <textarea id="corrActionInput" rows="3" oninput="renderStopWork()">إيقاف العمل فوراً وتطبيق نظام التدعيم والحماية اللازمة وفق مواصفات لائحة شركة المياه الوطنية قبل استئناف العمل.</textarea>
+    <span class="sub-label">الإجراء التصحيحي المطلوب (Corrective Action):</span>
+    <textarea id="corrActionInput" rows="3" placeholder="اكتب الإجراء التصحيحي المطلوب..." oninput="renderStopWork()">إيقاف العمل فوراً وتطبيق نظام التدعيم والحماية اللازمة وفق مواصفات لائحة شركة المياه الوطنية قبل استئناف العمل.</textarea>
 
     <span class="sub-label">مدة التنفيذ (Time):</span>
     <input type="text" id="timeDurationInput" value="فوري / لحين المعالجة والاعتماد" oninput="renderStopWork()">
   </div>
 
+  <!-- 3. المسؤول عن الإجراء وتوقيعه -->
   <div class="card">
-    <span class="section-title">3. المسؤول عن الإجراء والتوقيع والصور</span>
+    <span class="section-title">3. المسؤول عن الإجراء (Responsible Person)</span>
     <div class="grid-2">
       <div>
         <span class="sub-label">الاسم (Name):</span>
@@ -219,429 +384,934 @@
       </div>
       <div>
         <span class="sub-label">المسمى الوظيفي (Title):</span>
-        <input type="text" id="respTitle" placeholder="المسمى الوظيفي لمسؤول المقاول" oninput="renderStopWork()">
+        <input type="text" id="respTitle" value="مدير المشروع / ممثل المقاول" oninput="renderStopWork()">
       </div>
     </div>
 
+    <span class="sub-label">إيميل إرسال أمر إيقاف العمل للمقاول / المسؤول:</span>
+    <input type="email" id="contractorEmail" placeholder="example@contractor.com" oninput="renderStopWork()">
+
     <span class="sub-label">التوقيع (Sign):</span>
-    <div class="sig-pad-wrapper"><canvas id="sigCanvas" width="400" height="100"></canvas></div>
+    <div class="sig-pad-wrapper">
+      <canvas id="sigCanvas" width="400" height="100"></canvas>
+    </div>
     <div class="sig-actions">
       <button type="button" class="btn-small" onclick="clearSig()">🗑️ مسح التوقيع</button>
+      <button type="button" class="btn-small" onclick="saveSig()">💾 حفظ التوقيع</button>
     </div>
+  </div>
 
-    <span class="sub-label">صور الموقع:</span>
-    <label class="btn-small" style="display:inline-block;cursor:pointer;background:#e6f4f9;border-color:#0077b6;color:#005582;">
-      📷 اختيار صور من الجهاز
+  <!-- 4. صور الموقع في الصفحة التالية -->
+  <div class="card">
+    <span class="section-title">4. صور الموقع (الصفحة التالية - حد أقصى صورتان لكل صفحة)</span>
+    <label class="btn-small" style="display:inline-block; cursor:pointer; background:#e6f4f9; border-color:#0077b6; color:#005582; margin-bottom:6px;">
+      📷 اختيار صور من الألبوم أو الكاميرا
       <input type="file" accept="image/*" multiple style="display:none;" onchange="handlePhotos(this.files)">
     </label>
     <div id="thumbsContainer" class="photo-grid"></div>
   </div>
 
+  <!-- 5. التصدير والإرسال -->
   <div class="card">
-    <span class="section-title">4. الحفظ والمشاركة</span>
+    <span class="section-title">5. تصدير وإرسال أمر إيقاف العمل</span>
     <div class="export-grid">
-      <button type="button" class="action-btn btn-cloud" onclick="saveStopWorkToCloud(this)">☁️ حفظ أمر الإيقاف والصور في السحابة</button>
-      <button type="button" class="action-btn btn-pdf" onclick="triggerDirectPrint()">📄 طباعة / حفظ PDF</button>
-      <button type="button" class="action-btn btn-doc" onclick="downloadPrintableDoc()">📥 تحميل ملف للمشاركة/الطباعة</button>
-      <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال إشعار واتساب</a>
+      <button type="button" class="action-btn btn-pdf" onclick="exportPDF()">📄 تصدير PDF</button>
+      <button type="button" class="action-btn btn-word" onclick="exportWord()">📘 تصدير Word (.docx)</button>
+      <a id="emailBtn" href="#" class="action-btn btn-email" onclick="sendEmailAction(event)">✉️ إرسال عبر الإيميل</a>
       <button type="button" class="action-btn btn-reset" onclick="resetForm()">🔄 نموذج جديد</button>
+      <a id="waBtn" href="#" class="action-btn btn-whatsapp">📲 إرسال إشعار واتساب</a>
     </div>
   </div>
 </div>
 
+<!-- =========================================================
+     المعاينة الرسمية لأمر إيقاف العمل + صفحات الصور (صورتان لكل صفحة)
+     ========================================================= -->
 <div class="doc-preview-wrap" id="officialPagesContainer"></div>
+
 <div id="toast" class="toast">تم التنفيذ بنجاح ✓</div>
 
 <script>
-  const CLOUD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjjXUcuOl3vjFlHkYCNWNivMwleGF0zXVz4tznVDMU1Vlv5AcBVnRSoDl0C--tRRXh/exec";
-  const DEFAULT_CORR = "إيقاف العمل فوراً وتطبيق نظام التدعيم والحماية اللازمة وفق مواصفات لائحة شركة المياه الوطنية قبل استئناف العمل.";
+  const NWC_LOGO = "data:image/png;base64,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";
+
+  const projects = [
+    { id: 0, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "شركة منار الوطنية للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بالمناطق المحيطة بخزان ناوان والأحسبة بمحافظة المخواة", contract: "141250115", location: "ناوان والأحسبة - المخواة", inspector: "محمد حامد" },
+    { id: 1, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "مؤسسة خزام ناصر الشهراني للمقاولات", name: "مشروع تنفيذ أعمال إنشاء شبكات المياه وخزان بمركز ناوان بمحافظة المخواة", contract: "141240033", location: "ناوان - المخواة", inspector: "محمد حامد" },
+    { id: 2, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع يبس)", contract: "141240049", location: "وادي يبس - المخواة", inspector: "محمد حامد" },
+    { id: 3, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع قلوة / سقامة / الحجرة)", contract: "141240049", location: "قلوة / الحجرة", inspector: "فارس الزهراني" },
+    { id: 4, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "شركة أصول البناء للتجارة والمقاولات المحدودة", name: "مشروع استكمال تنفيذ شبكات الصرف الصحي بمدينة قلوة (المرحلة الأولى) بمنطقة الباحة", contract: "141230172", location: "قلوة", inspector: "فارس الزهراني" },
+    { id: 5, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "مؤسسة بكري أحمد حسن آل صعب للمقاولات", name: "تنفيذ مشروع شبكات الصرف الصحي بمحافظة قلوة المرحلة الثانية", contract: "141240131", location: "قلوة", inspector: "فارس الزهراني" },
+    { id: 6, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "شركة الكبريش للاستثمار والمقاولات", name: "مشروع تنفيذ أعمال إنشاء شبكات المياه وخزانات بمركز نيرا بمحافظة المخواة المرحلة الأولى", contract: "141250290", location: "مركز نيرا - المخواة", inspector: "فارس الزهراني" },
+    { id: 7, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "شركة أصول البناء للتجارة والمقاولات المحدودة", name: "تنفيذ أعمال إنشاء شبكات المياه بالمناطق المحيطة بخزان شمال المخواة بمحافظة المخواة", contract: "141250002", location: "المخواة", inspector: "محجوب محمد" },
+    { id: 8, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "شركة بلكس للمقاولات", name: "مشروع تنفيذ أعمال إنشاء شبكات المياه بمناطق مختلفة بمحافظة المخواة بمنطقة الباحة", contract: "141250247", location: "المخواة", inspector: "محجوب محمد" },
+    { id: 9, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "شركة إبداع الحياة للاستثمار", name: "تنفيذ شبكات الصرف الصحي في محافظة المخواة - المرحلة الثالثة", contract: "141250179", location: "المخواة", inspector: "محجوب محمد" },
+    { id: 10, sector: "تهامة", lead: "م. عثمان عبدالمنعم", company: "شركة كويا آند كومبني السعودية للمقاولات", name: "مشروع تنفيذ شبكة الصرف الصحي بمحافظة المخواة المرحلة الثانية بمنطقة الباحة", contract: "141250324", location: "المخواة", inspector: "سعد الزهراني" },
+    { id: 11, sector: "السراة", lead: "م. سراقة بانقا", company: "مؤسسة وشنة للتجارة والمقاولات", name: "استكمال محطة معالجة مياه الصرف الصحي بمدينة المندق بمنطقة الباحة (المرحلة الأولى)", contract: "141240076", location: "المندق", inspector: "عبدالعزيز الزهراني" },
+    { id: 12, sector: "السراة", lead: "م. سراقة بانقا", company: "شركة نبراس المتحدة للمقاولات العامة", name: "تنفيذ أعمال إنشاء شبكات المياه بمحافظة المندق - المرحلة الأولى", contract: "141240114", location: "المندق", inspector: "عبدالعزيز الزهراني" },
+    { id: 13, sector: "السراة", lead: "م. سراقة بانقا", company: "فرع شركة القمم الأولى للمقاولات الإنشائية", name: "تنفيذ ملاحظات الاستلام الابتدائي لمشروع تنفيذ شبكة الصرف الصحي بمحافظة المندق وقراها المرحلة الثانية", contract: "141260127", location: "المندق", inspector: "عبدالعزيز الزهراني" },
+    { id: 14, sector: "السراة", lead: "م. سراقة بانقا", company: "شركة ركن الفايزية للمقاولات", name: "مشروع تنفيذ ملاحظات الاستلام الابتدائي لمشروع استكمال مناهل المياه وخزان بالمزرع وخزان بالقرى بالباحة", contract: "141260136", location: "القرى / المزرع", inspector: "عبدالعزيز الزهراني" },
+    { id: 15, sector: "السراة", lead: "م. سراقة بانقا", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي - المرحلة الثالثة - بمحافظة العقيق", contract: "141240138", location: "العقيق", inspector: "عباس مصطفى" },
+    { id: 16, sector: "السراة", lead: "م. سراقة بانقا", company: "شركة صرح الحديثة للمقاولات", name: "مشروع استكمال ربط شبكات مياه الصرف الصحي في مواقع متفرقة من محافظات منطقة الباحة (مشروع إيصال)", contract: "141250177", location: "مواقع متفرقة - الباحة", inspector: "عباس مصطفى" },
+    { id: 17, sector: "السراة", lead: "م. سراقة بانقا", company: "شركة صرح الحديثة للمقاولات", name: "مشروع شبكات الصرف الصحي بمحافظة العقيق بمنطقة الباحة - المرحلة الثانية", contract: "141240176", location: "العقيق", inspector: "عباس مصطفى" },
+    { id: 18, sector: "السراة", lead: "م. سراقة بانقا", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي - المرحلة الثالثة - بمحافظة بلجرشي", contract: "141240203", location: "بلجرشي", inspector: "عبدالله شكاك" },
+    { id: 19, sector: "السراة", lead: "م. سراقة بانقا", company: "شركة حسن أحمد حسن آل صعب للمقاولات", name: "مشروع استكمال ربط شبكات المياه والخطوط الناقلة وتحسينها في مواقع متفرقة من محافظات منطقة الباحة", contract: "141240199", location: "مواقع متفرقة - الباحة", inspector: "عبدالله شكاك" },
+    { id: 20, sector: "السراة", lead: "م. سراقة بانقا", company: "شركة عزم للاستثمار", name: "مشروع تنفيذ شبكات المياه بمحافظة بلجرشي ومراكزها منطقة الباحة (المرحلة الأولى)", contract: "141250252", location: "بلجرشي", inspector: "عبدالله شكاك" },
+    { id: 21, sector: "السراة", lead: "م. سراقة بانقا", company: "شركة الخط الذهبي للمقاولات", name: "مشروع إنشاء شبكات المياه بمركز بني كبير بمحافظة بلجرشي مرحلة أولى", contract: "141240081", location: "بني كبير - بلجرشي", inspector: "عبدالله شكاك" }
+  ];
+
+
+  const stopWorkRegulationItems = [
+    { code: "بند 18", label: "عدم توفير وتطبيق نظام تدعيم الخندق حسب المواصفات المعتمدة باللائحة (إيقاف العمل لحين تلافي الملاحظة)" },
+    { code: "بند 19", label: "تنفيذ نظام تدعيم لجوانب الحفر لا يفي بمتطلبات الحماية اللازمة (إيقاف العمل لحين تلافي الملاحظة)" },
+    { code: "بند 20", label: "عدم صيانة نظام تدعيم الخندق (إيقاف العمل لحين تلافي الملاحظة)" },
+    { code: "بند 7", label: "تنفيذ الأعمال المصنفة ضمن الأعمال الخطرة بدون الحصول على تصريح عمل للسلامة" },
+    { code: "بند 10", label: "قيادة الآليات أو المعدات الثقيلة من قبل عامل غير مرخص لقيادتها" },
+    { code: "بند 12", label: "عدم تطبيق دليل التحكم المروري بالشكل الصحيح وتعريض المتواجدين بالموقع للخطر" },
+    { code: "بند 14", label: "إهمال المقاول وتسببه في وقوع الحوادث أو الإصابات أو الوفاة للعمال أو المواطنين" }
+  ];
+
+  function renderStopReasonsList() {
+    const box = document.getElementById('stopReasonsList');
+    if (!box) return;
+    box.innerHTML = '';
+    stopWorkRegulationItems.forEach((item, idx) => {
+      const lbl = document.createElement('label');
+      lbl.className = 'stop-reason-item';
+      lbl.innerHTML = `<input type="checkbox" id="sw_reg_${idx}" onchange="syncStopReasonText()"><span><strong>${item.code}:</strong> ${item.label}</span>`;
+      box.appendChild(lbl);
+    });
+  }
+
   let sitePhotos = [];
   let sigDataUrl = "";
 
-  const projects = [
-    { id: 0, sector: "تهامة", company: "شركة منار الوطنية للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بالمناطق المحيطة بخزان ناوان والأحسبة - منطقة الباحة", contract: "141250115", location: "الباحة - المخواة - ناوان والأحسبة", inspector: "محمد حامد" },
-    { id: 1, sector: "تهامة", company: "شركة خزام ناصر الشهراني للمقاولات", name: "مشروع تنفيذ أعمال إنشاء شبكات المياه وخزان بمركز ناوان بمحافظة المخواة", contract: "141240033", location: "الباحة - المخواة - ناوان", inspector: "محمد حامد" },
-    { id: 2, sector: "تهامة", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع يبس)", contract: "141240049", location: "الباحة - المخواة - وادي يبس", inspector: "محمد حامد" },
-    { id: 3, sector: "تهامة", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع قلوة / سقامة / الحجرة)", contract: "141240049", location: "الباحة - قلوة / الحجرة", inspector: "فارس الزهراني" },
-    { id: 4, sector: "تهامة", company: "شركة أصول البناء للتجارة والمقاولات", name: "تنفيذ شبكة الصرف الصحي بمحافظة قلوة المرحلة الأولى بمنطقة الباحة", contract: "141230172", location: "الباحة - قلوة", inspector: "فارس الزهراني" },
-    { id: 5, sector: "تهامة", company: "شركة البكري أحمد حسن آل صعب للمقاولات", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة قلوة المرحلة الثانية", contract: "141240131", location: "الباحة - قلوة", inspector: "فارس الزهراني" },
-    { id: 6, sector: "تهامة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه وخزانات بمركز نيرا بمحافظة المخواة - المرحلة الأولى", contract: "141250290", location: "الباحة - المخواة - مركز نيرا", inspector: "فارس الزهراني" },
-    { id: 7, sector: "تهامة", company: "شركة أصول البناء للتجارة والمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بالمناطق المحيطة بخزان شمال المخواة بمحافظة المخواة", contract: "141250002", location: "الباحة - المخواة", inspector: "محجوب محمد" },
-    { id: 8, sector: "تهامة", company: "شركة بلكس للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بمناطق مختلفة بمحافظة المخواة بمنطقة الباحة", contract: "141250247", location: "الباحة - المخواة", inspector: "محجوب محمد" },
-    { id: 9, sector: "تهامة", company: "شركة إبداع الحياة للمقاولات", name: "تنفيذ شبكات الصرف الصحي في محافظة المخواة - المرحلة الثالثة", contract: "141250179", location: "الباحة - المخواة", inspector: "محجوب محمد" },
-    { id: 10, sector: "تهامة", company: "شركة كويا آند كومبني كونستركشن", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة المخواة المرحلة الثانية بمنطقة الباحة", contract: "141250324", location: "الباحة - المخواة", inspector: "سعد الزهراني" },
-    { id: 11, sector: "السراة", company: "مؤسسة وشنة للتجارة والمقاولات", name: "مشروع تنفيذ محطة معالجة مياه الصرف الصحي بمدينة المندق (المرحلة الأولى) بمنطقة الباحة", contract: "141240076", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
-    { id: 12, sector: "السراة", company: "شركة نبراس المتحدة للمقاولات العامة", name: "تنفيذ أعمال شبكات المياه بمحافظة المندق - المرحلة الأولى", contract: "141240114", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
-    { id: 13, sector: "السراة", company: "شركة القمم الأولى للمقاولات الإنشائية", name: "تنفيذ ملاحظات الاستلام الابتدائي لمشروع تنفيذ شبكة الصرف الصحي بمحافظة المندق وقراها - المرحلة الثانية", contract: "141260127", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
-    { id: 14, sector: "السراة", company: "شركة ركن الفايزية للمقاولات", name: "مشروع تنفيذ ملاحظات الاستلام الابتدائي لاستكمال مناهل المياه وخزان بالمزرع وخزان بالقرى بالباحة", contract: "141260136", location: "الباحة - القرى / المزرع", inspector: "عبدالعزيز الزهراني" },
-    { id: 15, sector: "السراة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي - المرحلة الثالثة - بمحافظة العقيق", contract: "141240138", location: "الباحة - العقيق", inspector: "عباس مصطفى" },
-    { id: 16, sector: "السراة", company: "شركة صرح الحديثة للمقاولات", name: "مشروع استكمال ربط شبكات مياه الصرف الصحي في مواقع متفرقة من محافظات منطقة الباحة (مشروع إيصال)", contract: "141250177", location: "الباحة - مواقع متفرقة", inspector: "عباس مصطفى" },
-    { id: 17, sector: "السراة", company: "شركة صرح الحديثة للمقاولات", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة العقيق بمنطقة الباحة المرحلة الثانية", contract: "141240176", location: "الباحة - العقيق", inspector: "عباس مصطفى" },
-    { id: 18, sector: "السراة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي بمحافظة بلجرشي – المرحلة الثالثة", contract: "141240203", location: "الباحة - بلجرشي", inspector: "عبدالله شكاك" },
-    { id: 19, sector: "السراة", company: "مؤسسة حسن أحمد حسن آل صعب للمقاولات", name: "مشروع استكمال ربط شبكات المياه والخطوط الناقلة وتحسينها في مواقع متفرقة من محافظات منطقة الباحة", contract: "141240199", location: "الباحة - مواقع متفرقة", inspector: "عبدالله شكاك" },
-    { id: 20, sector: "السراة", company: "شركة عزم للاستثمار", name: "مشروع تنفيذ شبكات المياه بمحافظة بلجرشي ومراكزها بمنطقة الباحة – مرحلة أولى", contract: "141250252", location: "الباحة - بلجرشي", inspector: "عبدالله شكاك" },
-    { id: 21, sector: "السراة", company: "شركة الخط الذهبي للمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بمركز بني كبير بمحافظة بلجرشي - مرحلة أولى", contract: "141240081", location: "الباحة - بلجرشي - بني كبير", inspector: "عبدالله شكاك" }
-  ];
+  const canvas = document.getElementById('sigCanvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
 
-  const stopReasons = [
-    { code: "بند 3", text: "تشغيل العامل في الظروف المناخية غير المناسبة أو في الأوقات الممنوعة أو العمل ليلاً بدون موافقة خطية", action: "إيقاف العمل فوراً في الظروف أو الأوقات غير المسموحة والحصول على الموافقة الخطية للعمل الليلي." },
-    { code: "بند 5", text: "وجود ظروف عمل غير آمنة أو سلوك غير آمن قد ينتج عنه إصابات أو مرض مهني أو وفاة", action: "إيقاف النشاط غير الآمن فوراً وإزالة الخطر وتطبيق ضوابط السلامة قبل الاستئناف." },
-    { code: "بند 6", text: "استخدام معدات وأدوات عمل غير مطابقة للمواصفات الفنية القياسية السعودية", action: "استبعاد المعدات والأدوات غير المطابقة وتوفير معدات مطابقة للمواصفات القياسية." },
-    { code: "بند 7", text: "تنفيذ الأعمال المصنفة ضمن الأعمال الخطرة بدون الحصول على تصريح عمل للسلامة", action: "إيقاف العمل الخطير فوراً وعدم استئنافه إلا بعد استخراج واعتماد تصريح عمل السلامة (PTW)." },
-    { code: "بند 8", text: "تشغيل عمالة غير مؤهلة أو غير مرخصة أو غير مدربة", action: "منع العمالة غير المؤهلة أو غير المرخصة من العمل وتوفير عمالة مؤهلة ومدربة." },
-    { code: "بند 10", text: "قيادة الآليات أو المعدات الثقيلة من قبل عامل غير مرخص لقيادتها", action: "إيقاف المعدة فوراً ومنع السائق غير المرخص وتكليف مشغّل يحمل رخصة سارية." },
-    { code: "بند 11", text: "استخدام معدات أو آليات غير مرخصة أو غير مفحوصة من طرف ثالث معتمد", action: "إيقاف المعدة وتقديم شهادة فحص فني سارية من طرف ثالث معتمد قبل تشغيلها." },
-    { code: "بند 12", text: "عدم تطبيق دليل التحكم المروري بالشكل الصحيح وتعريض المتواجدين بالموقع للخطر", action: "إيقاف العمل فوراً وتطبيق وسائل التحكم المروري واللوحات والحواجز حسب الدليل المعتمد." },
-    { code: "بند 13", text: "عدم توفير أو عدم التزام العاملين بارتداء معدات الحماية الشخصية (PPE)", action: "إلزام جميع العاملين بارتداء معدات الوقاية الشخصية المناسبة للنشاط فوراً." },
-    { code: "بند 14", text: "إهمال المقاول وتسببه في وقوع حوادث أو إصابات أو وفاة للعمال أو المواطنين", action: "إيقاف العمل فوراً وتأمين الموقع ورفع تقرير التحقيق والإجراءات التصحيحية المعتمدة." },
-    { code: "بند 17", text: "عدم الحصول على إذن الحفر من الإدارة الفنية المشرفة أو عدم تثبيته في لوحة المشروع", action: "إيقاف أعمال الحفر لحين صدور إذن الحفر المعتمد وتثبيته في موقع العمل." },
-    { code: "بند 18", text: "عدم توفير وتطبيق نظام تدعيم الخندق حسب المواصفات المعتمدة باللائحة", action: "إيقاف العمل داخل الحفرية فوراً وتنفيذ نظام تدعيم مطابق للائحة قبل دخول العمال." },
-    { code: "بند 19", text: "تنفيذ نظام تدعيم لجوانب الحفر لا يفي بمتطلبات الحماية اللازمة", action: "إيقاف العمل فوراً وتعديل وتدعيم جوانب الحفر وفق متطلبات السلامة الهندسية." },
-    { code: "بند 20", text: "عدم صيانة نظام تدعيم الخندق", action: "إيقاف العمل فوراً وإصلاح وصيانة نظام التدعيم والتأكد من ثباته." },
-    { code: "بند 24", text: "عدم عزل منطقة العمل بالحواجز الخرسانية أو ترك مسافة أمان غير كافية عن حافة الحفرية", action: "إعادة صف الحواجز الخرسانية وتأمين العزل وترك مسافة أمان كافية عن حافة الحفرية." },
-    { code: "بند 29", text: "عدم إنارة الحفرية ليلاً حسب مواصفات اللائحة", action: "توفير الإنارة الليلية والفلاشرات التحذيرية الكافية حول منطقة الحفر قبل حلول المساء." },
-    { code: "بند 32", text: "فتح غرف التفتيش الرئيسية أثناء العمل دون الرجوع للجهة المختصة", action: "إغلاق غرفة التفتيش وتأمينها وعدم فتحها إلا بعد التنسيق والاعتماد من الجهة المختصة." },
-    { code: "بند 34", text: "استخدام مصدر كهربائي أو تمديدات غير مرخصة أو مكشوفة في موقع العمل", action: "فصل المصدر الكهربائي غير الآمن فوراً ومعالجة التمديدات وفق اشتراطات السلامة الكهربائية." }
-  ];
+  function initSig() {
+    ctx.strokeStyle = "#005582";
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = "round";
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (cx - rect.left) * (canvas.width / rect.width),
+        y: (cy - rect.top) * (canvas.height / rect.height)
+      };
+    };
+    const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+    const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    const end = () => { if (drawing) { drawing = false; sigDataUrl = canvas.toDataURL("image/png"); renderStopWork(); } };
 
-  function escapeHtml(s) {
-    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    canvas.addEventListener('mousedown', start);
+    canvas.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+    canvas.addEventListener('touchstart', start, { passive: false });
+    canvas.addEventListener('touchmove', move, { passive: false });
+    canvas.addEventListener('touchend', end);
+
+    const saved = localStorage.getItem('sw_sig_cache');
+    if (saved) {
+      sigDataUrl = saved;
+      const im = new Image();
+      im.onload = () => ctx.drawImage(im, 0, 0);
+      im.src = saved;
+    }
   }
 
-  function normAr(s) {
-    return String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase().trim();
-  }
-
-  function renderStopReasons() {
-    const box = document.getElementById("stopReasonsList");
-    box.innerHTML = stopReasons.map((item, i) => `
-      <label class="stop-reason-item" data-search="${escapeHtml(normAr(item.code + " " + item.text + " " + item.action))}">
-        <input type="checkbox" id="sw_r_${i}" onchange="syncReasons()">
-        <span>
-          <strong>${escapeHtml(item.code)}:</strong> ${escapeHtml(item.text)}
-          <span class="reason-meta">الإجراء: ${escapeHtml(item.action)}</span>
-        </span>
-      </label>
-    `).join("");
-  }
-
-  function filterReasons() {
-    const q = normAr(document.getElementById("reasonSearch").value);
-    document.querySelectorAll("#stopReasonsList .stop-reason-item").forEach(el => {
-      const hay = el.getAttribute("data-search") || "";
-      el.style.display = (!q || hay.includes(q)) ? "flex" : "none";
-    });
-  }
-
-  function syncReasons() {
-    const descLines = [];
-    const actLines = [];
-    stopReasons.forEach((item, i) => {
-      const cb = document.getElementById(`sw_r_${i}`);
-      if (cb && cb.checked) {
-        descLines.push(`- ${item.code}: ${item.text}`);
-        actLines.push(`- (${item.code}) ${item.action}`);
-      }
-    });
-    document.getElementById("descInput").value = descLines.join("\n");
-    document.getElementById("corrActionInput").value = actLines.length ? actLines.join("\n") : DEFAULT_CORR;
+  function clearSig() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    sigDataUrl = "";
     renderStopWork();
   }
 
+  function saveSig() {
+    if (!sigDataUrl) return showToast("ارسم التوقيع أولاً");
+    localStorage.setItem('sw_sig_cache', sigDataUrl);
+    showToast("تم حفظ التوقيع ✓");
+  }
+
+  function init() {
+    const now = new Date();
+    document.getElementById('issueDate').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    renderStopReasonsList();
+    initSig();
+    filterProjects();
+  }
+
   function filterProjects() {
-    const f = document.getElementById("inspectorFilter").value;
-    const sel = document.getElementById("projectSelect");
-    sel.innerHTML = "";
-    let list = projects;
-    if (f === "eng_عثمان عبدالمنعم") list = projects.filter(p => p.sector === "تهامة");
-    else if (f === "eng_سراقة بانقا") list = projects.filter(p => p.sector === "السراة");
-    else if (f !== "all") list = projects.filter(p => p.inspector === f);
+    const f = document.getElementById('inspectorFilter').value;
+    const sel = document.getElementById('projectSelect');
+    sel.innerHTML = '';
+
+    let list = [];
+    let autoIssuer = null;
+    if (f === 'all') list = projects;
+    else if (f === 'eng_عثمان عبدالمنعم') { list = projects.filter(p => p.sector === 'تهامة'); autoIssuer = 'م. عثمان عبدالمنعم'; }
+    else if (f === 'eng_سراقة بانقا') { list = projects.filter(p => p.sector === 'السراة'); autoIssuer = 'م. سراقة بانقا'; }
+    else { list = projects.filter(p => p.inspector === f); autoIssuer = f; }
 
     list.forEach(p => {
-      const opt = document.createElement("option");
-      opt.value = String(p.id);
-      opt.text = `${p.company} (${p.contract}) - ${p.location}`;
-      sel.appendChild(opt);
+      const o = document.createElement('option');
+      o.value = p.id;
+      o.text = `${p.company} - ${p.location}`;
+      sel.appendChild(o);
     });
-    const cOpt = document.createElement("option");
-    cOpt.value = "custom";
-    cOpt.text = "-- إدخال مشروع يدوي --";
-    sel.appendChild(cOpt);
 
-    if (f && !f.startsWith("eng_") && f !== "all") {
-      document.getElementById("issuerSelect").value = f;
+    const cust = document.createElement('option');
+    cust.value = 'custom';
+    cust.text = '-- إدخال مشروع يدوي --';
+    sel.appendChild(cust);
+
+    if (autoIssuer) {
+      const iSel = document.getElementById('issuerSelect');
+      for (let i = 0; i < iSel.options.length; i++) {
+        if (iSel.options[i].value === autoIssuer) {
+          iSel.selectedIndex = i;
+          onIssuerChange();
+          break;
+        }
+      }
     }
     onProjectChange();
   }
 
-  function getSelectedProject() {
-    const val = document.getElementById("projectSelect").value;
-    if (val === "custom") {
-      return {
-        company: document.getElementById("custContractor").value.trim() || "-",
-        name: document.getElementById("custProject").value.trim() || "-",
-        contract: document.getElementById("custContract").value.trim() || "-",
-        location: document.getElementById("custWorksite").value.trim() || "-"
-      };
+  function onProjectChange() {
+    const v = document.getElementById('projectSelect').value;
+    const box = document.getElementById('customProjectBox');
+    if (v === 'custom') {
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+      const p = projects.find(x => x.id === parseInt(v));
+      if (p) document.getElementById('worksiteInput').value = p.location;
     }
-    return projects.find(p => p.id === parseInt(val, 10)) || projects[0];
+    renderStopWork();
   }
 
-  function onProjectChange() {
-    const isCustom = document.getElementById("projectSelect").value === "custom";
-    document.getElementById("customProjectBox").style.display = isCustom ? "block" : "none";
-    const p = getSelectedProject();
-    document.getElementById("worksiteInput").value = p.location;
+  function onIssuerChange() {
+    const v = document.getElementById('issuerSelect').value;
+    document.getElementById('issuerTitle').value = (v.includes('عثمان') || v.includes('سراقة')) ? 'مهندس أمن وسلامة' : 'مراقب أمن وسلامة';
+    renderStopWork();
+  }
+
+  function syncStopReasonText() {
+    const lines = [];
+    stopWorkRegulationItems.forEach((item, idx) => {
+      const cb = document.getElementById(`sw_reg_${idx}`);
+      if (cb && cb.checked) {
+        lines.push(`${item.code} من اللائحة: ${item.label}.`);
+      }
+    });
+    document.getElementById('descInput').value = lines.join('\n');
     renderStopWork();
   }
 
   function handlePhotos(files) {
-    Array.from(files || []).forEach(file => {
+    Array.from(files).forEach(file => {
       const reader = new FileReader();
-      reader.onload = e => {
-        sitePhotos.push(e.target.result);
-        renderThumbs();
-        renderStopWork();
+      reader.onload = (e) => {
+        const im = new Image();
+        im.onload = () => {
+          const maxW = 700;
+          let w = im.width, h = im.height;
+          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(im, 0, 0, w, h);
+          sitePhotos.push(c.toDataURL('image/jpeg', 0.8));
+          renderThumbs();
+          renderStopWork();
+        };
+        im.src = e.target.result;
       };
       reader.readAsDataURL(file);
     });
   }
 
   function renderThumbs() {
-    const box = document.getElementById("thumbsContainer");
-    box.innerHTML = sitePhotos.map((src, i) => `
-      <div class="photo-thumb">
-        <img src="${src}" alt="صورة">
-        <button type="button" onclick="removePhoto(${i})">×</button>
-      </div>
-    `).join("");
+    const cont = document.getElementById('thumbsContainer');
+    cont.innerHTML = '';
+    sitePhotos.forEach((src, idx) => {
+      const d = document.createElement('div');
+      d.className = 'photo-thumb';
+      d.innerHTML = `<img src="${src}"><button type="button" onclick="removePhoto(${idx})">×</button>`;
+      cont.appendChild(d);
+    });
   }
 
-  function removePhoto(i) {
-    sitePhotos.splice(i, 1);
+  function removePhoto(idx) {
+    sitePhotos.splice(idx, 1);
     renderThumbs();
     renderStopWork();
   }
 
-  function initSig() {
-    const canvas = document.getElementById("sigCanvas");
-    const ctx = canvas.getContext("2d");
-    let drawing = false;
-    ctx.lineWidth = 2.2;
-    ctx.strokeStyle = "#0f172a";
-    const pos = e => {
-      const r = canvas.getBoundingClientRect();
-      const t = e.touches && e.touches[0];
-      return { x: ((t ? t.clientX : e.clientX) - r.left) * (canvas.width / r.width), y: ((t ? t.clientY : e.clientY) - r.top) * (canvas.height / r.height) };
+  function getSelectedProject() {
+    const v = document.getElementById('projectSelect').value;
+    if (v === 'custom') {
+      return {
+        company: document.getElementById('custContractor').value || "-",
+        name: document.getElementById('custProject').value || "-",
+        contract: document.getElementById('custContract').value || "-",
+        location: document.getElementById('worksiteInput').value || document.getElementById('custWorksite').value || "-"
+      };
+    }
+    const p = projects.find(x => x.id === parseInt(v));
+    return {
+      company: p.company,
+      name: p.name,
+      contract: p.contract,
+      location: document.getElementById('worksiteInput').value || p.location
     };
-    canvas.addEventListener("mousedown", e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    canvas.addEventListener("mousemove", e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigDataUrl = canvas.toDataURL(); renderStopWork(); });
-    window.addEventListener("mouseup", () => { drawing = false; });
-    canvas.addEventListener("touchstart", e => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
-    canvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigDataUrl = canvas.toDataURL(); renderStopWork(); }, { passive: false });
-    canvas.addEventListener("touchend", () => { drawing = false; });
   }
 
-  function clearSig() {
-    const c = document.getElementById("sigCanvas");
-    c.getContext("2d").clearRect(0, 0, c.width, c.height);
-    sigDataUrl = "";
-    renderStopWork();
+  function formatDateStr(dStr) {
+    if (!dStr) return "";
+    const p = dStr.split('-');
+    return `${p[2]}/${p[1]}/${p[0]}`;
+  }
+
+  // ترويسة نقية: شعار شركة المياه الوطنية وأمر إيقاف عمل فقط (بدون نصوص زائدة)
+  function buildBannerHtml() {
+    return `
+      <div class="sw-top-banner">
+        <div class="sw-logo-box">
+          <img src="${NWC_LOGO}" alt="شركة المياه الوطنية">
+        </div>
+        <div class="sw-doc-title">
+          <h2>STOP WORK ORDER</h2>
+          <div>أمر إيقاف عمل</div>
+        </div>
+        <div style="width:90px;"></div>
+      </div>`;
   }
 
   function renderStopWork() {
-    const p = getSelectedProject();
-    const worksite = document.getElementById("worksiteInput").value.trim() || p.location;
-    const sup = document.getElementById("supervisionInput").value.trim();
-    const issuer = document.getElementById("issuerSelect").value;
-    const title = document.getElementById("issuerTitle").value.trim();
-    const dStr = document.getElementById("issueDate").value;
-    const tStr = document.getElementById("issueTime").value;
-    const desc = document.getElementById("descInput").value.trim() || "-";
-    const corr = document.getElementById("corrActionInput").value.trim() || "-";
-    const dur = document.getElementById("timeDurationInput").value.trim() || "-";
-    const respName = document.getElementById("respName").value.trim() || "-";
-    const respTitle = document.getElementById("respTitle").value.trim() || "-";
-    const sigHtml = sigDataUrl ? `<img src="${sigDataUrl}" style="max-height:34px;max-width:100px;display:block;margin:0 auto;">` : "";
+    const proj = getSelectedProject();
+    const issuer = document.getElementById('issuerSelect').value;
+    const title = document.getElementById('issuerTitle').value;
+    const dateVal = formatDateStr(document.getElementById('issueDate').value);
+    const timeVal = document.getElementById('issueTime').value;
+    const dtStr = `${dateVal} ${timeVal}`.trim();
+    const sup = document.getElementById('supervisionInput').value;
+    const desc = document.getElementById('descInput').value.trim() || "........................................................................................................................................";
+    const corr = document.getElementById('corrActionInput').value.trim() || "........................................................................................................................................";
+    const dur = document.getElementById('timeDurationInput').value;
+    const respName = document.getElementById('respName').value;
+    const respTitle = document.getElementById('respTitle').value;
+    const emailAddr = document.getElementById('contractorEmail').value.trim();
 
-    const photosHtml = sitePhotos.length ? `
-      <table class="sw-table">
-        <tr><td class="sw-fill-hdr">صور الموقع المرفقة</td></tr>
-        <tr><td style="text-align:center;">${sitePhotos.map(u => `<img src="${u}" style="max-height:170px;margin:4px;">`).join("")}</td></tr>
-      </table>` : "";
+    const sigImg = sigDataUrl ? `<img src="${sigDataUrl}" style="max-height:30px; max-width:95px; display:block; margin:0 auto;">` : "";
+    const emailNoticeText = emailAddr
+      ? `سيتم إرسال أمر إيقاف العمل عن طريق الإيميل إلى: ${emailAddr}`
+      : `سيتم إرسال أمر إيقاف العمل عن طريق الإيميل`;
 
-    document.getElementById("officialPagesContainer").innerHTML = `
+    const page1Html = `
       <div class="sw-page">
-        <h3 style="text-align:center;margin:0 0 10px;">أمر إيقاف عمل — STOP WORK ORDER</h3>
+        ${buildBannerHtml()}
+
+        <div class="sw-section-with-rail">
+          <div class="sw-rail-strip">
+            <div class="sw-rail-vertical">HSSE Department / إدارة السلامة والصحة المهنية</div>
+          </div>
+          <div class="sw-section-content">
+            <table class="sw-table" style="border:none;">
+              <tr>
+                <td colspan="4" class="sw-sec-hdr" style="border-top:none; border-right:none;">Report issued by / تم إصدار إيقاف العمل بواسطة</td>
+              </tr>
+              <tr>
+                <td class="sw-sub-col-hdr" style="width:25%;">Name / الاسم</td>
+                <td class="sw-sub-col-hdr" style="width:25%;">Title / المسمى الوظيفي</td>
+                <td class="sw-sub-col-hdr" style="width:25%;">Sign / التوقيع</td>
+                <td class="sw-sub-col-hdr" style="width:25%; border-right:none;">Date/Time - الوقت/التاريخ</td>
+              </tr>
+              <tr>
+                <td style="text-align:center; direction:rtl; font-weight:bold;">${issuer}</td>
+                <td style="text-align:center; direction:rtl;">${title}</td>
+                <td style="text-align:center;">${sigImg}</td>
+                <td style="text-align:center; direction:ltr; border-right:none;">${dtStr}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
         <table class="sw-table">
-          <tr><td colspan="4" class="sw-fill-hdr">تم إصدار إيقاف العمل بواسطة</td></tr>
           <tr>
-            <td class="sw-fill-lbl">الاسم</td>
-            <td class="sw-fill-lbl">المسمى الوظيفي</td>
-            <td class="sw-fill-lbl">التوقيع</td>
-            <td class="sw-fill-lbl">التاريخ / الوقت</td>
+            <td colspan="4" class="sw-sec-hdr">Project Info / بيانات المشروع</td>
           </tr>
           <tr>
-            <td class="sw-val-cell">${escapeHtml(issuer)}</td>
-            <td class="sw-val-cell">${escapeHtml(title)}</td>
-            <td class="sw-val-cell">${sigHtml}</td>
-            <td class="sw-val-cell">${escapeHtml(dStr)} ${escapeHtml(tStr)}</td>
+            <td class="sw-lbl-ltr">Contractor Name:<br><span style="direction:rtl;display:inline-block;">اسم المقاول</span></td>
+            <td class="sw-val-rtl">${proj.company}</td>
+            <td class="sw-lbl-ltr">Supervision:<br><span style="direction:rtl;display:inline-block;">الإدارة المشرفة</span></td>
+            <td class="sw-val-rtl">${sup}</td>
           </tr>
           <tr>
-            <td class="sw-fill-lbl">المقاول</td>
-            <td class="sw-val-cell">${escapeHtml(p.company)}</td>
-            <td class="sw-fill-lbl">الإدارة المشرفة</td>
-            <td class="sw-val-cell">${escapeHtml(sup)}</td>
-          </tr>
-          <tr>
-            <td class="sw-fill-lbl">المشروع</td>
-            <td class="sw-val-cell">${escapeHtml(p.name)}</td>
-            <td class="sw-fill-lbl">موقع العمل</td>
-            <td class="sw-val-cell">${escapeHtml(worksite)}</td>
+            <td class="sw-lbl-ltr">Project Name:<br><span style="direction:rtl;display:inline-block;">اسم المشروع</span></td>
+            <td class="sw-val-rtl">${proj.name}</td>
+            <td class="sw-lbl-ltr">Worksite:<br><span style="direction:rtl;display:inline-block;">موقع العمل</span></td>
+            <td class="sw-val-rtl">${proj.location}</td>
           </tr>
         </table>
 
         <table class="sw-table">
-          <tr><td class="sw-fill-hdr">وصف المشكلة وأسباب الإيقاف</td></tr>
-          <tr><td class="sw-body-rtl">${escapeHtml(desc)}</td></tr>
-        </table>
-
-        <table class="sw-table">
           <tr>
-            <td class="sw-fill-hdr" style="width:78%;">الإجراء التصحيحي المطلوب</td>
-            <td class="sw-fill-hdr" style="width:22%;">مدة التنفيذ</td>
+            <td class="sw-sec-hdr">Description / وصف المشكلة</td>
           </tr>
           <tr>
-            <td class="sw-body-rtl">${escapeHtml(corr)}</td>
-            <td class="sw-val-cell">${escapeHtml(dur)}</td>
+            <td class="sw-body-rtl">${desc.replace(/\n/g, '<br>')}</td>
           </tr>
         </table>
 
-        <table class="sw-table">
-          <tr><td colspan="2" class="sw-fill-hdr">المسؤول عن الإجراء</td></tr>
-          <tr>
-            <td class="sw-fill-lbl">الاسم</td>
-            <td class="sw-fill-lbl">المسمى الوظيفي</td>
-          </tr>
-          <tr>
-            <td class="sw-val-cell">${escapeHtml(respName)}</td>
-            <td class="sw-val-cell">${escapeHtml(respTitle)}</td>
-          </tr>
-        </table>
-        ${photosHtml}
+        <div class="sw-section-with-rail">
+          <div class="sw-rail-strip">
+            <div class="sw-rail-vertical">Supervision / الإدارة الفنية المشرفة</div>
+          </div>
+          <div class="sw-section-content">
+            <table class="sw-table" style="border:none;">
+              <tr>
+                <td class="sw-sub-col-hdr" style="width:72%; border-top:none;">Corrective action is / الإجراء التصحيحي</td>
+                <td class="sw-sub-col-hdr" style="width:28%; border-top:none; border-right:none;">Time / مدة التنفيذ</td>
+              </tr>
+              <tr>
+                <td class="sw-body-rtl">${corr.replace(/\n/g, '<br>')}</td>
+                <td style="text-align:center; direction:rtl; font-weight:bold; border-right:none;">${dur}</td>
+              </tr>
+              <tr>
+                <td colspan="2" class="sw-sub-col-hdr" style="text-align:left; border-right:none;">Responsible Person / المسؤول عن الإجراء</td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:0; border-right:none;">
+                  <table style="width:100%; border-collapse:collapse;">
+                    <tr>
+                      <td class="sw-sub-col-hdr" style="width:25%; border-top:none; border-left:none;">Name / الاسم</td>
+                      <td class="sw-sub-col-hdr" style="width:25%; border-top:none;">Title / المسمى الوظيفي</td>
+                      <td class="sw-sub-col-hdr" style="width:25%; border-top:none;">Sign. / التوقيع</td>
+                      <td class="sw-sub-col-hdr" style="width:25%; border-top:none; border-right:none;">Date / التاريخ</td>
+                    </tr>
+                    <tr style="height:34px;">
+                      <td style="text-align:center; direction:rtl; border-left:none; border-bottom:none;">${respName}</td>
+                      <td style="text-align:center; direction:rtl; border-bottom:none;">${respTitle}</td>
+                      <td style="text-align:center; border-bottom:none;"></td>
+                      <td style="text-align:center; border-right:none; border-bottom:none;">${dateVal}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" class="sw-email-note" style="border-bottom:none; border-right:none;">${emailNoticeText}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="sw-section-with-rail">
+          <div class="sw-rail-strip">
+            <div class="sw-rail-vertical">HSSE Department / إدارة السلامة والصحة المهنية</div>
+          </div>
+          <div class="sw-section-content">
+            <table class="sw-table" style="border:none; margin-bottom:0;">
+              <tr>
+                <td class="sw-lbl-ltr" style="border-top:none;">Report Closing:<br><span style="direction:rtl;display:inline-block;">إغلاق التقرير:</span></td>
+                <td colspan="3" style="text-align:right; direction:rtl; font-weight:bold; border-top:none; border-right:none;">
+                  تم معالجة الملاحظة ويمكن استئناف العمل. &nbsp;&nbsp;/&nbsp;&nbsp; <span style="direction:ltr;display:inline-block;">The issue has been corrected.</span>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="4" class="sw-sub-col-hdr" style="text-align:left; border-right:none;">
+                  Safety Responsible / مختص السلامة والصحة المهنية
+                </td>
+              </tr>
+              <tr>
+                <td class="sw-sub-col-hdr" style="width:25%;">Name / الاسم</td>
+                <td class="sw-sub-col-hdr" style="width:25%;">Title / المسمى الوظيفي</td>
+                <td class="sw-sub-col-hdr" style="width:25%;">Sign. / التوقيع</td>
+                <td class="sw-sub-col-hdr" style="width:25%; border-right:none;">Date/Time - الوقت/التاريخ</td>
+              </tr>
+              <tr style="height:28px;">
+                <td style="border-bottom:none;"></td>
+                <td style="border-bottom:none;"></td>
+                <td style="border-bottom:none;"></td>
+                <td style="border-bottom:none; border-right:none;"></td>
+              </tr>
+            </table>
+          </div>
+        </div>
       </div>`;
 
-    const waMsg = encodeURIComponent(`أمر إيقاف عمل\nالمقاول: ${p.company}\nالمشروع: ${p.name}\nالموقع: ${worksite}\nالتاريخ: ${dStr}\nالوصف:\n${desc}\nالإجراء التصحيحي:\n${corr}\nمُصدر الإيقاف: ${issuer}`);
-    document.getElementById("waBtn").href = `https://wa.me/?text=${waMsg}`;
-  }
 
-  function triggerDirectPrint() {
-    renderStopWork();
-    setTimeout(() => {
-      try {
-        window.print();
-      } catch (e) {
-        showToast("يرجى استخدام خيار التحميل أو قائمة المشاركة في المتصفح للحفظ كـ PDF");
+    let photoPagesHtml = '';
+    if (sitePhotos.length > 0) {
+      for (let i = 0; i < sitePhotos.length; i += 2) {
+        const topImg = `<img src="${sitePhotos[i]}" alt="">`;
+        const botImg = sitePhotos[i + 1] ? `<img src="${sitePhotos[i + 1]}" alt="">` : '';
+        photoPagesHtml += `
+          <div class="sw-page">
+            ${buildBannerHtml()}
+            <table class="photos-only-table">
+              <tr><td>${topImg}</td></tr>
+              <tr><td>${botImg}</td></tr>
+            </table>
+          </div>`;
       }
-    }, 80);
+    }
+
+    document.getElementById('officialPagesContainer').innerHTML = page1Html + photoPagesHtml;
+
+    const mailSubject = encodeURIComponent(`أمر إيقاف عمل - ${proj.company} - ${proj.location}`);
+    const mailBody = encodeURIComponent(
+      `أمر إيقاف عمل (STOP WORK ORDER)\n` +
+      `المقاول: ${proj.company}\n` +
+      `المشروع: ${proj.name}\n` +
+      `موقع العمل: ${proj.location}\n` +
+      `التاريخ والوقت: ${dtStr}\n` +
+      `وصف المشكلة: ${desc}\n` +
+      `الإجراء التصحيحي: ${corr}\n` +
+      `مُصدر الإيقاف: ${issuer} (${title})`
+    );
+    document.getElementById('emailBtn').href = `mailto:${encodeURIComponent(emailAddr)}?subject=${mailSubject}&body=${mailBody}`;
+    document.getElementById('waBtn').href = `whatsapp://send?text=${mailBody}`;
   }
 
-  function downloadPrintableDoc() {
-    renderStopWork();
-    const p = getSelectedProject();
-    const bodyHtml = document.getElementById("officialPagesContainer").innerHTML;
-    const fullHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>أمر إيقاف عمل - ${escapeHtml(p.contract)}</title><style>
-      body { font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; margin: 16px; color: #000; background: #fff; }
-      table.sw-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 12px; }
-      table.sw-table td, table.sw-table th { border: 1px solid #000; padding: 6px 8px; }
-      .sw-fill-hdr, .sw-fill-lbl { background: #D9E2F3; font-weight: bold; text-align: center; }
-      .sw-val-cell { text-align: center; font-weight: bold; }
-      .sw-body-rtl { text-align: right; line-height: 1.55; white-space: pre-wrap; }
-    </style></head><body>${bodyHtml}</body></html>`;
-    const blob = new Blob(["\ufeff", fullHtml], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Stop_Work_Order_${p.contract || "NWC"}.html`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("تم تنزيل ملف أمر الإيقاف ✓");
-  }
-
-  function getActiveSessionMember(fallbackName) {
-    try {
-      const u = JSON.parse(localStorage.getItem("hse_current_user") || "null");
-      if (u && u.name) return u.name;
-    } catch (e) {}
-    return fallbackName || "مراقب سلامة";
-  }
-
-  async function saveStopWorkToCloud(btnEl) {
-    renderStopWork();
-    const originalText = btnEl ? btnEl.textContent : "";
-    const p = getSelectedProject();
-    const worksite = document.getElementById("worksiteInput").value.trim() || p.location;
-    const issuer = document.getElementById("issuerSelect").value;
-    const desc = document.getElementById("descInput").value.trim();
-    const corr = document.getElementById("corrActionInput").value.trim();
-    const dur = document.getElementById("timeDurationInput").value.trim();
-
-    const payload = {
-      reportType: "StopWorkOrders",
-      inspector: getActiveSessionMember(issuer),
-      project: p.name,
-      contractor: p.company,
-      location: worksite,
-      visitDate: document.getElementById("issueDate").value,
-      summary: `أمر إيقاف عمل (عقد: ${p.contract})\n\nوصف المشكلة:\n${desc || "-"}\n\nالإجراء التصحيحي:\n${corr || "-"}\n\nمدة التنفيذ: ${dur || "-"}`,
-      photos: sitePhotos
-    };
-
-    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ جاري الحفظ في السحابة..."; }
-    try {
-      await fetch(CLOUD_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      showToast("تم حفظ أمر إيقاف العمل والصور في السحابة بنجاح ✓");
-    } catch (err) {
-      showToast("تعذر الحفظ في السحابة: " + err.message);
-    } finally {
-      if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText || "☁️ حفظ أمر الإيقاف والصور في السحابة"; }
+  function sendEmailAction(e) {
+    const emailAddr = document.getElementById('contractorEmail').value.trim();
+    if (!emailAddr) {
+      showToast("تم فتح تطبيق البريد؛ يمكنك كتابة إيميل المقاول هناك ✓");
+    } else {
+      showToast(`جاري فتح الإيميل لإرسال أمر الإيقاف إلى ${emailAddr} ✓`);
     }
   }
 
+  function exportPDF() {
+    renderStopWork();
+    const content = document.getElementById('officialPagesContainer').innerHTML;
+    const win = window.open('', '_blank', 'width=920,height=1150');
+    if (!win) { window.print(); return; }
+    win.document.open();
+    win.document.write(`
+      <!DOCTYPE html>
+      <html lang="ar" dir="ltr">
+      <head>
+        <meta charset="UTF-8">
+        <title>Stop_Work_Order_NWC</title>
+        <style>
+          @page { size: A4 portrait; margin: 10mm; }
+          * { box-sizing: border-box; font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; }
+          body { margin: 0; padding: 0; background: #fff; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        
+  .sw-outer-grid { display: flex; align-items: stretch; gap: 8px; width: 100%; }
+  .sw-left-rail {
+    width: 14mm; border: 1.5px solid #0077b6; background-color: #e6f4f9;
+    display: flex; flex-direction: column; justify-content: space-between;
+    align-items: center; padding: 8px 2px; flex-shrink: 0;
+  }
+  .sw-left-rail-text {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 13px; font-weight: bold; color: #005582; letter-spacing: 0.5px; text-align: center;
+  }
+  .sw-main-col { flex: 1; min-width: 0; }
+
+  .sw-page { page-break-after: always; break-after: page; width: 100%; }
+          .sw-outer-grid { display: flex; align-items: stretch; gap: 8px; width: 100%; }
+          .sw-left-rail { width: 14mm; border: 1.5px solid #0077b6; background-color: #e6f4f9 !important; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 8px 2px; flex-shrink: 0; }
+          .sw-left-rail-text { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: bold; color: #005582; }
+          .sw-main-col { flex: 1; min-width: 0; }
+          .sw-page:last-child { page-break-after: auto; break-after: auto; }
+          .sw-top-banner { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0077b6; padding-bottom: 6px; margin-bottom: 8px; }
+          .sw-logo-box img { height: 36px; width: auto; object-fit: contain; }
+          .sw-doc-title { text-align: center; flex: 1; }
+          .sw-doc-title h2 { margin: 0; font-size: 18px; color: #0077b6; }
+          .sw-doc-title div { font-size: 16px; color: #005582; font-weight: bold; direction: rtl; }
+        
+  .sw-section-with-rail {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 7px;
+    border: 1px solid #1e293b;
+  }
+  .sw-section-with-rail:last-child {
+    margin-bottom: 0;
+  }
+  .sw-rail-strip {
+    width: 9mm;
+    background-color: #e6f4f9;
+    border-right: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 1px;
+    flex-shrink: 0;
+  }
+  .sw-rail-vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 11px;
+    font-weight: bold;
+    color: #005582;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .sw-section-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .sw-section-content table.sw-table {
+    margin-bottom: 0;
+  }
+  .sw-section-content table.sw-table td:first-child,
+  .sw-section-content table.sw-table th:first-child {
+    border-left: none;
+  }
+
+  table.sw-table { width: 100%; border-collapse: collapse; margin-bottom: 7px; font-size: 14px; }
+          
+            .sw-section-with-rail {
+              display: flex;
+              align-items: stretch;
+              margin-bottom: 7px;
+              border: 1px solid #1e293b;
+            }
+            .sw-section-with-rail:last-child {
+              margin-bottom: 0;
+            }
+            .sw-rail-strip {
+              width: 9mm;
+              background-color: #e6f4f9;
+              border-right: 1px solid #1e293b;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 4px 1px;
+              flex-shrink: 0;
+            }
+            .sw-rail-vertical {
+              writing-mode: vertical-rl;
+              transform: rotate(180deg);
+              font-size: 11px;
+              font-weight: bold;
+              color: #005582;
+              text-align: center;
+              line-height: 1.15;
+            }
+            .sw-section-content {
+              flex: 1;
+              min-width: 0;
+            }
+            .sw-section-content table.sw-table {
+              margin-bottom: 0;
+            }
+            .sw-section-content table.sw-table td:first-child,
+            .sw-section-content table.sw-table th:first-child {
+              border-left: none;
+            }
+          
+          table.sw-table td { border: 1px solid #1e293b; padding: 4px 7px; vertical-align: middle; }
+          .sw-sec-hdr { background-color: #e6f4f9 !important; color: #005582; font-weight: bold; text-align: left; padding: 5px 8px; font-size: 14.5px; }
+          .sw-lbl-ltr { background-color: #f8fafc !important; font-weight: bold; text-align: left; width: 22%; font-size: 13.5px; }
+          .sw-val-rtl { text-align: right; direction: rtl; font-weight: bold; width: 28%; font-size: 14.5px; }
+          .sw-val-ltr { text-align: left; direction: ltr; font-weight: bold; width: 28%; font-size: 14px; }
+          .sw-sub-col-hdr { background-color: #e6f4f9 !important; font-weight: bold; text-align: center; font-size: 13.5px; }
+          .sw-body-rtl { text-align: right; direction: rtl; line-height: 1.5; padding: 6px 8px; font-size: 14.5px; }
+          .sw-email-note { background-color: #e6f4f9 !important; color: #005582; font-weight: bold; text-align: center; direction: rtl; padding: 5px 8px; font-size: 14px; }
+          .photos-only-table { width: 100%; height: 245mm; border-collapse: collapse; margin-top: 8px; }
+          .photos-only-table td { border: 1px solid #1e293b; text-align: center; vertical-align: middle; height: 50%; padding: 8px; }
+          .photos-only-table img { max-width: 100%; max-height: 110mm; object-fit: contain; display: block; margin: 0 auto; }
+        </style>
+      </head>
+      <body>
+        ${content}
+        <script>
+          window.onload = function() { setTimeout(function() { window.focus(); window.print(); }, 350); };
+        <\/script>
+      </body>
+      </html>
+    `);
+    win.document.close();
+  }
+
+  function exportWord() {
+    renderStopWork();
+    const proj = getSelectedProject();
+    const issuer = document.getElementById('issuerSelect').value;
+    const title = document.getElementById('issuerTitle').value;
+    const dateVal = formatDateStr(document.getElementById('issueDate').value);
+    const timeVal = document.getElementById('issueTime').value;
+    const dtStr = `${dateVal} ${timeVal}`.trim();
+    const sup = document.getElementById('supervisionInput').value;
+    const descLines = document.getElementById('descInput').value.trim().split('\n').filter(Boolean);
+    const corrLines = document.getElementById('corrActionInput').value.trim().split('\n').filter(Boolean);
+    const dur = document.getElementById('timeDurationInput').value;
+    const respName = document.getElementById('respName').value;
+    const respTitle = document.getElementById('respTitle').value;
+    const emailAddr = document.getElementById('contractorEmail').value.trim();
+
+    function esc(s) {
+      return String(s || "").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    const mediaFiles = [];
+    let rCounter = 20;
+
+    function addMedia(dataUrl, prefix, maxW, maxH) {
+      if (!dataUrl || !dataUrl.startsWith('data:image/')) return null;
+      const isPng = dataUrl.startsWith('data:image/png');
+      const ext = isPng ? 'png' : 'jpeg';
+      const b64 = dataUrl.split(',')[1];
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+
+      const im = new Image();
+      im.src = dataUrl;
+      let wPx = im.width || maxW;
+      let hPx = im.height || maxH;
+      const ratio = Math.min(maxW / wPx, maxH / hPx, 1);
+      wPx = Math.round(wPx * ratio);
+      hPx = Math.round(hPx * ratio);
+
+      const rId = `rId${rCounter++}`;
+      const fileName = `${prefix}_${mediaFiles.length + 1}.${ext}`;
+      mediaFiles.push({ rId, fileName, bytes, cx: wPx * 9525, cy: hPx * 9525 });
+      return mediaFiles[mediaFiles.length - 1];
+    }
+
+    function imgXml(m, id) {
+      if (!m) return "";
+      return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${m.cx}" cy="${m.cy}"/><wp:docPr id="${id}" name="${m.fileName}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="${m.fileName}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${m.rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${m.cx}" cy="${m.cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+    }
+
+    const logoM = addMedia(NWC_LOGO, "nwc", 120, 42);
+    const sigM = addMedia(sigDataUrl, "sig", 95, 32);
+
+    function tc(lines, opts = {}) {
+      const w = opts.width || 2500;
+      const bg = opts.bg ? `<w:shd w:val="clear" w:color="auto" w:fill="${opts.bg}"/>` : '';
+      const span = opts.gridSpan ? `<w:gridSpan w:val="${opts.gridSpan}"/>` : '';
+      const align = opts.align || 'left';
+      const bidi = opts.rtl ? '<w:bidi/>' : '';
+      const bold = opts.bold ? '<w:b/><w:bCs/>' : '';
+      const col = opts.color ? `<w:color w:val="${opts.color}"/>` : '';
+      const sz = opts.size || 24;
+      const arr = Array.isArray(lines) ? lines : [lines];
+      const ps = arr.map(t => `<w:p><w:pPr><w:jc w:val="${align}"/>${bidi}<w:spacing w:before="30" w:after="30"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Sakkal Majalla" w:hAnsi="Sakkal Majalla" w:cs="Sakkal Majalla"/>${bold}${col}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r></w:p>`).join('');
+      return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span}${bg}<w:vAlign w:val="center"/></w:tcPr>${ps}</w:tc>`;
+    }
+
+    const bdr = `<w:tblBorders><w:top w:val="single" w:sz="6" w:space="0" w:color="1E293B"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="1E293B"/><w:left w:val="single" w:sz="6" w:space="0" w:color="1E293B"/><w:right w:val="single" w:sz="6" w:space="0" w:color="1E293B"/><w:insideH w:val="single" w:sz="6" w:space="0" w:color="1E293B"/><w:insideV w:val="single" w:sz="6" w:space="0" w:color="1E293B"/></w:tblBorders>`;
+
+    const bannerTbl = `
+      <w:tbl>
+        <w:tblPr><w:tblW w:w="10000" w:type="dxa"/><w:tblBorders><w:bottom w:val="single" w:sz="12" w:space="0" w:color="0077B6"/></w:tblBorders></w:tblPr>
+        <w:tr>
+          <w:tc><w:tcPr><w:tcW w:w="2500" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="left"/></w:pPr>${imgXml(logoM, 1)}</w:p></w:tc>
+          ${tc(["STOP WORK ORDER", "أمر إيقاف عمل"], { width: 5000, align: 'center', bold: true, color: '0077B6', size: 28 })}
+          ${tc("", { width: 2500 })}
+        </w:tr>
+      </w:tbl><w:p/>`;
+
+    let photoPagesXml = '';
+    let pCounter = 50;
+    for (let i = 0; i < sitePhotos.length; i += 2) {
+      const m1 = addMedia(sitePhotos[i], "photo", 460, 290);
+      const m2 = sitePhotos[i+1] ? addMedia(sitePhotos[i+1], "photo", 460, 290) : null;
+      photoPagesXml += `
+        <w:p><w:r><w:br w:type="page"/></w:r></w:p>
+        ${bannerTbl}
+        <w:tbl>
+          <w:tblPr><w:tblW w:w="10000" w:type="dxa"/>${bdr}</w:tblPr>
+          <w:tr><w:tc><w:tcPr><w:tcW w:w="10000" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="120" w:after="120"/></w:pPr>${imgXml(m1, pCounter++)}</w:p></w:tc></w:tr>
+          <w:tr><w:tc><w:tcPr><w:tcW w:w="10000" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="120" w:after="120"/></w:pPr>${imgXml(m2, pCounter++)}</w:p></w:tc></w:tr>
+        </w:tbl>`;
+    }
+
+    const emailMsg = emailAddr
+      ? `سيتم إرسال أمر إيقاف العمل عن طريق الإيميل إلى: ${emailAddr}`
+      : `سيتم إرسال أمر إيقاف العمل عن طريق الإيميل`;
+
+    const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <w:body>
+    ${bannerTbl}
+    <w:tbl>
+      <w:tblPr><w:tblW w:w="10000" w:type="dxa"/>${bdr}</w:tblPr>
+      <w:tr>${tc("Report issued by / تم إصدار إيقاف العمل بواسطة", { width: 10000, gridSpan: 4, bg: 'E6F4F9', color: '005582', bold: true, size: 24 })}</w:tr>
+      <w:tr>
+        ${tc("Name / الاسم", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Title / المسمى الوظيفي", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Sign / التوقيع", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Date/Time - الوقت/التاريخ", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+      </w:tr>
+      <w:tr>
+        ${tc(issuer, { width: 2500, align: 'center', rtl: true, bold: true, size: 24 })}
+        ${tc(title, { width: 2500, align: 'center', rtl: true, size: 24 })}
+        <w:tc><w:tcPr><w:tcW w:w="2500" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/></w:pPr>${imgXml(sigM, 2)}</w:p></w:tc>
+        ${tc(dtStr, { width: 2500, align: 'center', size: 22 })}
+      </w:tr>
+      <w:tr>${tc("HSSE Department / إدارة السلامة والصحة المهنية", { width: 10000, gridSpan: 4, bg: 'F8FAFC', color: '005582', align: 'center', bold: true, size: 24 })}</w:tr>
+    </w:tbl>
+
+    <w:tbl>
+      <w:tblPr><w:tblW w:w="10000" w:type="dxa"/>${bdr}</w:tblPr>
+      <w:tr>${tc("Project Info / بيانات المشروع", { width: 10000, gridSpan: 4, bg: 'E6F4F9', color: '005582', bold: true, size: 24 })}</w:tr>
+      <w:tr>
+        ${tc(["Contractor Name:", "اسم المقاول"], { width: 2200, bg: 'F8FAFC', bold: true, size: 22 })}
+        ${tc(proj.company, { width: 2800, align: 'right', rtl: true, bold: true, size: 24 })}
+        ${tc(["Supervision:", "الإدارة المشرفة"], { width: 2200, bg: 'F8FAFC', bold: true, size: 22 })}
+        ${tc(sup, { width: 2800, align: 'right', rtl: true, bold: true, size: 24 })}
+      </w:tr>
+      <w:tr>
+        ${tc(["Project Name:", "اسم المشروع"], { width: 2200, bg: 'F8FAFC', bold: true, size: 22 })}
+        ${tc(proj.name, { width: 2800, align: 'right', rtl: true, bold: true, size: 24 })}
+        ${tc(["Worksite:", "موقع العمل"], { width: 2200, bg: 'F8FAFC', bold: true, size: 22 })}
+        ${tc(proj.location, { width: 2800, align: 'right', rtl: true, bold: true, size: 24 })}
+      </w:tr>
+    </w:tbl>
+
+    <w:tbl>
+      <w:tblPr><w:tblW w:w="10000" w:type="dxa"/>${bdr}</w:tblPr>
+      <w:tr>${tc("Description / وصف المشكلة", { width: 10000, bg: 'E6F4F9', color: '005582', bold: true, size: 24 })}</w:tr>
+      <w:tr>${tc(descLines.length ? descLines : ["........................................................................................................................................"], { width: 10000, align: 'right', rtl: true, size: 24 })}</w:tr>
+    </w:tbl>
+
+    <w:tbl>
+      <w:tblPr><w:tblW w:w="10000" w:type="dxa"/>${bdr}</w:tblPr>
+      <w:tr>${tc("Supervision / الإدارة الفنية المشرفة", { width: 10000, gridSpan: 4, bg: 'F8FAFC', color: '005582', align: 'center', bold: true, size: 24 })}</w:tr>
+      <w:tr>
+        ${tc("Corrective action is / الإجراء التصحيحي", { width: 7200, gridSpan: 3, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Time / مدة التنفيذ", { width: 2800, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+      </w:tr>
+      <w:tr>
+        ${tc(corrLines.length ? corrLines : ["-"], { width: 7200, gridSpan: 3, align: 'right', rtl: true, size: 24 })}
+        ${tc(dur, { width: 2800, align: 'center', rtl: true, bold: true, size: 24 })}
+      </w:tr>
+      <w:tr>${tc("Responsible Person / المسؤول عن الإجراء", { width: 10000, gridSpan: 4, bg: 'E6F4F9', bold: true, size: 22 })}</w:tr>
+      <w:tr>
+        ${tc("Name / الاسم", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Title / المسمى الوظيفي", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Sign. / التوقيع", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Date / التاريخ", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+      </w:tr>
+      <w:tr>
+        ${tc(respName, { width: 2500, align: 'center', rtl: true, size: 22 })}
+        ${tc(respTitle, { width: 2500, align: 'center', rtl: true, size: 22 })}
+        ${tc("", { width: 2500, align: 'center' })}
+        ${tc(dateVal, { width: 2500, align: 'center', size: 22 })}
+      </w:tr>
+      <w:tr>${tc(emailMsg, { width: 10000, gridSpan: 4, bg: 'E6F4F9', color: '005582', align: 'center', rtl: true, bold: true, size: 24 })}</w:tr>
+    </w:tbl>
+
+    <w:tbl>
+      <w:tblPr><w:tblW w:w="10000" w:type="dxa"/>${bdr}</w:tblPr>
+      <w:tr>${tc("HSSE Department / إدارة السلامة والصحة المهنية", { width: 10000, gridSpan: 4, bg: 'F8FAFC', color: '005582', align: 'center', bold: true, size: 24 })}</w:tr>
+      <w:tr>
+        ${tc(["Report Closing:", "إغلاق التقرير:"], { width: 2200, bg: 'F8FAFC', bold: true, size: 22 })}
+        ${tc("تم معالجة الملاحظة ويمكن استئناف العمل.  /  The issue has been corrected.", { width: 7800, gridSpan: 3, align: 'right', rtl: true, bold: true, size: 22 })}
+      </w:tr>
+      <w:tr>${tc("Safety Responsible / مختص السلامة والصحة المهنية", { width: 10000, gridSpan: 4, bg: 'E6F4F9', bold: true, size: 22 })}</w:tr>
+      <w:tr>
+        ${tc("Name / الاسم", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Title / المسمى الوظيفي", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Sign. / التوقيع", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+        ${tc("Date/Time - الوقت/التاريخ", { width: 2500, bg: 'E6F4F9', align: 'center', bold: true, size: 22 })}
+      </w:tr>
+      <w:tr>
+        ${tc("", { width: 2500 })}
+        ${tc("", { width: 2500 })}
+        ${tc("", { width: 2500 })}
+        ${tc("", { width: 2500 })}
+      </w:tr>
+    </w:tbl>
+
+    ${photoPagesXml}
+
+    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/></w:sectPr>
+  </w:body>
+</w:document>`;
+
+    const rels = mediaFiles.map(m => `<Relationship Id="${m.rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.fileName}"/>`).join('');
+    const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`;
+    const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+    const ct = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+
+    const encU = new TextEncoder();
+    const entries = [
+      { name: '[Content_Types].xml', data: encU.encode(ct) },
+      { name: '_rels/.rels', data: encU.encode(rootRels) },
+      { name: 'word/_rels/document.xml.rels', data: encU.encode(docRels) },
+      { name: 'word/document.xml', data: encU.encode(docXml) }
+    ];
+    mediaFiles.forEach(m => entries.push({ name: `word/media/${m.fileName}`, data: m.bytes }));
+
+    const blob = makeZip(entries);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Stop_Work_Order_${proj.contract}.docx`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("تم تصدير ملف أمر إيقاف العمل (.docx) بنجاح ✓");
+  }
+
+  function makeZip(entries) {
+    const table = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[i] = c;
+    }
+    const crc32 = (buf) => {
+      let crc = 0 ^ (-1);
+      for (let i = 0; i < buf.length; i++) crc = (crc >>> 8) ^ table[(crc ^ buf[i]) & 0xFF];
+      return (crc ^ (-1)) >>> 0;
+    };
+    const encU = new TextEncoder();
+    const locals = [], centrals = [];
+    let off = 0;
+    entries.forEach(e => {
+      const nb = encU.encode(e.name), d = e.data, c = crc32(d);
+      const lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint32(14, c, true); lv.setUint32(18, d.length, true); lv.setUint32(22, d.length, true);
+      lv.setUint16(26, nb.length, true); lh.set(nb, 30);
+      locals.push(lh, d);
+
+      const ch = new Uint8Array(46 + nb.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint32(16, c, true); cv.setUint32(20, d.length, true); cv.setUint32(24, d.length, true);
+      cv.setUint16(28, nb.length, true); cv.setUint32(42, off, true); ch.set(nb, 46);
+      centrals.push(ch);
+      off += lh.length + d.length;
+    });
+    const cSize = centrals.reduce((s, p) => s + p.length, 0);
+    const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cSize, true); ev.setUint32(16, off, true);
+    return new Blob([...locals, ...centrals, eocd], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  }
+
   function resetForm() {
-    stopReasons.forEach((_, i) => { const cb = document.getElementById(`sw_r_${i}`); if (cb) cb.checked = false; });
-    document.getElementById("reasonSearch").value = "";
-    filterReasons();
-    document.getElementById("descInput").value = "";
-    document.getElementById("corrActionInput").value = DEFAULT_CORR;
-    document.getElementById("respName").value = "";
-    document.getElementById("respTitle").value = "";
+    document.getElementById('stopReason18').checked = false;
+    document.getElementById('stopReason19').checked = false;
+    document.getElementById('descInput').value = '';
+    document.getElementById('respName').value = '';
     sitePhotos = [];
     renderThumbs();
-    clearSig();
     renderStopWork();
-    showToast("تم تجهيز نموذج جديد ✓");
+    showToast("تم تجهيز نموذج أمر إيقاف عمل جديد ✓");
   }
 
   function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2600);
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
   }
 
-  const today = new Date();
-  document.getElementById("issueDate").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
-  renderStopReasons();
-  initSig();
-  filterProjects();
+  init();
 </script>
 </body>
 </html>
