@@ -53,32 +53,32 @@
   .btn-whatsapp { background: #25D366; color: #fff; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
 
-  /* ===== Exact Image-Matched Sheet (PMF-015-HSE-012_03) ===== */
+  /* ===== Official Form Sheet (PMF-015-HSE-012_03) ===== */
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
   .pmf-page {
     width: 210mm; min-height: 297mm; margin: 0 auto; background: #ffffff;
     padding: 9mm 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    color: #000000; direction: ltr; font-family: Calibri, Arial, Tahoma, sans-serif;
+    color: #000000; direction: ltr; font-family: Arial, Tahoma, sans-serif;
     display: flex; flex-direction: column;
   }
   .pmf-logo-top {
     display: flex; justify-content: flex-start; align-items: center;
-    margin-bottom: 4px; min-height: 46px;
+    margin-bottom: 6px; min-height: 46px;
   }
   .pmf-logo-top img {
     max-height: 46px; width: auto; object-fit: contain; display: block;
   }
   .pmf-main-title {
     text-align: center; font-size: 15px; font-weight: bold; color: #000000;
-    margin: 2px 0 8px; letter-spacing: 0.2px;
+    margin: 4px 0 8px; letter-spacing: 0.2px; font-family: Arial, sans-serif;
   }
 
   table.pmf-table {
     width: 100%; border-collapse: collapse; color: #000000; font-size: 11px; margin-bottom: 0;
-    table-layout: fixed;
+    table-layout: fixed; font-family: Arial, Tahoma, sans-serif;
   }
   table.pmf-table td, table.pmf-table th {
-    border: 1px solid #000000; padding: 3px 6px; vertical-align: middle; line-height: 1.25; word-wrap: break-word;
+    border: 1px solid #000000; padding: 4px 6px; vertical-align: middle; line-height: 1.3; word-wrap: break-word;
   }
   .pmf-shade {
     background-color: #D9E1F2; font-weight: bold; color: #000000; text-align: left;
@@ -86,17 +86,20 @@
   .pmf-white {
     background-color: #ffffff; color: #000000; text-align: left; direction: auto;
   }
+  .pmf-nowrap {
+    white-space: nowrap !important;
+  }
   .pmf-body-cell {
     background-color: #ffffff; color: #000000; text-align: left; vertical-align: top !important;
-    white-space: pre-wrap; padding: 5px 7px !important;
+    white-space: pre-wrap; padding: 5px 7px !important; line-height: 1.4;
   }
   .pmf-req-hint {
-    display: block; color: #7f7f7f; font-size: 10px; margin-top: 14px; font-family: Calibri, Arial, sans-serif;
+    display: block; color: #7f7f7f; font-size: 10px; margin-top: 16px; font-family: Arial, sans-serif;
   }
   .pmf-footer {
-    margin-top: auto; padding-top: 8px;
+    margin-top: auto; padding-top: 10px;
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 10px; color: #595959; font-family: Calibri, Arial, sans-serif; direction: ltr;
+    font-size: 10px; color: #595959; font-family: Arial, sans-serif; direction: ltr;
   }
 
   .toast {
@@ -415,10 +418,10 @@
 
         <table class="pmf-table">
           <colgroup>
-            <col style="width:17%;">
-            <col style="width:33%;">
             <col style="width:18%;">
-            <col style="width:32%;">
+            <col style="width:34%;">
+            <col style="width:18%;">
+            <col style="width:30%;">
           </colgroup>
           <tr>
             <td class="pmf-shade">Business Unit</td>
@@ -430,13 +433,13 @@
             <td class="pmf-shade">Project</td>
             <td class="pmf-white">${esc(p.name)}</td>
             <td class="pmf-shade">Observation Date</td>
-            <td class="pmf-white">${esc(dStr)}</td>
+            <td class="pmf-white pmf-nowrap">${esc(dStr)}</td>
           </tr>
           <tr>
             <td class="pmf-shade">Contractor</td>
             <td class="pmf-white">${esc(p.company)}</td>
             <td class="pmf-shade">Observation Time</td>
-            <td class="pmf-white">${esc(tStr)}</td>
+            <td class="pmf-white pmf-nowrap">${esc(tStr)}</td>
           </tr>
           <tr>
             <td class="pmf-shade">Sup Consultant</td>
@@ -467,14 +470,14 @@
 
         <table class="pmf-table" style="margin-bottom:4px;">
           <colgroup>
-            <col style="width:12%;">
-            <col style="width:24%;">
-            <col style="width:11%;">
-            <col style="width:21%;">
-            <col style="width:12%;">
             <col style="width:10%;">
+            <col style="width:22%;">
+            <col style="width:10%;">
+            <col style="width:20%;">
+            <col style="width:11%;">
+            <col style="width:13%;">
             <col style="width:6%;">
-            <col style="width:4%;">
+            <col style="width:8%;">
           </colgroup>
           <tr>
             <td class="pmf-shade">Name:</td>
@@ -484,7 +487,7 @@
             <td class="pmf-shade">Signature:</td>
             <td class="pmf-white">${sigImg("obs")}</td>
             <td class="pmf-shade">Date:</td>
-            <td class="pmf-white">${esc(dStr)}</td>
+            <td class="pmf-white pmf-nowrap">${esc(dStr)}</td>
           </tr>
           <tr>
             <td colspan="8" class="pmf-shade">CLOSE-OUT REQUEST (by contractor)</td>
@@ -501,7 +504,7 @@
             <td class="pmf-shade">Signature:</td>
             <td class="pmf-white">${sigImg("req")}</td>
             <td class="pmf-shade">Date:</td>
-            <td class="pmf-white"></td>
+            <td class="pmf-white pmf-nowrap"></td>
           </tr>
           <tr>
             <td colspan="8" class="pmf-shade">CLOSE-OUT (by supervision consultant)</td>
@@ -518,7 +521,7 @@
             <td class="pmf-shade">Signature:</td>
             <td class="pmf-white">${sigImg("close")}</td>
             <td class="pmf-shade">Date:</td>
-            <td class="pmf-white"></td>
+            <td class="pmf-white pmf-nowrap"></td>
           </tr>
         </table>
 
