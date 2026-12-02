@@ -3,59 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>أمر إيقاف عمل - Stop Work Order</title>
+<title>أمر إيقاف العمل Stop Work Order (SWO)</title>
 <style>
   :root {
-    --nwc-blue: #0077b6;
-    --nwc-dark: #005582;
-    --nwc-teal: #009688;
-    --nwc-tint: #e6f4f9;
+    --swo-red: #b91c1c;
+    --swo-dark: #7f1d1d;
+    --alamr-primary: #1a633b;
     --bg: #f1f5f9;
     --card: #ffffff;
     --text: #0f172a;
-    --border: #94a3b8;
   }
   * { box-sizing: border-box; font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; }
   body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); padding-bottom: 50px; font-size: 16px; }
   .nav-back { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
-  .nav-back a { background: #1a633b; color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: bold; }
+  .nav-back a { background: var(--alamr-primary); color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: bold; }
   .app-header {
-    background: linear-gradient(135deg, var(--nwc-blue), var(--nwc-teal));
+    background: linear-gradient(135deg, var(--swo-dark), var(--swo-red));
     color: #fff; padding: 16px; border-radius: 14px; margin-bottom: 14px;
-    box-shadow: 0 4px 12px rgba(0, 119, 182, 0.25); text-align: center;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25); text-align: center;
   }
   .app-header h1 { margin: 0 0 4px; font-size: 22px; }
   .app-header p { margin: 0; font-size: 15px; opacity: 0.95; }
+
   .card {
     background: var(--card); border-radius: 14px; padding: 15px;
     margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   }
   .section-title {
-    display: block; font-weight: bold; font-size: 18px; color: var(--nwc-blue);
-    margin-bottom: 10px; border-bottom: 1.5px solid var(--nwc-tint); padding-bottom: 6px;
+    display: block; font-weight: bold; font-size: 18px; color: var(--swo-red);
+    margin-bottom: 10px; border-bottom: 1.5px solid #fee2e2; padding-bottom: 6px;
   }
   .sub-label { display: block; font-size: 15px; font-weight: bold; color: #334155; margin-bottom: 4px; }
-  select, input[type="text"], input[type="date"], input[type="time"], input[type="email"], textarea {
-    width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
-    border-radius: 10px; font-size: 16px; background: #fff; color: var(--text);
+  select, input[type="text"], input[type="date"], input[type="time"], textarea {
+    width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1;
+    border-radius: 10px; font-size: 15.5px; background: #fff; color: var(--text);
     margin-bottom: 10px; outline: none;
   }
-  select:focus, input:focus, textarea:focus { border-color: var(--nwc-blue); }
+  textarea { resize: vertical; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
 
-  .stop-reason-box {
-    background: #f0f9ff; border: 1.5px solid #7dd3fc; border-radius: 10px;
-    padding: 10px 12px; margin-bottom: 10px; max-height: 290px; overflow-y: auto;
+  .multi-pick-box {
+    border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 10px;
+    background: #fef2f2; max-height: 230px; overflow-y: auto; margin-bottom: 10px;
   }
-  .stop-reason-item {
-    display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;
-    cursor: pointer; font-size: 15.5px; line-height: 1.45; padding: 7px;
-    background: #ffffff; border-radius: 8px; border: 1px solid #bae6fd;
+  .clause-check-row {
+    display: flex; align-items: flex-start; gap: 8px; padding: 5px 4px;
+    border-bottom: 1px dashed #fecaca; cursor: pointer; font-size: 14.5px; line-height: 1.35;
   }
-  .stop-reason-item:last-child { margin-bottom: 0; }
-  .stop-reason-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--nwc-blue); flex-shrink: 0; }
-  .reason-meta { display: block; font-size: 13px; color: #0369a1; font-weight: bold; margin-top: 3px; }
+  .clause-check-row:last-child { border-bottom: none; }
+  .clause-check-row input[type="checkbox"] { width: auto; margin: 3px 0 0; flex-shrink: 0; cursor: pointer; }
 
   .photo-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .photo-thumb { position: relative; width: 92px; height: 72px; border-radius: 8px; overflow: hidden; border: 1px solid #94a3b8; }
@@ -65,9 +62,8 @@
     border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer;
   }
 
-  .sig-pad-wrapper { border: 1.5px dashed var(--nwc-blue); border-radius: 10px; background: #fff; margin-bottom: 8px; touch-action: none; }
-  canvas#sigCanvas { width: 100%; height: 100px; display: block; border-radius: 10px; cursor: crosshair; }
-  .sig-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+  .sig-pad-wrapper { border: 1.5px dashed var(--swo-red); border-radius: 10px; background: #fff; margin-bottom: 8px; touch-action: none; }
+  canvas.sig-canvas { width: 100%; height: 80px; display: block; border-radius: 10px; cursor: crosshair; }
   .btn-small { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 14px; font-weight: bold; cursor: pointer; color: #0f172a; }
 
   .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
@@ -78,77 +74,45 @@
   }
   .btn-cloud { background: #0f3d24; color: #fff; grid-column: span 2; }
   .btn-pdf { background: #dc2626; color: #fff; }
-  .btn-doc { background: #0077b6; color: #fff; }
-  .btn-whatsapp { background: #25D366; color: #fff; grid-column: span 2; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
   .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
 
   .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
-  .sw-page {
+  .swo-sheet {
     width: 210mm; min-height: 297mm; margin: 0 auto 14px auto; background: #ffffff;
-    padding: 11mm 11mm 9mm 9mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    color: #000000; direction: ltr; display: flex; flex-direction: column;
-    page-break-after: always; break-after: page;
+    padding: 9mm 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    color: #000000; direction: rtl; display: flex; flex-direction: column;
   }
-  .sw-page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+  .swo-top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    border: 2px solid #991b1b; padding: 7px 10px; margin-bottom: 8px; background: #fef2f2;
+  }
+  .swo-title-box { text-align: center; flex: 1; }
+  .swo-title-box h2 { margin: 0; font-size: 19px; color: #991b1b; font-weight: bold; }
+  .swo-title-box span { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; color: #7f1d1d; }
 
-  .sw-top-banner {
-    display: flex; align-items: center; justify-content: flex-start; gap: 14px;
-    padding: 0 0 6px 13mm; margin-bottom: 6px;
-  }
-  .sw-doc-title { display: flex; align-items: center; gap: 12px; color: #000000; font-weight: bold; font-size: 18px; }
-  .sw-doc-title span.en { direction: ltr; }
-  .sw-doc-title span.ar { direction: rtl; font-size: 19px; }
-
-  .sw-band { display: flex; align-items: stretch; gap: 6px; margin-bottom: 9px; }
-  .sw-band:last-child { margin-bottom: 0; }
-  .sw-side-box {
-    width: 10.5mm; border: 1.5px solid #4472C4; border-radius: 6px; background: #ffffff;
-    display: flex; align-items: center; justify-content: center; padding: 6px 2px; flex-shrink: 0;
-  }
-  .sw-side-text {
-    writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px;
-    font-weight: bold; color: #000000; text-align: center; line-height: 1.25;
-  }
-  .sw-band-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-
-  table.sw-table { width: 100%; border-collapse: collapse; font-size: 13.5px; color: #000000; direction: rtl; }
-  table.sw-table td, table.sw-table th { border: 1px solid #000000; padding: 4px 6px; vertical-align: middle; }
-  .sw-fill-hdr { background-color: #D9E2F3; color: #000000; font-weight: bold; text-align: center; font-size: 14px; }
-  .sw-white-hdr { background-color: #ffffff; color: #000000; font-weight: bold; text-align: center; font-size: 14px; }
-  .sw-fill-lbl { background-color: #D9E2F3; color: #000000; font-weight: bold; text-align: center; font-size: 13px; line-height: 1.25; }
-  .sw-val-cell { background-color: #ffffff; color: #000000; text-align: center; font-weight: bold; font-size: 13.5px; }
-  .sw-body-rtl {
-    background-color: #ffffff; color: #000000; text-align: right; direction: rtl;
-    line-height: 1.5; padding: 6px 8px; min-height: 58px; font-size: 14px;
-    white-space: pre-wrap; vertical-align: top !important;
-  }
-
-  .sw-page-footer {
-    margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between;
-    align-items: center; font-size: 11px; color: #000000; direction: ltr;
-    font-family: Arial, Tahoma, sans-serif;
-  }
-
-  .photos-only-table { width: 100%; height: 242mm; border-collapse: collapse; margin-top: 6px; }
-  .photos-only-table td { border: 1px solid #000000; text-align: center; vertical-align: middle; height: 50%; padding: 8px; background: #ffffff; }
-  .photos-only-table img { max-width: 100%; max-height: 108mm; object-fit: contain; display: block; margin: 0 auto; }
+  table.swo-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 13.5px; }
+  table.swo-table td, table.swo-table th { border: 1px solid #000; padding: 5px 7px; vertical-align: middle; line-height: 1.35; }
+  .swo-lbl { background: #fee2e2; font-weight: bold; width: 22%; color: #000; }
+  .swo-val { background: #ffffff; color: #000; }
+  .swo-sec-hdr { background: #991b1b; color: #ffffff; font-weight: bold; font-size: 14.5px; text-align: right; }
 
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: var(--nwc-dark); color: #fff; padding: 10px 20px; border-radius: 30px;
+    background: #7f1d1d; color: #fff; padding: 10px 20px; border-radius: 30px;
     font-size: 15px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 9999;
-    text-align: center; max-width: 90%;
   }
   .toast.show { opacity: 1; }
 
   @media print {
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+    body { background: #fff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
     .no-print, .toast { display: none !important; }
-    .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #ffffff !important; overflow: visible !important; width: 100% !important; }
-    .sw-page { width: 100% !important; min-height: 277mm !important; margin: 0 !important; padding: 8mm !important; box-shadow: none !important; }
-    .sw-fill-hdr, .sw-fill-lbl { background-color: #D9E2F3 !important; }
-    @page { size: A4 portrait; margin: 10mm; }
+    .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #fff !important; overflow: visible !important; }
+    .swo-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 5mm !important; box-shadow: none !important; }
+    .swo-lbl { background: #fee2e2 !important; }
+    .swo-sec-hdr { background: #991b1b !important; color: #fff !important; }
+    @page { size: A4 portrait; margin: 7mm; }
   }
 </style>
 </head>
@@ -160,12 +124,12 @@
     <a href="archive.html" style="background:#b68d40;">📂 أرشيف التقارير</a>
   </div>
   <div class="app-header">
-    <h1>نموذج أمر إيقاف عمل (STOP WORK ORDER)</h1>
-    <p>شركة مجموعة العمرو للاستشارات الهندسية – وحدة أعمال الباحة</p>
+    <h1>أمر إيقاف العمل – Stop Work Order (SWO)</h1>
+    <p>شركة المياه الوطنية – وحدة أعمال الباحة | إشراف: شركة مجموعة العمرو للاستشارات الهندسية</p>
   </div>
 
   <div class="card">
-    <span class="section-title">1. بيانات المشروع والمقاول ومراقب السلامة</span>
+    <span class="section-title">1. بيانات المشروع وأمر الإيقاف</span>
 
     <span class="sub-label">تصفية حسب مهندس / مراقب السلامة:</span>
     <select id="inspectorFilter" onchange="filterProjects()">
@@ -187,126 +151,88 @@
       </optgroup>
     </select>
 
-    <span class="sub-label">اختر المشروع / المقاول:</span>
+    <span class="sub-label">المشروع / المقاول:</span>
     <select id="projectSelect" onchange="onProjectChange()"></select>
 
-    <div id="customProjectBox" style="display:none;">
-      <input type="text" id="custContractor" placeholder="اسم المقاول" oninput="renderStopWork()">
-      <input type="text" id="custProject" placeholder="اسم المشروع" oninput="renderStopWork()">
-      <input type="text" id="custContract" placeholder="رقم العقد" oninput="renderStopWork()">
-      <input type="text" id="custWorksite" placeholder="موقع العمل" oninput="renderStopWork()">
-    </div>
-
     <div class="grid-2">
       <div>
-        <span class="sub-label">موقع العمل (Worksite):</span>
-        <input type="text" id="worksiteInput" oninput="renderStopWork()">
+        <span class="sub-label">رقم أمر الإيقاف (SWO #):</span>
+        <input type="text" id="swoNoInput" placeholder="مثال: SWO-2026-001" oninput="renderSwo()">
       </div>
       <div>
-        <span class="sub-label">الإدارة المشرفة (Supervision):</span>
-        <input type="text" id="supervisionInput" value="شركة مجموعة العمرو للاستشارات الهندسية" oninput="renderStopWork()">
+        <span class="sub-label">الموقع / المنطقة:</span>
+        <input type="text" id="swoLocInput" oninput="renderSwo()">
       </div>
     </div>
 
     <div class="grid-2">
       <div>
-        <span class="sub-label">مُصدر أمر الإيقاف (Name):</span>
-        <select id="issuerSelect" onchange="renderStopWork()">
-          <option value="محمد حامد">محمد حامد</option>
-          <option value="م. عثمان عبدالمنعم">م. عثمان عبدالمنعم</option>
-          <option value="م. سراقة بانقا">م. سراقة بانقا</option>
-          <option value="فارس الزهراني">فارس الزهراني</option>
-          <option value="محجوب محمد">محجوب محمد</option>
-          <option value="سعد الزهراني">سعد الزهراني</option>
-          <option value="عبدالعزيز الزهراني">عبدالعزيز الزهراني</option>
-          <option value="عباس مصطفى">عباس مصطفى</option>
-          <option value="عبدالله شكاك">عبدالله شكاك</option>
-        </select>
+        <span class="sub-label">التاريخ:</span>
+        <input type="date" id="swoDateInput" onchange="renderSwo()">
       </div>
       <div>
-        <span class="sub-label">المسمى الوظيفي (Title):</span>
-        <input type="text" id="issuerTitle" value="مراقب أمن وسلامة" oninput="renderStopWork()">
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <span class="sub-label">التاريخ (Date):</span>
-        <input type="date" id="issueDate" onchange="renderStopWork()">
-      </div>
-      <div>
-        <span class="sub-label">الوقت (Time):</span>
-        <input type="time" id="issueTime" value="09:00" onchange="renderStopWork()">
+        <span class="sub-label">الوقت:</span>
+        <input type="time" id="swoTimeInput" value="09:30" onchange="renderSwo()">
       </div>
     </div>
   </div>
 
   <div class="card">
-    <span class="section-title">2. بنود إيقاف العمل ووصف المشكلة والإجراء التصحيحي</span>
-    <span class="sub-label">ابحث في بنود إيقاف العمل (بالرقم أو الكلمة):</span>
-    <input type="text" id="reasonSearch" placeholder="مثال: تدعيم، حفر، تصريح، إنارة، 18، 12..." oninput="filterReasons()">
+    <span class="section-title">2. بنود المخالفات الموجبة لإيقاف العمل (لائحة 00_BS01_GD_002.01_03 – 56 بنداً)</span>
+    <input type="text" id="swoSearchInput" placeholder="ابحث في البنود الـ 56..." oninput="renderSwoClauses()">
+    <div id="swoClausesBox" class="multi-pick-box"></div>
 
-    <span class="sub-label">اختر بنود إيقاف العمل المطبّقة:</span>
-    <div class="stop-reason-box" id="stopReasonsList"></div>
+    <span class="sub-label">تفاصيل الخطورة ونطاق العمل الموقوف:</span>
+    <textarea id="swoScopeInput" rows="3" placeholder="حدد النشاط أو المعدة أو الموقع الموقوف..." oninput="renderSwo()"></textarea>
 
-    <span class="sub-label">وصف المشكلة وأسباب الإيقاف (Description):</span>
-    <textarea id="descInput" rows="3" placeholder="يظهر هنا نص البنود المختارة وأي تفاصيل إضافية..." oninput="renderStopWork()"></textarea>
+    <span class="sub-label">متطلبات وشروط استئناف العمل (Release Requirements):</span>
+    <textarea id="swoReleaseInput" rows="3" placeholder="الإجراءات المطلوب استيفاؤها قبل السماح باستئناف العمل..." oninput="renderSwo()"></textarea>
 
-    <span class="sub-label">الإجراء التصحيحي المطلوب (Corrective action is):</span>
-    <textarea id="corrActionInput" rows="3" oninput="renderStopWork()">إيقاف العمل فوراً وتطبيق نظام التدعيم والحماية اللازمة وفق مواصفات لائحة شركة المياه الوطنية قبل استئناف العمل.</textarea>
-
-    <span class="sub-label">مدة التنفيذ (Time):</span>
-    <input type="text" id="timeDurationInput" value="فوري / لحين المعالجة والاعتماد" oninput="renderStopWork()">
-  </div>
-
-  <div class="card">
-    <span class="section-title">3. المسؤول عن الإجراء والتوقيع والصور</span>
-    <div class="grid-2">
-      <div>
-        <span class="sub-label">الاسم (Name):</span>
-        <input type="text" id="respName" placeholder="اسم مسؤول المقاول" oninput="renderStopWork()">
-      </div>
-      <div>
-        <span class="sub-label">المسمى الوظيفي (Title):</span>
-        <input type="text" id="respTitle" placeholder="المسمى الوظيفي لمسؤول المقاول" oninput="renderStopWork()">
-      </div>
-    </div>
-
-    <span class="sub-label">التوقيع (Sign):</span>
-    <div class="sig-pad-wrapper"><canvas id="sigCanvas" width="400" height="100"></canvas></div>
-    <div class="sig-actions">
-      <button type="button" class="btn-small" onclick="clearSig()">🗑️ مسح التوقيع</button>
-    </div>
-
-    <span class="sub-label">صور الموقع:</span>
-    <label class="btn-small" style="display:inline-block;cursor:pointer;background:#e6f4f9;border-color:#0077b6;color:#005582;">
-      📷 اختيار صور من الجهاز
-      <input type="file" accept="image/*" multiple style="display:none;" onchange="handlePhotos(this.files)">
+    <span class="sub-label">صور توثيق حالة الإيقاف:</span>
+    <label class="btn-small" style="display:inline-block;cursor:pointer;background:#fef2f2;border-color:#fca5a5;color:#991b1b;">
+      📷 إضافة صور
+      <input type="file" accept="image/*" multiple style="display:none;" onchange="handlePhotos(this.files); this.value='';">
     </label>
     <div id="thumbsContainer" class="photo-grid"></div>
   </div>
 
   <div class="card">
-    <span class="section-title">4. الحفظ والمشاركة</span>
+    <span class="section-title">3. التوقيعات والاستلام</span>
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">مُصدر أمر الإيقاف (مراقب / مهندس السلامة):</span>
+        <input type="text" id="issuerNameInput" value="محمد حامد" oninput="renderSwo()">
+        <div class="sig-pad-wrapper"><canvas id="sigIssuer" class="sig-canvas" width="400" height="80"></canvas></div>
+        <button type="button" class="btn-small" onclick="clearSig('issuer')">🗑️ مسح التوقيع</button>
+      </div>
+      <div>
+        <span class="sub-label">المستلم عن المقاول (مسؤول الموقع / مدير المشروع):</span>
+        <input type="text" id="receiverNameInput" placeholder="الاسم" oninput="renderSwo()">
+        <div class="sig-pad-wrapper"><canvas id="sigReceiver" class="sig-canvas" width="400" height="80"></canvas></div>
+        <button type="button" class="btn-small" onclick="clearSig('receiver')">🗑️ مسح التوقيع</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-title">4. الحفظ والطباعة والمشاركة</span>
     <div class="export-grid">
-      <button type="button" class="action-btn btn-cloud" onclick="saveStopWorkToCloud(this)">☁️ حفظ أمر الإيقاف والصور في السحابة</button>
-      <button type="button" class="action-btn btn-pdf" onclick="triggerDirectPrint()">📄 طباعة / حفظ PDF</button>
-      <button type="button" class="action-btn btn-doc" onclick="downloadPrintableDoc()">📥 تحميل ملف للمشاركة/الطباعة</button>
-      <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال إشعار واتساب</a>
-      <button type="button" class="action-btn btn-reset" onclick="resetForm()">🔄 نموذج جديد</button>
+      <button type="button" class="action-btn btn-cloud" onclick="saveSwoToCloud(this)">☁️ حفظ أمر الإيقاف في السحابة</button>
+      <button type="button" class="action-btn btn-pdf" onclick="triggerPrint()">📄 طباعة / حفظ PDF</button>
+      <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال واتساب</a>
+      <button type="button" class="action-btn btn-reset" onclick="resetSwo()">🔄 أمر إيقاف جديد</button>
     </div>
   </div>
 </div>
 
-<div class="doc-preview-wrap" id="officialPagesContainer"></div>
+<div class="doc-preview-wrap" id="swoPreview"></div>
 <div id="toast" class="toast">تم التنفيذ بنجاح ✓</div>
 
 <script>
   const CLOUD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjjXUcuOl3vjFlHkYCNWNivMwleGF0zXVz4tznVDMU1Vlv5AcBVnRSoDl0C--tRRXh/exec";
-  const DEFAULT_CORR = "إيقاف العمل فوراً وتطبيق نظام التدعيم والحماية اللازمة وفق مواصفات لائحة شركة المياه الوطنية قبل استئناف العمل.";
-  const FOOTER_TITLE = "00_BS01_FM_011.01_03 Stop Work Activities by HSSE for HSE Issue.docx";
+  let sigs = { issuer: "", receiver: "" };
   let sitePhotos = [];
-  let sigDataUrl = "";
+  let selectedSwoIndices = [];
 
   const projects = [
     { id: 0, sector: "تهامة", company: "شركة منار الوطنية للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بالمناطق المحيطة بخزان ناوان والأحسبة - منطقة الباحة", contract: "141250115", location: "الباحة - المخواة - ناوان والأحسبة", inspector: "محمد حامد" },
@@ -333,75 +259,94 @@
     { id: 21, sector: "السراة", company: "شركة الخط الذهبي للمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بمركز بني كبير بمحافظة بلجرشي - مرحلة أولى", contract: "141240081", location: "الباحة - بلجرشي - بني كبير", inspector: "عبدالله شكاك" }
   ];
 
-  const stopReasons = [
-    { code: "بند 3", text: "تشغيل العامل في الظروف المناخية غير المناسبة أو في الأوقات الممنوعة أو العمل ليلاً بدون موافقة خطية", action: "إيقاف العمل فوراً في الظروف أو الأوقات غير المسموحة والحصول على الموافقة الخطية للعمل الليلي." },
-    { code: "بند 5", text: "وجود ظروف عمل غير آمنة أو سلوك غير آمن قد ينتج عنه إصابات أو مرض مهني أو وفاة", action: "إيقاف النشاط غير الآمن فوراً وإزالة الخطر وتطبيق ضوابط السلامة قبل الاستئناف." },
-    { code: "بند 6", text: "استخدام معدات وأدوات عمل غير مطابقة للمواصفات الفنية القياسية السعودية", action: "استبعاد المعدات والأدوات غير المطابقة وتوفير معدات مطابقة للمواصفات القياسية." },
-    { code: "بند 7", text: "تنفيذ الأعمال المصنفة ضمن الأعمال الخطرة بدون الحصول على تصريح عمل للسلامة", action: "إيقاف العمل الخطير فوراً وعدم استئنافه إلا بعد استخراج واعتماد تصريح عمل السلامة (PTW)." },
-    { code: "بند 8", text: "تشغيل عمالة غير مؤهلة أو غير مرخصة أو غير مدربة", action: "منع العمالة غير المؤهلة أو غير المرخصة من العمل وتوفير عمالة مؤهلة ومدربة." },
-    { code: "بند 10", text: "قيادة الآليات أو المعدات الثقيلة من قبل عامل غير مرخص لقيادتها", action: "إيقاف المعدة فوراً ومنع السائق غير المرخص وتكليف مشغّل يحمل رخصة سارية." },
-    { code: "بند 11", text: "استخدام معدات أو آليات غير مرخصة أو غير مفحوصة من طرف ثالث معتمد", action: "إيقاف المعدة وتقديم شهادة فحص فني سارية من طرف ثالث معتمد قبل تشغيلها." },
-    { code: "بند 12", text: "عدم تطبيق دليل التحكم المروري بالشكل الصحيح وتعريض المتواجدين بالموقع للخطر", action: "إيقاف العمل فوراً وتطبيق وسائل التحكم المروري واللوحات والحواجز حسب الدليل المعتمد." },
-    { code: "بند 13", text: "عدم توفير أو عدم التزام العاملين بارتداء معدات الحماية الشخصية (PPE)", action: "إلزام جميع العاملين بارتداء معدات الوقاية الشخصية المناسبة للنشاط فوراً." },
-    { code: "بند 14", text: "إهمال المقاول وتسببه في وقوع حوادث أو إصابات أو وفاة للعمال أو المواطنين", action: "إيقاف العمل فوراً وتأمين الموقع ورفع تقرير التحقيق والإجراءات التصحيحية المعتمدة." },
-    { code: "بند 17", text: "عدم الحصول على إذن الحفر من الإدارة الفنية المشرفة أو عدم تثبيته في لوحة المشروع", action: "إيقاف أعمال الحفر لحين صدور إذن الحفر المعتمد وتثبيته في موقع العمل." },
-    { code: "بند 18", text: "عدم توفير وتطبيق نظام تدعيم الخندق حسب المواصفات المعتمدة باللائحة", action: "إيقاف العمل داخل الحفرية فوراً وتنفيذ نظام تدعيم مطابق للائحة قبل دخول العمال." },
-    { code: "بند 19", text: "تنفيذ نظام تدعيم لجوانب الحفر لا يفي بمتطلبات الحماية اللازمة", action: "إيقاف العمل فوراً وتعديل وتدعيم جوانب الحفر وفق متطلبات السلامة الهندسية." },
-    { code: "بند 20", text: "عدم صيانة نظام تدعيم الخندق", action: "إيقاف العمل فوراً وإصلاح وصيانة نظام التدعيم والتأكد من ثباته." },
-    { code: "بند 24", text: "عدم عزل منطقة العمل بالحواجز الخرسانية أو ترك مسافة أمان غير كافية عن حافة الحفرية", action: "إعادة صف الحواجز الخرسانية وتأمين العزل وترك مسافة أمان كافية عن حافة الحفرية." },
-    { code: "بند 29", text: "عدم إنارة الحفرية ليلاً حسب مواصفات اللائحة", action: "توفير الإنارة الليلية والفلاشرات التحذيرية الكافية حول منطقة الحفر قبل حلول المساء." },
-    { code: "بند 32", text: "فتح غرف التفتيش الرئيسية أثناء العمل دون الرجوع للجهة المختصة", action: "إغلاق غرفة التفتيش وتأمينها وعدم فتحها إلا بعد التنسيق والاعتماد من الجهة المختصة." },
-    { code: "بند 34", text: "استخدام مصدر كهربائي أو تمديدات غير مرخصة أو مكشوفة في موقع العمل", action: "فصل المصدر الكهربائي غير الآمن فوراً ومعالجة التمديدات وفق اشتراطات السلامة الكهربائية." }
+  // البنود الـ 56 الرسمية من لائحة المخالفات والجزاءات (00_BS01_GD_002.01_03)
+  const officialViolations56 = [
+    "البند 1: عدم وجود إدارة للصحة والسلامة لدى المقاول أو عدم توفير مختصي سلامة مؤهلين بالمشروع وبالعدد المناسب حسب تعليمات وزارة الموارد البشرية والتنمية الاجتماعية",
+    "البند 2: عدم الإبلاغ عن الحوادث أو الإصابات المهنية",
+    "البند 3: تشغيل العامل في الظروف المناخية الغير مناسبة أو في الأوقات والفترات المحددة والممنوع العمل بها أو العمل ليلا بدون الحصول على موافقة خطية",
+    "البند 4: عدم توفير حقيبة إسعافات أولية بموقع العمل",
+    "البند 5: وجود ظروف عمل غير آمنة أو سلوك غير آمن قد ينتج عنه مرض مهني أو إصابات أو وفاة",
+    "البند 6: استخدام معدات وأدوات عمل غير مطابقة للمواصفات الفنية القياسية السعودية (أدوات السلامة الشخصية، السقالات، السلالم، وغيرها)",
+    "البند 7: تنفيذ الأعمال المصنفة ضمن الأعمال الخطرة بدون الحصول على تصريح عمل للسلامة",
+    "البند 8: تشغيل عمالة غير مؤهلة أو غير مرخصة أو غير مدربة",
+    "البند 9: تشغيل عمالة مخالفة للأنظمة",
+    "البند 10: قيادة الأليات أو المعدات الثقيلة من قبل عامل غير مرخص لقيادتها",
+    "البند 11: استخدام معدات أو آليات غير مرخصة أو غير مفحوصة من قبل طرف ثالث تثبت صلاحيتها",
+    "البند 12: عدم تطبيق دليل التحكم المروري بالشكل الصحيح لأعمال الصيانة أو الأعمال الطارئة أو غيرها وتعريض المتواجدين بالموقع للخطر",
+    "البند 13: عدم توفير الحد الأدنى من متطلبات الحماية وأدوات السلامة الشخصية للعاملين والمتواجدين بالموقع بمختلف المهن / عدم التزام العاملين بارتدائها",
+    "البند 14: إهمال المقاول وتسببه في وقوع الحوادث أو الإصابات أو الوفاة للعمال أو المواطنين",
+    "البند 15: إعاقة أو تعطيل عمل منسوبي الصحة والسلامة والأمن الصناعي والبيئة أو الاعتراض عليه",
+    "البند 16: عدم وضع لوحة تحمل اسم صاحب العمل واسم الاستشاري واسم المقاول والبريد الالكتروني والفاكس رقم الجوال المخصصين لتلاقي ملحوظات الجمهور (لكل موقع)",
+    "البند 17: عدم الحصول على إذن الحفر لموقع العمل من الإدارة الفنية المشرفة أو عدم تثبيته بلوحة المشروع",
+    "البند 18: عدم توفير وتطبيق نظام تدعيم الخندق حسب المواصفات المعتمدة باللائحة",
+    "البند 19: تنفيذ نظام تدعيم لجوانب الحفر لا يفي بمتطلبات الحماية اللازمة",
+    "البند 20: عدم صيانة نظام تدعيم الخندق",
+    "البند 21: عدم نزح المياه الجوفية من الخندق",
+    "البند 22: عدم تطبيق وسائل التحكم المروري بموقع العمل",
+    "البند 23: عدم وجود السياج الأرضي حول الحواجز الخرسانية عند وجود مسافة تباعد بين الحواجز",
+    "البند 24: عدم عزل منطقة العمل بالحواجز الخرسانية بالشكل صحيح أو وجود مسافات بين الحواجز الخرسانية داخل المناطق الآهلة بالسكان أو عدم ترك مسافة آمنة بين الحاجز الخرساني وحافة الحفرية بمسافة لا تقل عن نصف ارتفاع الحاجز الخرساني",
+    "البند 25: عدم توفير أو كفاية اللوحات التحذيرية أو الإرشادية العاكسة بالموقع",
+    "البند 26: عدم صيانة أو استبدال التالف من الحواجز الخرساني أو السياج الأرضي أو اللوحات التحذيرية والإرشادية العاكسة (لكل موقع)",
+    "البند 27: عدم تأمين عبارات للمركبات أو ممرات وجسور للمشاة",
+    "البند 28: استخدام عبارات للسيارات والمركبات أو ممرات وجسور للمشاة غير مطابقة للمواصفات",
+    "البند 29: عدم إنارة الحفرية ليلا حسب مواصفات اللائحة",
+    "البند 30: عدم ردم الحفريات وإعادة الوضع إلى ما كان عليه بعد الانتهاء من العمل في الموقع",
+    "البند 31: عدم إزالة مخلفات الحفر بعد الانتهاء من العمل",
+    "البند 32: فتح غرف التفتيش الرئيسية أثناء العمل دون الرجوع للجهة المختصة",
+    "البند 33: ترك الحفرية مفتوحة لمدة طويلة بدون عمل وأسباب تستدعي ذلك",
+    "البند 34: استخدام مصدر كهربائي غير مرخص به بمواقع العمل",
+    "البند 35: عدم وجود لوحة تعريفية للمنشأة",
+    "البند 36: عدم فحص العمالة المعرضة لاحتمال الإصابة بأحد الأمراض المهنية المحددة بجدول الأمراض المهنية لنظام التأمينات الاجتماعية فحصا شاملا مرة بالسنة على الأقل",
+    "البند 37: عدم حمل العامل لبطاقة تعريفية بالموقع/ المشروع",
+    "البند 38: تكديس مواد أو مخلفات في ساحات وطرقات الموقع وبشكل عشوائي وبدون حاجة لذلك",
+    "البند 39: عدم توفير تعليمات السلامة أو اللوحات الإرشادية والتحذيرية لتوضيح المخاطر بالموقع وكيفية التعامل الآمن معها",
+    "البند 40: عدم توفير أو صيانة طفايات الحريق المناسبة بالموقع",
+    "البند 41: عدم صيانة أجهزة الإنذار المبكر ضد الحريق أو معدات مكافحة الحريق ووسائل الإخلاء",
+    "البند 42: فصل أنظمة الإنذار أو أنظمة الإطفاء الآلي دون تصريح مسبق",
+    "البند 43: عدم صيانة جهاز الكشف عن تسرب غاز الكلور أو نظام معالجة الكلور",
+    "البند 44: مخالفة تعليمات واشتراطات السلامة في نقل وتخزين وتعبئة المواد البترولية والكيميائية",
+    "البند 45: عدم توفير حقيبة طوارئ للتعامل مع تسرب الكلور مناسبة لحجم الحاويات سواء Kit A أو Kit B",
+    "البند 46: عدم صيانة أجهزة التهوية بالموقع (مرواح الطرد، أجهزة شفط الغازات بالمختبرات، وغيرها)",
+    "البند 47: عدم صيانة أجهزة الإنارة بالموقع (الإنارة الأمنية، الإنارة بمخارج الطوارئ، انارة موقع العمل)",
+    "البند 48: عدم صيانة المعدات/الآلات التشغيلية بالموقع مما قد يتسبب في وقوع الحوادث والاصابات أو تأثير بالبيئة",
+    "البند 49: تشغيل العامل بموقع تزيد فيه نسبة الضوضاء والضجيج عن الحد المسموح 85 ديسبل دون اتخاذ الاحتياطات اللازمة",
+    "البند 50: التخزين العشوائي في المستودعات وأماكن التخزين",
+    "البند 51: العشوائية في التمديدات والتركيبات الكهربائية والتي قد تسبب خطرا على المتواجدين بالموقع",
+    "البند 52: ترك قطع الغيار في مواقع العمل بعد أعمال الصيانة /التشغيل",
+    "البند 53: عدم الاهتمام بنظافة موقع العمل ويشمل تسرب البتروليات والمواد الكيميائية وتراكم الغبار والاتربة وغيرها",
+    "البند 54: عدم وجود خطة إخلاء بالموقع أو عدم تدريب العاملين عليها أو إغلاق مخارج الطوارئ أو وجود معوقات بمسار الطوارئ",
+    "البند 55: عدم التخلص من النفايات والمخلفات بأشكالها المختلفة بطريقة سليمة وآمنة",
+    "البند 56: وجود مخالفات بيئية تتمثل في التلوث البصري، الضوضاء العالية، جودة الهواء"
   ];
 
-  function escapeHtml(s) {
+  function esc(s) {
     return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
 
-  function normAr(s) {
-    return String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase().trim();
+  function renderSwoClauses() {
+    const q = (document.getElementById("swoSearchInput").value || "").trim().toLowerCase();
+    const box = document.getElementById("swoClausesBox");
+    const list = officialViolations56
+      .map((txt, idx) => ({ txt, idx }))
+      .filter(({ txt }) => !q || txt.toLowerCase().includes(q));
+
+    box.innerHTML = list.map(({ txt, idx }) => {
+      const checked = selectedSwoIndices.includes(idx) ? "checked" : "";
+      return `
+        <label class="clause-check-row">
+          <input type="checkbox" ${checked} onchange="toggleSwoClause(${idx}, this.checked)">
+          <span>${esc(txt)}</span>
+        </label>`;
+    }).join("");
   }
 
-  function formatDateDDMMYYYY(isoStr) {
-    if (!isoStr) return "";
-    const parts = isoStr.split("-");
-    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoStr;
-  }
-
-  function renderStopReasons() {
-    const box = document.getElementById("stopReasonsList");
-    box.innerHTML = stopReasons.map((item, i) => `
-      <label class="stop-reason-item" data-search="${escapeHtml(normAr(item.code + " " + item.text + " " + item.action))}">
-        <input type="checkbox" id="sw_r_${i}" onchange="syncReasons()">
-        <span>
-          <strong>${escapeHtml(item.code)}:</strong> ${escapeHtml(item.text)}
-          <span class="reason-meta">الإجراء: ${escapeHtml(item.action)}</span>
-        </span>
-      </label>
-    `).join("");
-  }
-
-  function filterReasons() {
-    const q = normAr(document.getElementById("reasonSearch").value);
-    document.querySelectorAll("#stopReasonsList .stop-reason-item").forEach(el => {
-      const hay = el.getAttribute("data-search") || "";
-      el.style.display = (!q || hay.includes(q)) ? "flex" : "none";
-    });
-  }
-
-  function syncReasons() {
-    const descLines = [];
-    const actLines = [];
-    stopReasons.forEach((item, i) => {
-      const cb = document.getElementById(`sw_r_${i}`);
-      if (cb && cb.checked) {
-        descLines.push(`- ${item.code}: ${item.text}`);
-        actLines.push(`- (${item.code}) ${item.action}`);
-      }
-    });
-    document.getElementById("descInput").value = descLines.join("\n");
-    document.getElementById("corrActionInput").value = actLines.length ? actLines.join("\n") : DEFAULT_CORR;
-    renderStopWork();
+  function toggleSwoClause(idx, isChecked) {
+    if (isChecked) {
+      if (!selectedSwoIndices.includes(idx)) selectedSwoIndices.push(idx);
+    } else {
+      selectedSwoIndices = selectedSwoIndices.filter(i => i !== idx);
+    }
+    renderSwo();
   }
 
   function filterProjects() {
@@ -419,36 +364,21 @@
       opt.text = `${p.company} (${p.contract}) - ${p.location}`;
       sel.appendChild(opt);
     });
-    const cOpt = document.createElement("option");
-    cOpt.value = "custom";
-    cOpt.text = "-- إدخال مشروع يدوي --";
-    sel.appendChild(cOpt);
-
     if (f && !f.startsWith("eng_") && f !== "all") {
-      document.getElementById("issuerSelect").value = f;
+      document.getElementById("issuerNameInput").value = f;
     }
     onProjectChange();
   }
 
   function getSelectedProject() {
-    const val = document.getElementById("projectSelect").value;
-    if (val === "custom") {
-      return {
-        company: document.getElementById("custContractor").value.trim() || "-",
-        name: document.getElementById("custProject").value.trim() || "-",
-        contract: document.getElementById("custContract").value.trim() || "-",
-        location: document.getElementById("custWorksite").value.trim() || "-"
-      };
-    }
-    return projects.find(p => p.id === parseInt(val, 10)) || projects[0];
+    const val = parseInt(document.getElementById("projectSelect").value || "0", 10);
+    return projects.find(p => p.id === val) || projects[0];
   }
 
   function onProjectChange() {
-    const isCustom = document.getElementById("projectSelect").value === "custom";
-    document.getElementById("customProjectBox").style.display = isCustom ? "block" : "none";
     const p = getSelectedProject();
-    document.getElementById("worksiteInput").value = p.location;
-    renderStopWork();
+    document.getElementById("swoLocInput").value = p.location;
+    renderSwo();
   }
 
   function handlePhotos(files) {
@@ -457,30 +387,28 @@
       reader.onload = e => {
         sitePhotos.push(e.target.result);
         renderThumbs();
-        renderStopWork();
+        renderSwo();
       };
       reader.readAsDataURL(file);
     });
   }
 
   function renderThumbs() {
-    const box = document.getElementById("thumbsContainer");
-    box.innerHTML = sitePhotos.map((src, i) => `
+    document.getElementById("thumbsContainer").innerHTML = sitePhotos.map((src, i) => `
       <div class="photo-thumb">
         <img src="${src}" alt="صورة">
         <button type="button" onclick="removePhoto(${i})">×</button>
-      </div>
-    `).join("");
+      </div>`).join("");
   }
 
   function removePhoto(i) {
     sitePhotos.splice(i, 1);
     renderThumbs();
-    renderStopWork();
+    renderSwo();
   }
 
-  function initSig() {
-    const canvas = document.getElementById("sigCanvas");
+  function setupSig(canvasId, key) {
+    const canvas = document.getElementById(canvasId);
     const ctx = canvas.getContext("2d");
     let drawing = false;
     ctx.lineWidth = 2.2;
@@ -491,258 +419,124 @@
       return { x: ((t ? t.clientX : e.clientX) - r.left) * (canvas.width / r.width), y: ((t ? t.clientY : e.clientY) - r.top) * (canvas.height / r.height) };
     };
     canvas.addEventListener("mousedown", e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    canvas.addEventListener("mousemove", e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigDataUrl = canvas.toDataURL(); renderStopWork(); });
+    canvas.addEventListener("mousemove", e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderSwo(); });
     window.addEventListener("mouseup", () => { drawing = false; });
     canvas.addEventListener("touchstart", e => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
-    canvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigDataUrl = canvas.toDataURL(); renderStopWork(); }, { passive: false });
+    canvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderSwo(); }, { passive: false });
     canvas.addEventListener("touchend", () => { drawing = false; });
   }
 
-  function clearSig() {
-    const c = document.getElementById("sigCanvas");
+  function clearSig(key) {
+    const c = document.getElementById(key === "issuer" ? "sigIssuer" : "sigReceiver");
     c.getContext("2d").clearRect(0, 0, c.width, c.height);
-    sigDataUrl = "";
-    renderStopWork();
+    sigs[key] = "";
+    renderSwo();
   }
 
-  function buildBannerHtml() {
-    return `
-      <div class="sw-top-banner">
-        <div class="sw-doc-title">
-          <span class="en">Stop Work Order</span>
-          <span class="ar">أمر إيقاف عمل</span>
-        </div>
-      </div>`;
+  function sigImg(key) {
+    return sigs[key] ? `<img src="${sigs[key]}" style="max-height:24px;max-width:95px;display:block;margin:0 auto;">` : "";
   }
 
-  function renderStopWork() {
+  function renderSwo() {
     const p = getSelectedProject();
-    const worksite = document.getElementById("worksiteInput").value.trim() || p.location;
-    const sup = document.getElementById("supervisionInput").value.trim();
-    const issuer = document.getElementById("issuerSelect").value;
-    const title = document.getElementById("issuerTitle").value.trim();
-    const dStr = formatDateDDMMYYYY(document.getElementById("issueDate").value);
-    const tStr = document.getElementById("issueTime").value;
-    const dtStr = `${dStr} ${tStr}`.trim();
-    const desc = document.getElementById("descInput").value.trim() || "........................................................................................................................\n........................................................................................................................\n........................................................................................................................";
-    const corr = document.getElementById("corrActionInput").value.trim() || "........................................................................................................................\n........................................................................................................................\n........................................................................................................................";
-    const dur = document.getElementById("timeDurationInput").value.trim();
-    const respName = document.getElementById("respName").value.trim();
-    const respTitle = document.getElementById("respTitle").value.trim();
-    const sigImg = sigDataUrl ? `<img src="${sigDataUrl}" alt="التوقيع" style="max-height:28px;max-width:95px;display:block;margin:0 auto;">` : "";
-    const totalPages = 1 + Math.ceil(sitePhotos.length / 2);
+    const swoNo = document.getElementById("swoNoInput").value.trim();
+    const loc = document.getElementById("swoLocInput").value.trim() || p.location;
+    const dStr = document.getElementById("swoDateInput").value;
+    const tStr = document.getElementById("swoTimeInput").value;
+    const scope = document.getElementById("swoScopeInput").value.trim();
+    const release = document.getElementById("swoReleaseInput").value.trim();
+    const issuer = document.getElementById("issuerNameInput").value.trim();
+    const receiver = document.getElementById("receiverNameInput").value.trim();
 
-    const page1Html = `
-      <div class="sw-page">
-        ${buildBannerHtml()}
+    const chosenClauses = selectedSwoIndices.map(i => `• ${esc(officialViolations56[i])}`).join("<br>");
+    const photosHtml = sitePhotos.length
+      ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">${sitePhotos.map(src => `<img src="${src}" style="max-height:65mm;max-width:90mm;object-fit:contain;border:1px solid #000;">`).join("")}</div>`
+      : "";
 
-        <div class="sw-band">
-          <div class="sw-side-box">
-            <div class="sw-side-text">HSSE Department<br>إدارة السلامة والصحة المهنية</div>
-          </div>
-          <div class="sw-band-body">
-            <table class="sw-table">
-              <tr><td colspan="4" class="sw-fill-hdr">Report issued by &nbsp; تم إصدار إيقاف العمل بواسطة</td></tr>
-              <tr>
-                <td class="sw-fill-lbl" style="width:41%;">Name / الاسم</td>
-                <td class="sw-fill-lbl" style="width:21%;">Title / المسمى الوظيفي</td>
-                <td class="sw-fill-lbl" style="width:14%;">Sign / التوقيع</td>
-                <td class="sw-fill-lbl" style="width:24%;">Date/Time- الوقت/التاريخ</td>
-              </tr>
-              <tr style="height:32px;">
-                <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(issuer)}</td>
-                <td class="sw-val-cell" style="direction:rtl;font-weight:normal;">${escapeHtml(title)}</td>
-                <td class="sw-val-cell">${sigImg}</td>
-                <td class="sw-val-cell" style="direction:ltr;font-weight:normal;">${escapeHtml(dtStr)}</td>
-              </tr>
-            </table>
-
-            <table class="sw-table">
-              <tr><td colspan="4" class="sw-fill-hdr">Project Info &nbsp; بيانات المشروع</td></tr>
-              <tr>
-                <td class="sw-fill-lbl" style="width:20%;">Contractor Name:<br>اسم المقاول</td>
-                <td class="sw-val-cell" style="width:31%;direction:rtl;">${escapeHtml(p.company)}</td>
-                <td class="sw-fill-lbl" style="width:18%;">Supervision:<br>الإدارة المشرفة</td>
-                <td class="sw-val-cell" style="width:31%;direction:rtl;">${escapeHtml(sup)}</td>
-              </tr>
-              <tr>
-                <td class="sw-fill-lbl">Project Name:<br>اسم المشروع</td>
-                <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(p.name)}</td>
-                <td class="sw-fill-lbl">Worksite:<br>موقع العمل</td>
-                <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(worksite)}</td>
-              </tr>
-            </table>
+    document.getElementById("swoPreview").innerHTML = `
+      <div class="swo-sheet">
+        <div class="swo-top-bar">
+          <img src="المياه.png" alt="شعار شركة المياه الوطنية" style="max-height:42px;width:auto;object-fit:contain;">
+          <div class="swo-title-box">
+            <h2>أمر إيقاف عمل – STOP WORK ORDER (SWO)</h2>
+            <span>شركة المياه الوطنية – وحدة أعمال الباحة | مجموعة العمرو للاستشارات الهندسية</span>
           </div>
         </div>
 
-        <div class="sw-band">
-          <div class="sw-side-box">
-            <div class="sw-side-text">Supervision<br>الإدارة الفنية المشرفة</div>
-          </div>
-          <div class="sw-band-body">
-            <table class="sw-table">
-              <tr><td class="sw-white-hdr">Description &nbsp;&nbsp; وصف المشكلة</td></tr>
-              <tr><td class="sw-body-rtl">${escapeHtml(desc)}</td></tr>
-            </table>
+        <table class="swo-table">
+          <tr>
+            <td class="swo-lbl">المشروع</td>
+            <td class="swo-val" colspan="3"><strong>${esc(p.name)}</strong></td>
+          </tr>
+          <tr>
+            <td class="swo-lbl">المقاول</td>
+            <td class="swo-val">${esc(p.company)}</td>
+            <td class="swo-lbl">رقم العقد</td>
+            <td class="swo-val" style="direction:ltr;text-align:right;">${esc(p.contract)}</td>
+          </tr>
+          <tr>
+            <td class="swo-lbl">الموقع</td>
+            <td class="swo-val">${esc(loc)}</td>
+            <td class="swo-lbl">رقم أمر الإيقاف</td>
+            <td class="swo-val">${esc(swoNo)}</td>
+          </tr>
+          <tr>
+            <td class="swo-lbl">التاريخ</td>
+            <td class="swo-val" style="direction:ltr;text-align:right;">${esc(dStr)}</td>
+            <td class="swo-lbl">الوقت</td>
+            <td class="swo-val" style="direction:ltr;text-align:right;">${esc(tStr)}</td>
+          </tr>
+          <tr><td colspan="4" class="swo-sec-hdr">البنود المخالفة الموجبة لإيقاف العمل (لائحة 00_BS01_GD_002.01_03)</td></tr>
+          <tr><td colspan="4" class="swo-val" style="min-height:70px;vertical-align:top;">${chosenClauses || "—"}</td></tr>
+          <tr><td colspan="4" class="swo-sec-hdr">نطاق العمل الموقوف والخطورة المرصودة</td></tr>
+          <tr><td colspan="4" class="swo-val" style="min-height:60px;vertical-align:top;white-space:pre-wrap;">${esc(scope)}${photosHtml}</td></tr>
+          <tr><td colspan="4" class="swo-sec-hdr">متطلبات استئناف العمل (Release Requirements)</td></tr>
+          <tr><td colspan="4" class="swo-val" style="min-height:60px;vertical-align:top;white-space:pre-wrap;">${esc(release)}</td></tr>
+        </table>
 
-            <table class="sw-table">
-              <tr>
-                <td class="sw-white-hdr" style="width:88%;">Corrective action is &nbsp; الإجراء التصحيحي</td>
-                <td class="sw-white-hdr" style="width:12%;">Time<br>مدة التنفيذ</td>
-              </tr>
-              <tr>
-                <td class="sw-body-rtl">${escapeHtml(corr)}</td>
-                <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(dur)}</td>
-              </tr>
-              <tr><td colspan="2" class="sw-fill-hdr">Responsible Person &nbsp; المسؤول عن الإجراء</td></tr>
-              <tr>
-                <td colspan="2" style="padding:0;border:none;">
-                  <table class="sw-table" style="width:100%;">
-                    <tr>
-                      <td class="sw-fill-lbl" style="width:41%;border-top:none;">Name &nbsp; الاسم</td>
-                      <td class="sw-fill-lbl" style="width:21%;border-top:none;">Title &nbsp; المسمى الوظيفي</td>
-                      <td class="sw-fill-lbl" style="width:13%;border-top:none;">Sign. &nbsp; التوقيع</td>
-                      <td class="sw-fill-lbl" style="width:25%;border-top:none;">Date &nbsp; التاريخ</td>
-                    </tr>
-                    <tr style="height:32px;">
-                      <td class="sw-val-cell" style="direction:rtl;">${escapeHtml(respName)}</td>
-                      <td class="sw-val-cell" style="direction:rtl;font-weight:normal;">${escapeHtml(respTitle)}</td>
-                      <td class="sw-val-cell"></td>
-                      <td class="sw-val-cell"></td>
-                    </tr>
-                    <tr>
-                      <td colspan="4" class="sw-fill-hdr" style="direction:rtl;text-align:center;">سيتم إرسال أمر إيقاف العمل عبر البريد الإلكتروني للمقاول</td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-            </table>
-          </div>
-        </div>
-
-        <div class="sw-band">
-          <div class="sw-side-box">
-            <div class="sw-side-text">HSSE Department<br>إدارة السلامة والصحة المهنية</div>
-          </div>
-          <div class="sw-band-body">
-            <table class="sw-table">
-              <tr><td colspan="4" class="sw-fill-hdr">Report Closing: &nbsp; إغلاق التقرير:</td></tr>
-              <tr>
-                <td colspan="2" style="width:50%;text-align:right;direction:rtl;font-weight:bold;background:#fff;">&#9675; &nbsp; تم معالجة الملاحظة ويمكن استئناف العمل.</td>
-                <td colspan="2" style="width:50%;text-align:left;direction:ltr;font-weight:bold;background:#fff;">&#9675; &nbsp; The issue has been corrected.</td>
-              </tr>
-              <tr>
-                <td colspan="2" class="sw-fill-hdr" style="width:50%;">مختص السلامة والصحة المهنية</td>
-                <td colspan="2" class="sw-fill-hdr" style="width:50%;">Safety Responsible</td>
-              </tr>
-              <tr>
-                <td class="sw-fill-lbl" style="width:41%;">Name &nbsp; الاسم</td>
-                <td class="sw-fill-lbl" style="width:21%;">Title &nbsp; المسمى الوظيفي</td>
-                <td class="sw-fill-lbl" style="width:13%;">Sign. &nbsp; التوقيع</td>
-                <td class="sw-fill-lbl" style="width:25%;">Date/Time- الوقت/التاريخ</td>
-              </tr>
-              <tr style="height:28px;">
-                <td class="sw-val-cell"></td>
-                <td class="sw-val-cell"></td>
-                <td class="sw-val-cell"></td>
-                <td class="sw-val-cell"></td>
-              </tr>
-            </table>
-          </div>
-        </div>
-
-        <div class="sw-page-footer">
-          <span>${FOOTER_TITLE}</span>
-          <span>1 of ${totalPages}</span>
-        </div>
+        <table class="swo-table">
+          <tr>
+            <td class="swo-lbl">مُصدر أمر الإيقاف</td>
+            <td class="swo-val">${esc(issuer)}</td>
+            <td class="swo-lbl">التوقيع</td>
+            <td class="swo-val">${sigImg("issuer")}</td>
+          </tr>
+          <tr>
+            <td class="swo-lbl">المستلم عن المقاول</td>
+            <td class="swo-val">${esc(receiver)}</td>
+            <td class="swo-lbl">التوقيع</td>
+            <td class="swo-val">${sigImg("receiver")}</td>
+          </tr>
+        </table>
       </div>`;
 
-    let photoPagesHtml = "";
-    for (let i = 0; i < sitePhotos.length; i += 2) {
-      const pageNum = 2 + Math.floor(i / 2);
-      const topImg = `<img src="${sitePhotos[i]}" alt="صورة الموقع 1">`;
-      const botImg = sitePhotos[i + 1] ? `<img src="${sitePhotos[i + 1]}" alt="صورة الموقع 2">` : "";
-      photoPagesHtml += `
-        <div class="sw-page">
-          ${buildBannerHtml()}
-          <table class="photos-only-table">
-            <tr><td>${topImg}</td></tr>
-            <tr><td>${botImg}</td></tr>
-          </table>
-          <div class="sw-page-footer">
-            <span>${FOOTER_TITLE}</span>
-            <span>${pageNum} of ${totalPages}</span>
-          </div>
-        </div>`;
-    }
-
-    document.getElementById("officialPagesContainer").innerHTML = page1Html + photoPagesHtml;
-
-    const waMsg = encodeURIComponent(`أمر إيقاف عمل\nالمقاول: ${p.company}\nالمشروع: ${p.name}\nالموقع: ${worksite}\nالتاريخ: ${dtStr}\nالوصف:\n${desc}\nالإجراء التصحيحي:\n${corr}\nمُصدر الإيقاف: ${issuer}`);
+    const waMsg = encodeURIComponent(
+      `STOP WORK ORDER (SWO)\nProject: ${p.name}\nContractor: ${p.company}\nContract: ${p.contract}\nLocation: ${loc}\nDate: ${dStr} ${tStr}\nViolations:\n${selectedSwoIndices.map(i => "- " + officialViolations56[i]).join("\n") || "-"}\nScope: ${scope || "-"}`
+    );
     document.getElementById("waBtn").href = `https://wa.me/?text=${waMsg}`;
   }
 
-  function triggerDirectPrint() {
-    renderStopWork();
-    setTimeout(() => {
-      try {
-        window.print();
-      } catch (e) {
-        showToast("تعذرت الطباعة المباشرة؛ استخدم زر التحميل لحفظ الملف");
-      }
-    }, 80);
+  function triggerPrint() {
+    renderSwo();
+    setTimeout(() => { try { window.print(); } catch (e) {} }, 80);
   }
 
-  function downloadPrintableDoc() {
-    renderStopWork();
-    const p = getSelectedProject();
-    const bodyHtml = document.getElementById("officialPagesContainer").innerHTML;
-    const fullHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>أمر إيقاف عمل - ${escapeHtml(p.contract)}</title><style>
-      body { font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; margin: 12px; color: #000; background: #fff; }
-      table.sw-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 10px; }
-      table.sw-table td, table.sw-table th { border: 1px solid #000; padding: 4px 6px; }
-      .sw-fill-hdr, .sw-fill-lbl { background: #D9E2F3; font-weight: bold; text-align: center; }
-      .sw-val-cell { text-align: center; font-weight: bold; }
-      .sw-body-rtl { text-align: right; line-height: 1.5; white-space: pre-wrap; }
-    </style></head><body>${bodyHtml}</body></html>`;
-    const blob = new Blob(["\ufeff", fullHtml], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Stop_Work_Order_${p.contract || "NWC"}.html`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("تم تنزيل ملف أمر الإيقاف ✓");
-  }
-
-  function getActiveSessionMember(fallbackName) {
-    try {
-      const u = JSON.parse(localStorage.getItem("hse_current_user") || "null");
-      if (u && u.name) return u.name;
-    } catch (e) {}
-    return fallbackName || "مراقب سلامة";
-  }
-
-  async function saveStopWorkToCloud(btnEl) {
-    renderStopWork();
+  async function saveSwoToCloud(btnEl) {
+    renderSwo();
     const originalText = btnEl ? btnEl.textContent : "";
     const p = getSelectedProject();
-    const worksite = document.getElementById("worksiteInput").value.trim() || p.location;
-    const issuer = document.getElementById("issuerSelect").value;
-    const desc = document.getElementById("descInput").value.trim();
-    const corr = document.getElementById("corrActionInput").value.trim();
-    const dur = document.getElementById("timeDurationInput").value.trim();
+    const loc = document.getElementById("swoLocInput").value.trim() || p.location;
+    const issuer = document.getElementById("issuerNameInput").value.trim();
+    const clausesText = selectedSwoIndices.map(i => officialViolations56[i]).join("\n");
 
     const payload = {
-      reportType: "StopWorkOrders",
-      inspector: getActiveSessionMember(issuer),
+      reportType: "StopWork",
+      inspector: issuer || "مراقب سلامة",
       project: p.name,
       contractor: p.company,
-      location: worksite,
-      visitDate: document.getElementById("issueDate").value,
-      summary: `أمر إيقاف عمل (عقد: ${p.contract})\n\nوصف المشكلة:\n${desc || "-"}\n\nالإجراء التصحيحي:\n${corr || "-"}\n\nمدة التنفيذ: ${dur || "-"}`,
+      location: loc,
+      visitDate: document.getElementById("swoDateInput").value,
+      summary: `STOP WORK ORDER (#${document.getElementById("swoNoInput").value.trim() || "-"})\nViolations:\n${clausesText || "-"}\n\nScope:\n${document.getElementById("swoScopeInput").value.trim() || "-"}\n\nRelease:\n${document.getElementById("swoReleaseInput").value.trim() || "-"}`,
       photos: sitePhotos
     };
 
@@ -754,27 +548,27 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      showToast("تم حفظ أمر إيقاف العمل والصور في السحابة بنجاح ✓");
+      showToast("تم حفظ أمر الإيقاف في السحابة بنجاح ✓");
     } catch (err) {
       showToast("تعذر الحفظ في السحابة: " + err.message);
     } finally {
-      if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText || "☁️ حفظ أمر الإيقاف والصور في السحابة"; }
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText || "☁️ حفظ أمر الإيقاف في السحابة"; }
     }
   }
 
-  function resetForm() {
-    stopReasons.forEach((_, i) => { const cb = document.getElementById(`sw_r_${i}`); if (cb) cb.checked = false; });
-    document.getElementById("reasonSearch").value = "";
-    filterReasons();
-    document.getElementById("descInput").value = "";
-    document.getElementById("corrActionInput").value = DEFAULT_CORR;
-    document.getElementById("respName").value = "";
-    document.getElementById("respTitle").value = "";
+  function resetSwo() {
+    selectedSwoIndices = [];
+    document.getElementById("swoNoInput").value = "";
+    document.getElementById("swoScopeInput").value = "";
+    document.getElementById("swoReleaseInput").value = "";
+    document.getElementById("receiverNameInput").value = "";
     sitePhotos = [];
     renderThumbs();
-    clearSig();
-    renderStopWork();
-    showToast("تم تجهيز نموذج جديد ✓");
+    clearSig("issuer");
+    clearSig("receiver");
+    renderSwoClauses();
+    renderSwo();
+    showToast("تم تفريغ أمر الإيقاف ✓");
   }
 
   function showToast(msg) {
@@ -785,9 +579,10 @@
   }
 
   const today = new Date();
-  document.getElementById("issueDate").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
-  renderStopReasons();
-  initSig();
+  document.getElementById("swoDateInput").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  renderSwoClauses();
+  setupSig("sigIssuer", "issuer");
+  setupSig("sigReceiver", "receiver");
   filterProjects();
 </script>
 </body>
