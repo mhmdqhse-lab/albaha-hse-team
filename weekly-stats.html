@@ -9,123 +9,63 @@
       font-family: Tahoma, Arial, sans-serif;
       background-color: #f4f6f9;
       margin: 0;
-      padding: 24px;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
       color: #1f2937;
     }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .card {
+    .container {
       background: #ffffff;
-      border-radius: 10px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
     }
-    .card-title {
-      font-size: 14px;
-      color: #6b7280;
-      margin-bottom: 8px;
-    }
-    .card-value {
-      font-size: 26px;
-      font-weight: bold;
+    h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
       color: #0f4c81;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #ffffff;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    p {
+      margin-bottom: 24px;
+      color: #4b5563;
+      line-height: 1.6;
     }
-    th, td {
-      padding: 12px 16px;
-      text-align: right;
-      border-bottom: 1px solid #e5e7eb;
-    }
-    th {
+    .stats-btn {
+      display: inline-block;
       background-color: #0f4c81;
       color: #ffffff;
-      font-weight: 600;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background-color 0.2s ease;
     }
-    tr:last-child td {
-      border-bottom: none;
+    .stats-btn:hover {
+      background-color: #0b3960;
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h1>الإحصائيات الأسبوعية</h1>
-    <span id="week-range">الفترة الأسبوعية</span>
+
+  <div class="container">
+    <h2>الإحصائيات الأسبوعية</h2>
+    <p>اضغط على الزر أدناه لفتح نموذج الإحصائيات الأسبوعية مباشرة في Google Forms:</p>
+
+    <a
+      class="stats-btn"
+      href="https://docs.google.com/forms/d/e/1FAIpQLSct5pSfDqtTF9BGQ3NnW686Q6w3HlXdTmDYhcHHfdsq2jZk6w/viewform"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      فتح الإحصائيات الأسبوعية
+    </a>
   </div>
 
-  <div class="cards">
-    <div class="card">
-      <div class="card-title">إجمالي الملاحظات الأسبوعية</div>
-      <div class="card-value" id="total-observations">0</div>
-    </div>
-    <div class="card">
-      <div class="card-title">إجمالي المخالفات المسجلة</div>
-      <div class="card-value" id="total-violations">0</div>
-    </div>
-    <div class="card">
-      <div class="card-title">نسبة المعالجة والإغلاق</div>
-      <div class="card-value" id="closure-rate">0%</div>
-    </div>
-  </div>
-
-  <table>
-    <thead>
-      <tr>
-        <th>اليوم</th>
-        <th>عدد الملاحظات</th>
-        <th>عدد المخالفات</th>
-        <th>الحالة</th>
-      </tr>
-    </thead>
-    <tbody id="weekly-stats-body"></tbody>
-  </table>
-
-  <script>
-    const weeklyData = [
-      { day: "السبت", observations: 4, violations: 1, status: "محدّث" },
-      { day: "الأحد", observations: 6, violations: 2, status: "محدّث" },
-      { day: "الإثنين", observations: 3, violations: 0, status: "محدّث" },
-      { day: "الثلاثاء", observations: 5, violations: 1, status: "محدّث" },
-      { day: "الأربعاء", observations: 4, violations: 1, status: "محدّث" }
-    ];
-
-    const tbody = document.getElementById("weekly-stats-body");
-    let totalObs = 0;
-    let totalViol = 0;
-
-    weeklyData.forEach((row) => {
-      totalObs += row.observations;
-      totalViol += row.violations;
-
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${row.day}</td>
-        <td>${row.observations}</td>
-        <td>${row.violations}</td>
-        <td>${row.status}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    document.getElementById("total-observations").textContent = totalObs;
-    document.getElementById("total-violations").textContent = totalViol;
-    document.getElementById("closure-rate").textContent = "85%";
-  </script>
 </body>
 </html>
