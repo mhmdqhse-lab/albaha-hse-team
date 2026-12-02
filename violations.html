@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>00_BS01_FM_026.01_03 - HSSE Contractors Violation Form</title>
+<style>
+  :root {
+    --alamr-deep: #0f3d24;
+    --alamr-primary: #1a633b;
+    --nwc-blue: #0077b6;
+    --nwc-dark: #005582;
+    --shade: #D9E1F2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+  }
+  * { box-sizing: border-box; font-family: "Sakkal Majalla", Arial, Tahoma, sans-serif; }
+  body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); padding-bottom: 50px; font-size: 16px; }
+  .nav-back { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .nav-back a { background: var(--alamr-primary); color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: bold; }
+
+  .card {
+    background: var(--card); border-radius: 14px; padding: 15px;
+    margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .section-title {
+    display: block; font-weight: bold; font-size: 18px; color: var(--nwc-dark);
+    margin-bottom: 10px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px;
+  }
+  .sub-label { display: block; font-size: 15px; font-weight: bold; color: #334155; margin-bottom: 4px; }
+  select, input[type="text"], input[type="date"], input[type="time"], textarea {
+    width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1;
+    border-radius: 10px; font-size: 15.5px; background: #fff; color: var(--text);
+    margin-bottom: 10px; outline: none;
+  }
+  textarea { resize: vertical; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .vio-entry-box {
+    border: 1.5px solid #94a3b8; border-radius: 12px; padding: 12px;
+    background: #f8fafc; margin-bottom: 12px;
+  }
+  .vio-entry-hdr {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #cbd5e1;
+  }
+  .btn-add-vio {
+    background: #0077b6; color: #fff; border: none; border-radius: 10px;
+    padding: 9px 14px; font-size: 15px; font-weight: bold; cursor: pointer; margin-bottom: 12px;
+  }
+  .btn-del-vio {
+    background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+    border-radius: 7px; padding: 4px 10px; font-size: 13px; font-weight: bold; cursor: pointer;
+  }
+
+  .media-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .btn-media {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+    border-radius: 8px; border: 1.5px solid #0077b6; background: #eff6ff;
+    color: #005582; font-size: 13.5px; font-weight: bold; cursor: pointer;
+  }
+  .btn-media.cam { border-color: #0f3d24; background: #eef7f2; color: #0f3d24; }
+  .photo-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .photo-thumb { position: relative; width: 90px; height: 70px; border-radius: 8px; overflow: hidden; border: 1px solid #94a3b8; background: #fff; }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-thumb button {
+    position: absolute; top: 2px; left: 2px; background: #dc2626; color: #fff;
+    border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; line-height: 1;
+  }
+
+  .sig-pad-wrapper { border: 1.5px dashed #0077b6; border-radius: 10px; background: #fff; margin-bottom: 6px; touch-action: none; }
+  canvas.sig-canvas { width: 100%; height: 70px; display: block; border-radius: 10px; cursor: crosshair; }
+  .btn-small { padding: 6px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 13.5px; font-weight: bold; cursor: pointer; color: #0f172a; margin-bottom: 8px; }
+
+  .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .action-btn {
+    width: 100%; padding: 13px 10px; border: none; border-radius: 12px;
+    font-size: 16px; font-weight: bold; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 6px; text-decoration: none; text-align: center;
+  }
+  .btn-cloud { background: #0f3d24; color: #fff; grid-column: span 2; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn-reset { background: #e2e8f0; color: #334155; grid-column: span 2; }
+
+  /* ===== Official Violation Form Sheet (00_BS01_FM_026.01_03) ===== */
+  .doc-preview-wrap { overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 12px; }
+  .vio-page {
+    width: 210mm; min-height: 297mm; margin: 0 auto 14px auto; background: #ffffff;
+    padding: 9mm 10mm; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    color: #000000; direction: rtl; display: flex; flex-direction: column;
+  }
+  .vio-top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1.5px solid #000; padding-bottom: 6px; margin-bottom: 8px;
+  }
+  .vio-title-box { text-align: center; flex: 1; }
+  .vio-title-box h2 { margin: 0; font-size: 17px; font-weight: bold; color: #000; }
+  .vio-title-box span { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; color: #334155; }
+
+  table.vio-table {
+    width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 12px; color: #000;
+  }
+  table.vio-table td, table.vio-table th {
+    border: 1px solid #000; padding: 4px 6px; vertical-align: middle; line-height: 1.3; word-wrap: break-word;
+  }
+  .vio-lbl { background: var(--shade); font-weight: bold; text-align: center; }
+  .vio-val { background: #ffffff; text-align: center; }
+  .vio-desc-box { text-align: right; vertical-align: top !important; padding: 5px 7px !important; }
+  .inline-vio-photos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .inline-vio-photos img { max-height: 55mm; max-width: 78mm; object-fit: contain; border: 1px solid #94a3b8; border-radius: 4px; }
+  .vio-footer {
+    margin-top: auto; padding-top: 8px; border-top: 1px solid #000;
+    display: flex; justify-content: space-between; font-size: 10.5px; font-family: Arial, sans-serif; color: #334155; direction: ltr;
+  }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f3d24; color: #fff; padding: 10px 20px; border-radius: 30px;
+    font-size: 15px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 9999;
+  }
+  .toast.show { opacity: 1; }
+
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+    .no-print, .toast { display: none !important; }
+    .doc-preview-wrap { padding: 0 !important; margin: 0 !important; background: #fff !important; overflow: visible !important; }
+    .vio-page { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 5mm !important; box-shadow: none !important; }
+    .vio-lbl { background: var(--shade) !important; }
+    @page { size: A4 portrait; margin: 7mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <div class="nav-back">
+    <a href="index.html">← العودة للبوابة الرئيسية</a>
+    <a href="archive.html" style="background:#b68d40;">📂 أرشيف التقارير</a>
+  </div>
+
+  <div class="card">
+    <span class="section-title">1. بيانات ضبط المخالفة والمشروع (00_BS01_FM_026.01_03)</span>
+
+    <span class="sub-label">تصفية حسب مهندس / مراقب السلامة:</span>
+    <select id="inspectorFilter" onchange="filterProjects()">
+      <option value="all">-- جميع المشاريع (22 مشروعاً) --</option>
+      <optgroup label="مهندسو السلامة">
+        <option value="eng_عثمان عبدالمنعم">م. عثمان عبدالمنعم (نطاق تهامة)</option>
+        <option value="eng_سراقة بانقا">م. سراقة بانقا (نطاق السراة)</option>
+      </optgroup>
+      <optgroup label="مراقبو السلامة - تهامة">
+        <option value="محمد حامد" selected>محمد حامد (ناوان / الأحسبة / يبس)</option>
+        <option value="فارس الزهراني">فارس الزهراني (قلوة / الحجرة / نيرا)</option>
+        <option value="محجوب محمد">محجوب محمد (المخواة)</option>
+        <option value="سعد الزهراني">سعد الزهراني (المخواة)</option>
+      </optgroup>
+      <optgroup label="مراقبو السلامة - السراة">
+        <option value="عبدالعزيز الزهراني">عبدالعزيز الزهراني (المندق / القرى)</option>
+        <option value="عباس مصطفى">عباس مصطفى (العقيق / إيصال)</option>
+        <option value="عبدالله شكاك">عبدالله شكاك (بلجرشي / التوصيلات)</option>
+      </optgroup>
+    </select>
+
+    <span class="sub-label">المشروع / المقاول:</span>
+    <select id="projectSelect" onchange="onProjectChange()"></select>
+
+    <div class="grid-3">
+      <div>
+        <span class="sub-label">التاريخ (Date):</span>
+        <input type="date" id="vioDateInput" onchange="onDateChange()">
+      </div>
+      <div>
+        <span class="sub-label">اليوم (Day):</span>
+        <input type="text" id="vioDayInput" onchange="renderVio()">
+      </div>
+      <div>
+        <span class="sub-label">الوقت (Time):</span>
+        <input type="time" id="vioTimeInput" value="10:00" onchange="renderVio()">
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div>
+        <span class="sub-label">القطاع (Cluster):</span>
+        <input type="text" id="clusterInput" value="الجنوبي" oninput="renderVio()">
+      </div>
+      <div>
+        <span class="sub-label">وحدة الأعمال (BU):</span>
+        <input type="text" id="buInput" value="وحدة عمل الإنشاءات في الباحة" oninput="renderVio()">
+      </div>
+      <div>
+        <span class="sub-label">الإدارة الفنية المشرفة (Supervision):</span>
+        <input type="text" id="supervisionInput" value="شركة مجموعة العمرو للاستشارات الهندسية" oninput="renderVio()">
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div>
+        <span class="sub-label">المدينة (City):</span>
+        <input type="text" id="cityInput" placeholder="المدينة" oninput="renderVio()">
+      </div>
+      <div>
+        <span class="sub-label">الحي (District):</span>
+        <input type="text" id="districtInput" placeholder="الحي" oninput="renderVio()">
+      </div>
+      <div>
+        <span class="sub-label">الشارع (Street):</span>
+        <input type="text" id="streetInput" placeholder="الشارع" oninput="renderVio()">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-title">2. بنود المخالفات والجزاءات والصور (لائحة 00_BS01_GD_002.01_03 – 56 بنداً)</span>
+    <div id="violationsListUI"></div>
+    <button type="button" class="btn-add-vio" onclick="addViolationItem()">➕ إضافة مخالفة أخرى مع صورها</button>
+  </div>
+
+  <div class="card">
+    <span class="section-title">3. ضابط المخالفة ومندوب المقاول والتأييد</span>
+    <div class="grid-2">
+      <div>
+        <span class="sub-label">ضابط المخالفة (Violation Finder) - الاسم:</span>
+        <input type="text" id="finderNameInput" value="محمد حامد" oninput="renderVio()">
+        <div class="grid-2">
+          <div>
+            <span class="sub-label">الرقم الوظيفي / الهوية ID:</span>
+            <input type="text" id="finderIdInput" placeholder="ID" oninput="renderVio()">
+          </div>
+          <div>
+            <span class="sub-label">مسمى الوظيفة (Title):</span>
+            <input type="text" id="finderTitleInput" value="مراقب أمن وسلامة" oninput="renderVio()">
+          </div>
+        </div>
+        <span class="sub-label">توقيع ضابط المخالفة (Sign.):</span>
+        <div class="sig-pad-wrapper"><canvas id="sigFinder" class="sig-canvas" width="400" height="70"></canvas></div>
+        <button type="button" class="btn-small" onclick="clearSig('finder')">🗑️ مسح التوقيع</button>
+      </div>
+
+      <div>
+        <span class="sub-label">مندوب المقاول (Contractor Rep.) - الاسم:</span>
+        <input type="text" id="repNameInput" placeholder="الاسم" oninput="renderVio()">
+        <div class="grid-2">
+          <div>
+            <span class="sub-label">رقم الهوية / الإقامة ID:</span>
+            <input type="text" id="repIdInput" placeholder="ID" oninput="renderVio()">
+          </div>
+          <div>
+            <span class="sub-label">مسمى الوظيفة (Title):</span>
+            <input type="text" id="repTitleInput" placeholder="مسمى الوظيفة" oninput="renderVio()">
+          </div>
+        </div>
+        <span class="sub-label">توقيع مندوب المقاول (Sign.):</span>
+        <div class="sig-pad-wrapper"><canvas id="sigRep" class="sig-canvas" width="400" height="70"></canvas></div>
+        <button type="button" class="btn-small" onclick="clearSig('rep')">🗑️ مسح التوقيع</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:8px;padding-top:10px;border-top:1px dashed #cbd5e1;">
+      <div>
+        <span class="sub-label">التأييد على المخالفة (Violation Endorsement) - الاسم:</span>
+        <input type="text" id="endorserNameInput" value="م. سعيد جماح الغامدي" oninput="renderVio()">
+      </div>
+      <div>
+        <span class="sub-label">مسمى الوظيفة (Title):</span>
+        <input type="text" id="endorserTitleInput" value="Business Unit Safety Section Head" oninput="renderVio()">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-title">4. الحفظ والطباعة والمشاركة</span>
+    <div class="export-grid">
+      <button type="button" class="action-btn btn-cloud" onclick="saveVioToCloud(this)">☁️ حفظ محضر المخالفة في السحابة</button>
+      <button type="button" class="action-btn btn-pdf" onclick="triggerPrint()">📄 طباعة / حفظ PDF</button>
+      <a id="waBtn" href="#" target="_blank" class="action-btn btn-whatsapp">📲 إرسال واتساب</a>
+      <button type="button" class="action-btn btn-reset" onclick="resetVio()">🔄 نموذج جديد فارغ</button>
+    </div>
+  </div>
+</div>
+
+<div class="doc-preview-wrap" id="vioPreview"></div>
+<div id="toast" class="toast">تم التنفيذ بنجاح ✓</div>
+
+<script>
+  const CLOUD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjjXUcuOl3vjFlHkYCNWNivMwleGF0zXVz4tznVDMU1Vlv5AcBVnRSoDl0C--tRRXh/exec";
+  let sigs = { finder: "", rep: "" };
+  let nextVioId = 2;
+
+  const projects = [
+    { id: 0, sector: "تهامة", company: "شركة منار الوطنية للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بالمناطق المحيطة بخزان ناوان والأحسبة - منطقة الباحة", contract: "141250115", location: "الباحة - المخواة - ناوان والأحسبة", inspector: "محمد حامد" },
+    { id: 1, sector: "تهامة", company: "شركة خزام ناصر الشهراني للمقاولات", name: "مشروع تنفيذ أعمال إنشاء شبكات المياه وخزان بمركز ناوان بمحافظة المخواة", contract: "141240033", location: "الباحة - المخواة - ناوان", inspector: "محمد حامد" },
+    { id: 2, sector: "تهامة", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع يبس)", contract: "141240049", location: "الباحة - المخواة - وادي يبس", inspector: "محمد حامد" },
+    { id: 3, sector: "تهامة", company: "شركة صرح الحديثة للمقاولات", name: "تنفيذ مشروع نقل المياه إلى عدد من الأودية بمحافظتي المخواة وقلوة بمنطقة الباحة (مواقع قلوة / سقامة / الحجرة)", contract: "141240049", location: "الباحة - قلوة / الحجرة", inspector: "فارس الزهراني" },
+    { id: 4, sector: "تهامة", company: "شركة أصول البناء للتجارة والمقاولات", name: "تنفيذ شبكة الصرف الصحي بمحافظة قلوة المرحلة الأولى بمنطقة الباحة", contract: "141230172", location: "الباحة - قلوة", inspector: "فارس الزهراني" },
+    { id: 5, sector: "تهامة", company: "شركة البكري أحمد حسن آل صعب للمقاولات", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة قلوة المرحلة الثانية", contract: "141240131", location: "الباحة - قلوة", inspector: "فارس الزهراني" },
+    { id: 6, sector: "تهامة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه وخزانات بمركز نيرا بمحافظة المخواة - المرحلة الأولى", contract: "141250290", location: "الباحة - المخواة - مركز نيرا", inspector: "فارس الزهراني" },
+    { id: 7, sector: "تهامة", company: "شركة أصول البناء للتجارة والمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بالمناطق المحيطة بخزان شمال المخواة بمحافظة المخواة", contract: "141250002", location: "الباحة - المخواة", inspector: "محجوب محمد" },
+    { id: 8, sector: "تهامة", company: "شركة بلكس للمقاولات", name: "مشروع تنفيذ أعمال شبكات المياه بمناطق مختلفة بمحافظة المخواة بمنطقة الباحة", contract: "141250247", location: "الباحة - المخواة", inspector: "محجوب محمد" },
+    { id: 9, sector: "تهامة", company: "شركة إبداع الحياة للمقاولات", name: "تنفيذ شبكات الصرف الصحي في محافظة المخواة - المرحلة الثالثة", contract: "141250179", location: "الباحة - المخواة", inspector: "محجوب محمد" },
+    { id: 10, sector: "تهامة", company: "شركة كويا آند كومبني كونستركشن", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة المخواة المرحلة الثانية بمنطقة الباحة", contract: "141250324", location: "الباحة - المخواة", inspector: "سعد الزهراني" },
+    { id: 11, sector: "السراة", company: "مؤسسة وشنة للتجارة والمقاولات", name: "مشروع تنفيذ محطة معالجة مياه الصرف الصحي بمدينة المندق (المرحلة الأولى) بمنطقة الباحة", contract: "141240076", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
+    { id: 12, sector: "السراة", company: "شركة نبراس المتحدة للمقاولات العامة", name: "تنفيذ أعمال شبكات المياه بمحافظة المندق - المرحلة الأولى", contract: "141240114", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
+    { id: 13, sector: "السراة", company: "شركة القمم الأولى للمقاولات الإنشائية", name: "تنفيذ ملاحظات الاستلام الابتدائي لمشروع تنفيذ شبكة الصرف الصحي بمحافظة المندق وقراها - المرحلة الثانية", contract: "141260127", location: "الباحة - المندق", inspector: "عبدالعزيز الزهراني" },
+    { id: 14, sector: "السراة", company: "شركة ركن الفايزية للمقاولات", name: "مشروع تنفيذ ملاحظات الاستلام الابتدائي لاستكمال مناهل المياه وخزان بالمزرع وخزان بالقرى بالباحة", contract: "141260136", location: "الباحة - القرى / المزرع", inspector: "عبدالعزيز الزهراني" },
+    { id: 15, sector: "السراة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي - المرحلة الثالثة - بمحافظة العقيق", contract: "141240138", location: "الباحة - العقيق", inspector: "عباس مصطفى" },
+    { id: 16, sector: "السراة", company: "شركة صرح الحديثة للمقاولات", name: "مشروع استكمال ربط شبكات مياه الصرف الصحي في مواقع متفرقة من محافظات منطقة الباحة (مشروع إيصال)", contract: "141250177", location: "الباحة - مواقع متفرقة", inspector: "عباس مصطفى" },
+    { id: 17, sector: "السراة", company: "شركة صرح الحديثة للمقاولات", name: "مشروع تنفيذ شبكات الصرف الصحي بمحافظة العقيق بمنطقة الباحة المرحلة الثانية", contract: "141240176", location: "الباحة - العقيق", inspector: "عباس مصطفى" },
+    { id: 18, sector: "السراة", company: "شركة الكبريش للاستثمار والمقاولات", name: "تنفيذ شبكات الصرف الصحي بمحافظة بلجرشي – المرحلة الثالثة", contract: "141240203", location: "الباحة - بلجرشي", inspector: "عبدالله شكاك" },
+    { id: 19, sector: "السراة", company: "مؤسسة حسن أحمد حسن آل صعب للمقاولات", name: "مشروع استكمال ربط شبكات المياه والخطوط الناقلة وتحسينها في مواقع متفرقة من محافظات منطقة الباحة", contract: "141240199", location: "الباحة - مواقع متفرقة", inspector: "عبدالله شكاك" },
+    { id: 20, sector: "السراة", company: "شركة عزم للاستثمار", name: "مشروع تنفيذ شبكات المياه بمحافظة بلجرشي ومراكزها بمنطقة الباحة – مرحلة أولى", contract: "141250252", location: "الباحة - بلجرشي", inspector: "عبدالله شكاك" },
+    { id: 21, sector: "السراة", company: "شركة الخط الذهبي للمقاولات", name: "تنفيذ أعمال إنشاء شبكات المياه بمركز بني كبير بمحافظة بلجرشي - مرحلة أولى", contract: "141240081", location: "الباحة - بلجرشي - بني كبير", inspector: "عبدالله شكاك" }
+  ];
+
+  // البنود الـ 56 الرسمية مع الحد الأدنى والحد الأعلى والمهلة المحددة من اللائحة (00_BS01_GD_002.01_03)
+  const violationsSchedule = [
+    { no: 1, text: "عدم وجود إدارة للصحة والسلامة لدى المقاول أو عدم توفير مختصي سلامة مؤهلين بالمشروع وبالعدد المناسب حسب تعليمات وزارة الموارد البشرية والتنمية الاجتماعية", min: "5,000 ريال + إنذار خطي", max: "10,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "30 يوماً" },
+    { no: 2, text: "عدم الإبلاغ عن الحوادث أو الإصابات المهنية", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 3, text: "تشغيل العامل في الظروف المناخية الغير مناسبة أو في الأوقات والفترات المحددة والممنوع العمل بها أو العمل ليلا بدون الحصول على موافقة خطية", min: "3,000 ريال + إنذار خطي", max: "حد أقصى حسب اللائحة", period: "-" },
+    { no: 4, text: "عدم توفير حقيبة إسعافات أولية بموقع العمل", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "3 أيام" },
+    { no: 5, text: "وجود ظروف عمل غير آمنة أو سلوك غير آمن قد ينتج عنه مرض مهني أو إصابات أو وفاة", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 6, text: "استخدام معدات وأدوات عمل غير مطابقة للمواصفات الفنية القياسية السعودية (أدوات السلامة الشخصية، السقالات، السلالم، وغيرها)", min: "5,000 ريال + إنذار خطي", max: "10,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "3 أيام" },
+    { no: 7, text: "تنفيذ الأعمال المصنفة ضمن الأعمال الخطرة بدون الحصول على تصريح عمل للسلامة", min: "5,000 ريال + إنذار خطي", max: "10,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 8, text: "تشغيل عمالة غير مؤهلة أو غير مرخصة أو غير مدربة", min: "5,000 ريال + إنذار خطي", max: "حد أقصى حسب اللائحة", period: "-" },
+    { no: 9, text: "تشغيل عمالة مخالفة للأنظمة", min: "5,000 + إنذار خطي", max: "10,000 + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 10, text: "قيادة الأليات أو المعدات الثقيلة من قبل عامل غير مرخص لقيادتها", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 11, text: "استخدام معدات أو آليات غير مرخصة أو غير مفحوصة من قبل طرف ثالث تثبت صلاحيتها", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "3 أيام" },
+    { no: 12, text: "عدم تطبيق دليل التحكم المروري بالشكل الصحيح لأعمال الصيانة أو الأعمال الطارئة أو غيرها وتعريض المتواجدين بالموقع للخطر", min: "5,000 ريال + إنذار خطي", max: "10,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 13, text: "عدم توفير الحد الأدنى من متطلبات الحماية وأدوات السلامة الشخصية للعاملين والمتواجدين بالموقع بمختلف المهن / عدم التزام العاملين بارتدائها", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 14, text: "إهمال المقاول وتسببه في وقوع الحوادث أو الإصابات أو الوفاة للعمال أو المواطنين", min: "100,000 + استبعاد مدير المشروع", max: "حد أقصى حسب اللائحة", period: "-" },
+    { no: 15, text: "إعاقة أو تعطيل عمل منسوبي الصحة والسلامة والأمن الصناعي والبيئة أو الاعتراض عليه", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 16, text: "عدم وضع لوحة تحمل اسم صاحب العمل واسم الاستشاري واسم المقاول والبريد الالكتروني والفاكس رقم الجوال المخصصين لتلاقي ملحوظات الجمهور (لكل موقع)", min: "2,000 + إنذار خطي", max: "5,000 + استبعاد مدير المشروع لدى المقاول", period: "يومين عمل" },
+    { no: 17, text: "عدم الحصول على إذن الحفر لموقع العمل من الإدارة الفنية المشرفة أو عدم تثبيته بلوحة المشروع", min: "5,000 + إنذار خطي", max: "10,000 + استبعاد مدير المشروع لدى المقاول", period: "يومين عمل" },
+    { no: 18, text: "عدم توفير وتطبيق نظام تدعيم الخندق حسب المواصفات المعتمدة باللائحة", min: "100,000 + إنذار خطي", max: "100,000 + استبعاد مدير المشروع لدى المقاول", period: "يوم عمل واحد مع إيقاف العمل" },
+    { no: 19, text: "تنفيذ نظام تدعيم لجوانب الحفر لا يفي بمتطلبات الحماية اللازمة", min: "10,000 + إنذار خطي", max: "15,000 + استبعاد مدير المشروع لدى المقاول", period: "يوم عمل واحد مع إيقاف العمل" },
+    { no: 20, text: "عدم صيانة نظام تدعيم الخندق", min: "5,000 + إنذار خطي", max: "10,000 + استبعاد مدير المشروع لدى المقاول", period: "يوم عمل واحد مع إيقاف العمل" },
+    { no: 21, text: "عدم نزح المياه الجوفية من الخندق", min: "5,000 + إنذار خطي", max: "10,000 + استبعاد مدير المشروع لدى المقاول", period: "يوم عمل" },
+    { no: 22, text: "عدم تطبيق وسائل التحكم المروري بموقع العمل", min: "5,000 + إنذار خطي", max: "10,000 + استبعاد مدير المشروع لدى المقاول", period: "يوم عمل" },
+    { no: 23, text: "عدم وجود السياج الأرضي حول الحواجز الخرسانية عند وجود مسافة تباعد بين الحواجز", min: "1,000 + إنذار خطي", max: "2,000 + استبعاد مدير المشروع لدى المقاول", period: "يوم عمل" },
+    { no: 24, text: "عدم عزل منطقة العمل بالحواجز الخرسانية بالشكل صحيح أو وجود مسافات بين الحواجز الخرسانية داخل المناطق الآهلة بالسكان أو عدم ترك مسافة آمنة بين الحاجز الخرساني وحافة الحفرية بمسافة لا تقل عن نصف ارتفاع الحاجز الخرساني", min: "2,000 + إنذار خطي", max: "4,000 + استبعاد مدير المشروع لدى المقاول", period: "يوم عمل" },
+    { no: 25, text: "عدم توفير أو كفاية اللوحات التحذيرية أو الإرشادية العاكسة بالموقع", min: "2,000 + إنذار خطي", max: "4,000 + استبعاد مدير المشروع لدى المقاول", period: "يومين عمل" },
+    { no: 26, text: "عدم صيانة أو استبدال التالف من الحواجز الخرساني أو السياج الأرضي أو اللوحات التحذيرية والإرشادية العاكسة (لكل موقع)", min: "1,000 + إنذار خطي", max: "2,000 + استبعاد مدير المشروع لدى المقاول", period: "3 أيام عمل" },
+    { no: 27, text: "عدم تأمين عبارات للمركبات أو ممرات وجسور للمشاة", min: "2,000 + إنذار خطي", max: "5,000 + استبعاد مدير المشروع لدى المقاول", period: "يومين عمل" },
+    { no: 28, text: "استخدام عبارات للسيارات والمركبات أو ممرات وجسور للمشاة غير مطابقة للمواصفات", min: "1,000 + إنذار خطي", max: "2,000 + استبعاد مدير المشروع لدى المقاول", period: "يومين عمل" },
+    { no: 29, text: "عدم إنارة الحفرية ليلا حسب مواصفات اللائحة", min: "5,000 + إنذار خطي", max: "10,000 + استبعاد مدير المشروع لدى المقاول", period: "يوم عمل واحد" },
+    { no: 30, text: "عدم ردم الحفريات وإعادة الوضع إلى ما كان عليه بعد الانتهاء من العمل في الموقع", min: "5,000 + إنذار خطي", max: "10,000 + استبعاد مدير المشروع لدى المقاول", period: "3 أيام عمل" },
+    { no: 31, text: "عدم إزالة مخلفات الحفر بعد الانتهاء من العمل", min: "1,000 + إنذار خطي", max: "2,000 + استبعاد مدير المشروع لدى المقاول", period: "3 أيام عمل" },
+    { no: 32, text: "فتح غرف التفتيش الرئيسية أثناء العمل دون الرجوع للجهة المختصة", min: "5,000 + إنذار خطي", max: "10,000 + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 33, text: "ترك الحفرية مفتوحة لمدة طويلة بدون عمل وأسباب تستدعي ذلك", min: "5,000 + إنذار خطي", max: "10,000 + استبعاد مدير المشروع لدى المقاول", period: "3 أيام عمل" },
+    { no: 34, text: "استخدام مصدر كهربائي غير مرخص به بمواقع العمل", min: "1,000 + إنذار خطي", max: "2,000 + استبعاد مدير المشروع لدى المقاول", period: "يومين عمل" },
+    { no: 35, text: "عدم وجود لوحة تعريفية للمنشأة", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 36, text: "عدم فحص العمالة المعرضة لاحتمال الإصابة بأحد الأمراض المهنية المحددة بجدول الأمراض المهنية لنظام التأمينات الاجتماعية فحصا شاملا مرة بالسنة على الأقل", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 37, text: "عدم حمل العامل لبطاقة تعريفية بالموقع/ المشروع", min: "1,000 ريال + إنذار خطي", max: "2,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 38, text: "تكديس مواد أو مخلفات في ساحات وطرقات الموقع وبشكل عشوائي وبدون حاجة لذلك", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 39, text: "عدم توفير تعليمات السلامة أو اللوحات الإرشادية والتحذيرية لتوضيح المخاطر بالموقع وكيفية التعامل الآمن معها", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "3 أيام" },
+    { no: 40, text: "عدم توفير أو صيانة طفايات الحريق المناسبة بالموقع", min: "5,000 ريال + إنذار خطي", max: "15,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "3 أيام" },
+    { no: 41, text: "عدم صيانة أجهزة الإنذار المبكر ضد الحريق أو معدات مكافحة الحريق ووسائل الإخلاء", min: "5,000 ريال + إنذار خطي", max: "15,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 42, text: "فصل أنظمة الإنذار أو أنظمة الإطفاء الآلي دون تصريح مسبق", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 43, text: "عدم صيانة جهاز الكشف عن تسرب غاز الكلور أو نظام معالجة الكلور", min: "5,000 ريال + إنذار خطي", max: "15,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 44, text: "مخالفة تعليمات واشتراطات السلامة في نقل وتخزين وتعبئة المواد البترولية والكيميائية", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "-" },
+    { no: 45, text: "عدم توفير حقيبة طوارئ للتعامل مع تسرب الكلور مناسبة لحجم الحاويات سواء Kit A أو Kit B", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 46, text: "عدم صيانة أجهزة التهوية بالموقع (مرواح الطرد، أجهزة شفط الغازات بالمختبرات، وغيرها)", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 47, text: "عدم صيانة أجهزة الإنارة بالموقع (الإنارة الأمنية، الإنارة بمخارج الطوارئ، انارة موقع العمل)", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 48, text: "عدم صيانة المعدات/الآلات التشغيلية بالموقع مما قد يتسبب في وقوع الحوادث والاصابات أو تأثير بالبيئة", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 49, text: "تشغيل العامل بموقع تزيد فيه نسبة الضوضاء والضجيج عن الحد المسموح 85 ديسبل دون اتخاذ الاحتياطات اللازمة", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "3 أيام" },
+    { no: 50, text: "التخزين العشوائي في المستودعات وأماكن التخزين", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 51, text: "العشوائية في التمديدات والتركيبات الكهربائية والتي قد تسبب خطرا على المتواجدين بالموقع", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 52, text: "ترك قطع الغيار في مواقع العمل بعد أعمال الصيانة /التشغيل", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "يوم واحد" },
+    { no: 53, text: "عدم الاهتمام بنظافة موقع العمل ويشمل تسرب البتروليات والمواد الكيميائية وتراكم الغبار والاتربة وغيرها", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 54, text: "عدم وجود خطة إخلاء بالموقع أو عدم تدريب العاملين عليها أو إغلاق مخارج الطوارئ أو وجود معوقات بمسار الطوارئ", min: "5,000 ريال + إنذار خطي", max: "10,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 55, text: "عدم التخلص من النفايات والمخلفات بأشكالها المختلفة بطريقة سليمة وآمنة", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" },
+    { no: 56, text: "وجود مخالفات بيئية تتمثل في التلوث البصري، الضوضاء العالية، جودة الهواء", min: "2,000 ريال + إنذار خطي", max: "5,000 ريال + استبعاد مدير المشروع لدى المقاول", period: "5 أيام" }
+  ];
+
+  // فارغ افتراضياً؛ كل عنصر يحمل بيانات المخالفة وصورها في نفس الصندوق
+  let violationsList = [
+    { id: 1, clauseIdx: "", violationText: "", minFine: "", maxFine: "", period: "", rectified: "", finalFine: "", photos: [] }
+  ];
+
+  function esc(s) {
+    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function addViolationItem() {
+    violationsList.push({ id: nextVioId++, clauseIdx: "", violationText: "", minFine: "", maxFine: "", period: "", rectified: "", finalFine: "", photos: [] });
+    renderViolationsListUI();
+    renderVio();
+  }
+
+  function removeViolationItem(vioId) {
+    if (violationsList.length <= 1) {
+      violationsList[0] = { id: violationsList[0].id, clauseIdx: "", violationText: "", minFine: "", maxFine: "", period: "", rectified: "", finalFine: "", photos: [] };
+    } else {
+      violationsList = violationsList.filter(v => v.id !== vioId);
+    }
+    renderViolationsListUI();
+    renderVio();
+  }
+
+  function onVioClauseChange(vioId, val) {
+    const item = violationsList.find(v => v.id === vioId);
+    if (!item) return;
+    item.clauseIdx = val;
+    if (val !== "") {
+      const sch = violationsSchedule[parseInt(val, 10)];
+      if (sch) {
+        item.violationText = sch.text;
+        item.minFine = sch.min;
+        item.maxFine = sch.max;
+        item.period = sch.period;
+      }
+    }
+    renderViolationsListUI();
+    renderVio();
+  }
+
+  function onVioFieldChange(vioId, field, val) {
+    const item = violationsList.find(v => v.id === vioId);
+    if (!item) return;
+    item[field] = val;
+    renderVio();
+  }
+
+  function handleVioPhotos(vioId, files) {
+    const item = violationsList.find(v => v.id === vioId);
+    if (!item) return;
+    Array.from(files || []).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        item.photos.push(e.target.result);
+        renderViolationsListUI();
+        renderVio();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function removeVioPhoto(vioId, pIdx) {
+    const item = violationsList.find(v => v.id === vioId);
+    if (!item) return;
+    item.photos.splice(pIdx, 1);
+    renderViolationsListUI();
+    renderVio();
+  }
+
+  function renderViolationsListUI() {
+    const container = document.getElementById("violationsListUI");
+    const baseOpts = `<option value="">-- اختر رقم / بند المخالفة من اللائحة (56 بنداً) --</option>` +
+      violationsSchedule.map((s, idx) => `<option value="${idx}">البند ${s.no}: ${esc(s.text)}</option>`).join("");
+
+    container.innerHTML = violationsList.map((item, idx) => {
+      const opts = baseOpts.replace(`value="${item.clauseIdx}"`, `value="${item.clauseIdx}" selected`);
+      const thumbs = item.photos.map((src, pIdx) => `
+        <div class="photo-thumb">
+          <img src="${src}" alt="صورة">
+          <button type="button" onclick="removeVioPhoto(${item.id}, ${pIdx})">×</button>
+        </div>`).join("");
+
+      return `
+        <div class="vio-entry-box">
+          <div class="vio-entry-hdr">
+            <strong>مخالفة رقم (${idx + 1})</strong>
+            <button type="button" class="btn-del-vio" onclick="removeViolationItem(${item.id})">حذف المخالفة</button>
+          </div>
+          <span class="sub-label">اختيار البند من اللائحة:</span>
+          <select onchange="onVioClauseChange(${item.id}, this.value)">${opts}</select>
+
+          <span class="sub-label">نوع المخالفة (Violation):</span>
+          <textarea rows="2" oninput="onVioFieldChange(${item.id}, 'violationText', this.value)">${esc(item.violationText)}</textarea>
+
+          <div class="grid-3">
+            <div>
+              <span class="sub-label">الحد الأدنى (Min. Fine):</span>
+              <input type="text" value="${esc(item.minFine)}" oninput="onVioFieldChange(${item.id}, 'minFine', this.value)">
+            </div>
+            <div>
+              <span class="sub-label">الحد الأعلى (Max. Fine):</span>
+              <input type="text" value="${esc(item.maxFine)}" oninput="onVioFieldChange(${item.id}, 'maxFine', this.value)">
+            </div>
+            <div>
+              <span class="sub-label">مدة المهلة (Time limited):</span>
+              <input type="text" value="${esc(item.period)}" oninput="onVioFieldChange(${item.id}, 'period', this.value)">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <span class="sub-label">هل تم معالجة المخالفة؟ (Rectify):</span>
+              <input type="text" value="${esc(item.rectified)}" placeholder="نعم / لا / جارٍ المعالجة" oninput="onVioFieldChange(${item.id}, 'rectified', this.value)">
+            </div>
+            <div>
+              <span class="sub-label">القيمة النهائية للمخالفة (Final Fine):</span>
+              <input type="text" value="${esc(item.finalFine)}" placeholder="القيمة النهائية" oninput="onVioFieldChange(${item.id}, 'finalFine', this.value)">
+            </div>
+          </div>
+
+          <span class="sub-label">صور هذه المخالفة (تُدرج أسفل نص المخالفة في نفس الصندوق):</span>
+          <div class="media-actions">
+            <label class="btn-media cam">
+              📸 كاميرا المخالفة
+              <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleVioPhotos(${item.id}, this.files); this.value='';">
+            </label>
+            <label class="btn-media">
+              🖼️ ملف / جهاز
+              <input type="file" accept="image/*" multiple style="display:none;" onchange="handleVioPhotos(${item.id}, this.files); this.value='';">
+            </label>
+          </div>
+          <div class="photo-grid">${thumbs}</div>
+        </div>`;
+    }).join("");
+  }
+
+  function filterProjects() {
+    const f = document.getElementById("inspectorFilter").value;
+    const sel = document.getElementById("projectSelect");
+    sel.innerHTML = "";
+    let list = projects;
+    if (f === "eng_عثمان عبدالمنعم") list = projects.filter(p => p.sector === "تهامة");
+    else if (f === "eng_سراقة بانقا") list = projects.filter(p => p.sector === "السراة");
+    else if (f !== "all") list = projects.filter(p => p.inspector === f);
+
+    list.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = String(p.id);
+      opt.text = `${p.company} (${p.contract}) - ${p.location}`;
+      sel.appendChild(opt);
+    });
+    if (f && !f.startsWith("eng_") && f !== "all") {
+      document.getElementById("finderNameInput").value = f;
+    }
+    onProjectChange();
+  }
+
+  function getSelectedProject() {
+    const val = parseInt(document.getElementById("projectSelect").value || "0", 10);
+    return projects.find(p => p.id === val) || projects[0];
+  }
+
+  function onProjectChange() {
+    const p = getSelectedProject();
+    document.getElementById("clusterInput").value = p.sector === "تهامة" ? "الجنوبي (تهامة)" : "الجنوبي (السراة)";
+    renderVio();
+  }
+
+  function onDateChange() {
+    const dVal = document.getElementById("vioDateInput").value;
+    if (dVal) {
+      const days = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+      const dt = new Date(dVal + "T00:00:00");
+      if (!isNaN(dt.getTime())) {
+        document.getElementById("vioDayInput").value = days[dt.getDay()];
+      }
+    }
+    renderVio();
+  }
+
+  function setupSig(canvasId, key) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = "#0f172a";
+    const pos = e => {
+      const r = canvas.getBoundingClientRect();
+      const t = e.touches && e.touches[0];
+      return { x: ((t ? t.clientX : e.clientX) - r.left) * (canvas.width / r.width), y: ((t ? t.clientY : e.clientY) - r.top) * (canvas.height / r.height) };
+    };
+    canvas.addEventListener("mousedown", e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener("mousemove", e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderVio(); });
+    window.addEventListener("mouseup", () => { drawing = false; });
+    canvas.addEventListener("touchstart", e => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+    canvas.addEventListener("touchmove", e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigs[key] = canvas.toDataURL(); renderVio(); }, { passive: false });
+    canvas.addEventListener("touchend", () => { drawing = false; });
+  }
+
+  function clearSig(key) {
+    const c = document.getElementById(key === "finder" ? "sigFinder" : "sigRep");
+    c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    sigs[key] = "";
+    renderVio();
+  }
+
+  function sigImg(key) {
+    return sigs[key] ? `<img src="${sigs[key]}" style="max-height:22px;max-width:85px;display:block;margin:0 auto;">` : "";
+  }
+
+  function renderVio() {
+    const p = getSelectedProject();
+    const dStr = document.getElementById("vioDateInput").value;
+    const dayStr = document.getElementById("vioDayInput").value.trim();
+    const tStr = document.getElementById("vioTimeInput").value;
+    const cluster = document.getElementById("clusterInput").value.trim();
+    const bu = document.getElementById("buInput").value.trim();
+    const sup = document.getElementById("supervisionInput").value.trim();
+    const city = document.getElementById("cityInput").value.trim();
+    const district = document.getElementById("districtInput").value.trim();
+    const street = document.getElementById("streetInput").value.trim();
+
+    const finderName = document.getElementById("finderNameInput").value.trim();
+    const finderId = document.getElementById("finderIdInput").value.trim();
+    const finderTitle = document.getElementById("finderTitleInput").value.trim();
+
+    const repName = document.getElementById("repNameInput").value.trim();
+    const repId = document.getElementById("repIdInput").value.trim();
+    const repTitle = document.getElementById("repTitleInput").value.trim();
+
+    const endorserName = document.getElementById("endorserNameInput").value.trim();
+    const endorserTitle = document.getElementById("endorserTitleInput").value.trim();
+
+    const vioRowsHtml = violationsList.map(item => {
+      const sch = item.clauseIdx !== "" ? violationsSchedule[parseInt(item.clauseIdx, 10)] : null;
+      const clauseNum = sch ? sch.no : "";
+      const vText = item.violationText || (sch ? sch.text : "");
+      const minVal = item.minFine || (sch ? sch.min : "");
+      const maxVal = item.maxFine || (sch ? sch.max : "");
+      const perVal = item.period || (sch ? sch.period : "");
+      const imgsHtml = item.photos.length
+        ? `<div class="inline-vio-photos">${item.photos.map(src => `<img src="${src}" alt="صورة مخالفة">`).join("")}</div>`
+        : "";
+
+      return `
+        <tr>
+          <td class="vio-val" style="width:6%;font-weight:bold;">${esc(clauseNum)}</td>
+          <td class="vio-desc-box" style="width:34%;">
+            <div>${esc(vText)}</div>
+            ${imgsHtml}
+          </td>
+          <td class="vio-val" style="width:15%;">${esc(minVal)}</td>
+          <td class="vio-val" style="width:16%;">${esc(maxVal)}</td>
+          <td class="vio-val" style="width:10%;">${esc(perVal)}</td>
+          <td class="vio-val" style="width:9%;">${esc(item.rectified)}</td>
+          <td class="vio-val" style="width:10%;">${esc(item.finalFine)}</td>
+        </tr>`;
+    }).join("");
+
+    document.getElementById("vioPreview").innerHTML = `
+      <div class="vio-page">
+        <div class="vio-top-bar">
+          <img src="المياه.png" alt="شعار شركة المياه الوطنية" style="max-height:42px;width:auto;object-fit:contain;">
+          <div class="vio-title-box">
+            <h2>نموذج ضبط وإثبات مخالفة – HSSE Contractors Violation Form</h2>
+            <span>00_BS01_FM_026.01_03 | لائحة المخالفات والجزاءات 00_BS01_GD_002.01_03</span>
+          </div>
+        </div>
+
+        <table class="vio-table">
+          <tr>
+            <td class="vio-lbl" style="width:14%;">اليوم Day</td>
+            <td class="vio-val" style="width:19%;">${esc(dayStr)}</td>
+            <td class="vio-lbl" style="width:14%;">التاريخ Date</td>
+            <td class="vio-val" style="width:19%;direction:ltr;">${esc(dStr)}</td>
+            <td class="vio-lbl" style="width:14%;">الوقت Time</td>
+            <td class="vio-val" style="width:20%;direction:ltr;">${esc(tStr)}</td>
+          </tr>
+          <tr>
+            <td class="vio-lbl">القطاع Cluster</td>
+            <td class="vio-val">${esc(cluster)}</td>
+            <td class="vio-lbl">وحدة الأعمال BU</td>
+            <td class="vio-val" colspan="3">${esc(bu)}</td>
+          </tr>
+          <tr>
+            <td class="vio-lbl">المدينة City</td>
+            <td class="vio-val">${esc(city)}</td>
+            <td class="vio-lbl">الحي District</td>
+            <td class="vio-val">${esc(district)}</td>
+            <td class="vio-lbl">الشارع Street</td>
+            <td class="vio-val">${esc(street)}</td>
+          </tr>
+          <tr>
+            <td class="vio-lbl">اسم المشروع</td>
+            <td class="vio-val" colspan="3"><strong>${esc(p.name)}</strong></td>
+            <td class="vio-lbl">رقم العقد</td>
+            <td class="vio-val" style="direction:ltr;">${esc(p.contract)}</td>
+          </tr>
+          <tr>
+            <td class="vio-lbl">المقاول Contractor</td>
+            <td class="vio-val" colspan="2">${esc(p.company)}</td>
+            <td class="vio-lbl">الإدارة الفنية المشرفة</td>
+            <td class="vio-val" colspan="2">${esc(sup)}</td>
+          </tr>
+        </table>
+
+        <table class="vio-table">
+          <thead>
+            <tr>
+              <th class="vio-lbl">رقم البند #</th>
+              <th class="vio-lbl">نوع المخالفة والصور المرفقة Violation</th>
+              <th class="vio-lbl">الحد الأدنى Min. Fine</th>
+              <th class="vio-lbl">الحد الأعلى Max. Fine</th>
+              <th class="vio-lbl">مدة المهلة Time limited</th>
+              <th class="vio-lbl">المعالجة Rectify</th>
+              <th class="vio-lbl">القيمة النهائية Final Fine</th>
+            </tr>
+          </thead>
+          <tbody>${vioRowsHtml}</tbody>
+        </table>
+
+        <table class="vio-table">
+          <tr>
+            <th class="vio-lbl" colspan="3">ضابط المخالفة Violation Finder</th>
+            <th class="vio-lbl" colspan="3">مندوب المقاول Contractor Representative</th>
+          </tr>
+          <tr>
+            <td class="vio-lbl" style="width:14%;">الاسم Name</td>
+            <td class="vio-val" colspan="2" style="width:36%;">${esc(finderName)}</td>
+            <td class="vio-lbl" style="width:14%;">الاسم Name</td>
+            <td class="vio-val" colspan="2" style="width:36%;">${esc(repName)}</td>
+          </tr>
+          <tr>
+            <td class="vio-lbl">الرقم الوظيفي ID</td>
+            <td class="vio-val" colspan="2">${esc(finderId)}</td>
+            <td class="vio-lbl">الهوية / الإقامة ID</td>
+            <td class="vio-val" colspan="2">${esc(repId)}</td>
+          </tr>
+          <tr>
+            <td class="vio-lbl">المسمى Title</td>
+            <td class="vio-val" colspan="2">${esc(finderTitle)}</td>
+            <td class="vio-lbl">المسمى Title</td>
+            <td class="vio-val" colspan="2">${esc(repTitle)}</td>
+          </tr>
+          <tr>
+            <td class="vio-lbl">التوقيع Sign.</td>
+            <td class="vio-val">${sigImg("finder")}</td>
+            <td class="vio-val" style="direction:ltr;">${esc(dStr)}</td>
+            <td class="vio-lbl">التوقيع Sign.</td>
+            <td class="vio-val">${sigImg("rep")}</td>
+            <td class="vio-val" style="direction:ltr;">${esc(dStr)}</td>
+          </tr>
+        </table>
+
+        <table class="vio-table">
+          <tr>
+            <th class="vio-lbl" colspan="4">التأييد على المخالفة Violation Endorsement</th>
+          </tr>
+          <tr>
+            <td class="vio-lbl" style="width:20%;">الاسم Name</td>
+            <td class="vio-val" style="width:30%;">${esc(endorserName)}</td>
+            <td class="vio-lbl" style="width:20%;">مسمى الوظيفة Title</td>
+            <td class="vio-val" style="width:30%;">${esc(endorserTitle)}</td>
+          </tr>
+          <tr>
+            <td class="vio-lbl">التوقيع Sign.</td>
+            <td class="vio-val"></td>
+            <td class="vio-lbl">التاريخ Date</td>
+            <td class="vio-val" style="direction:ltr;">${esc(dStr)}</td>
+          </tr>
+        </table>
+
+        <div class="vio-footer">
+          <span>00_BS01_FM_026.01_03 HSSE Contractors Violation Form for Fine Report</span>
+          <span>00_BS01_GD_002.01_03</span>
+        </div>
+      </div>`;
+
+    const summaryLines = violationsList.map((item, i) => {
+      const sch = item.clauseIdx !== "" ? violationsSchedule[parseInt(item.clauseIdx, 10)] : null;
+      return `${i + 1}) بند ${sch ? sch.no : "-"}: ${item.violationText || (sch ? sch.text : "-")}`;
+    });
+    const waMsg = encodeURIComponent(
+      `HSSE Violation Form (00_BS01_FM_026.01_03)\nProject: ${p.name}\nContractor: ${p.company}\nContract: ${p.contract}\nDate: ${dStr} ${tStr}\nViolations:\n${summaryLines.join("\n")}`
+    );
+    document.getElementById("waBtn").href = `https://wa.me/?text=${waMsg}`;
+  }
+
+  function triggerPrint() {
+    renderVio();
+    setTimeout(() => { try { window.print(); } catch (e) {} }, 80);
+  }
+
+  async function saveVioToCloud(btnEl) {
+    renderVio();
+    const originalText = btnEl ? btnEl.textContent : "";
+    const p = getSelectedProject();
+    const finderName = document.getElementById("finderNameInput").value.trim();
+    const allPhotos = violationsList.flatMap(v => v.photos);
+    const lines = violationsList.map((v, i) => {
+      const sch = v.clauseIdx !== "" ? violationsSchedule[parseInt(v.clauseIdx, 10)] : null;
+      return `${i + 1}) بند ${sch ? sch.no : "-"} | ${v.violationText || (sch ? sch.text : "-")} | المهلة: ${v.period || (sch ? sch.period : "-")}`;
+    });
+
+    const payload = {
+      reportType: "Violations",
+      inspector: finderName || "مراقب سلامة",
+      project: p.name,
+      contractor: p.company,
+      location: `${document.getElementById("cityInput").value.trim()} - ${document.getElementById("districtInput").value.trim()}`,
+      visitDate: document.getElementById("vioDateInput").value,
+      summary: `00_BS01_FM_026.01_03 Violation Form\nContract: ${p.contract}\n${lines.join("\n")}`,
+      photos: allPhotos
+    };
+
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ جاري الحفظ في السحابة..."; }
+    try {
+      await fetch(CLOUD_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      showToast("تم حفظ محضر المخالفة في السحابة بنجاح ✓");
+    } catch (err) {
+      showToast("تعذر الحفظ في السحابة: " + err.message);
+    } finally {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = originalText || "☁️ حفظ محضر المخالفة في السحابة"; }
+    }
+  }
+
+  function resetVio() {
+    violationsList = [
+      { id: nextVioId++, clauseIdx: "", violationText: "", minFine: "", maxFine: "", period: "", rectified: "", finalFine: "", photos: [] }
+    ];
+    document.getElementById("cityInput").value = "";
+    document.getElementById("districtInput").value = "";
+    document.getElementById("streetInput").value = "";
+    document.getElementById("finderIdInput").value = "";
+    document.getElementById("repNameInput").value = "";
+    document.getElementById("repIdInput").value = "";
+    document.getElementById("repTitleInput").value = "";
+    clearSig("finder");
+    clearSig("rep");
+    renderViolationsListUI();
+    renderVio();
+    showToast("تم تفريغ النموذج ✓");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  const today = new Date();
+  document.getElementById("vioDateInput").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  onDateChange();
+  renderViolationsListUI();
+  setupSig("sigFinder", "finder");
+  setupSig("sigRep", "rep");
+  filterProjects();
+</script>
+</body>
+</html>
