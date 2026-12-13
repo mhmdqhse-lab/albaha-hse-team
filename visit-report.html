@@ -178,7 +178,7 @@
     <button type="button" id="btnDayMode" class="mode-btn active-day" onclick="setVisitMode('day')">
       <span class="m-icon">☀️</span>
       <span class="m-title">زيارة ميدانية نهارية</span>
-      <span class="m-sub">لائحة المخالفات العامة (56 بنداً)</span>
+      <span class="m-sub">الملاحظات الإيجابية + لائحة المخالفات (56 بنداً)</span>
     </button>
     <button type="button" id="btnNightMode" class="mode-btn" onclick="setVisitMode('night')">
       <span class="m-icon">🌙</span>
@@ -255,25 +255,40 @@
 </div>
 
 <div class="card">
-  <label class="section-title" id="notesSectionTitle">3. لائحة الملاحظات والمخالفات المرصودة (اختر ما ينطبق)</label>
+  <label class="section-title" id="positiveSectionTitle">3. الملاحظات الإيجابية (اختر ما ينطبق) ✅</label>
   <div class="search-box">
     <span class="search-icon">🔍</span>
-    <input type="text" id="searchNotes" placeholder="ابحث برقم البند أو كلمة (إضاءة، حارس، فلاشرات، أسهم، LED...)" oninput="filterNotes()">
+    <input type="text" id="searchPositiveNotes" placeholder="ابحث في الإيجابيات (كاميرات، TUV، بطاقة، راية، طفايات...)" oninput="filterPositiveNotes()">
   </div>
 
   <div class="filter-info">
-    <span id="notesTotalInfo">إجمالي البنود: 56 بنداً من اللائحة</span>
-    <span>المحدد: <span id="selectedCount" class="badge-count">0</span></span>
+    <span id="positiveTotalInfo">إجمالي البنود الإيجابية: 16 بنداً</span>
+    <span>المحدد: <span id="positiveSelectedCount" class="badge-count" style="background:#16a34a;">0</span></span>
   </div>
 
-  <div class="notes-list" id="notesContainer"></div>
+  <div class="notes-list" id="positiveNotesContainer"></div>
+</div>
+
+<div class="card">
+  <label class="section-title" id="negativeSectionTitle">4. الملاحظات والمخالفات المرصودة (اختر ما ينطبق) 🔴</label>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchNegativeNotes" placeholder="ابحث برقم البند أو كلمة (تصريح، حفر، خوذة، سياج...)" oninput="filterNegativeNotes()">
+  </div>
+
+  <div class="filter-info">
+    <span id="negativeTotalInfo">إجمالي بنود اللائحة: 56 بنداً</span>
+    <span>المحدد: <span id="negativeSelectedCount" class="badge-count" style="background:#dc2626;">0</span></span>
+  </div>
+
+  <div class="notes-list" id="negativeNotesContainer"></div>
 
   <label class="section-title" style="margin-top:14px;">ملاحظات إضافية (كتابة أو إملاء صوتي)</label>
   <textarea id="extraNotes" rows="3" placeholder="اكتب كل ملاحظة إضافية في سطر جديد..." oninput="generatePreview()"></textarea>
 </div>
 
 <div class="card">
-  <label class="section-title">4. معاينة التقرير النهائي</label>
+  <label class="section-title">5. معاينة التقرير النهائي</label>
   <div class="preview-box" id="reportOutput"></div>
 
   <div class="btn-group" style="margin-top:14px;">
@@ -316,7 +331,24 @@
   ];
 
   const dayNotes = [
-    { code: "بند 1", text: "عدم وجود إدارة للصحة والسلامة لدى المقاول أو عدم توفير مختصي سلامة مؤهلين بالمشروع وبالعدد المناسب حسب تعليمات وزارة الموارد البشرية والتنمية الاجتماعية", fine: "5,000 - 10,000 ريال | مهلة: 30 يوماً" },
+    { type: "positive", group: "أولاً: نقاط الالتزام والملاحظات الإيجابية المرصودة نهاراً (✅)", code: "التحكم المروري", text: "تطبيق وسائل التحكم المروري وتوفير اللوحات التحذيرية والإرشادية العاكسة بالموقع", fine: "دليل اشتراطات السلامة (بند 2.5.3)" },
+    { type: "positive", code: "حامل الراية", text: "وجود حامل راية (رجل إشارة) مدرب ومجهز بسترة عاكسة لتنظيم المرور", fine: "دليل التحكم المروري (بند 2.5.3.1)" },
+    { type: "positive", code: "عزل منطقة العمل", text: "عزل منطقة العمل بحواجز خرسانية متلاصقة بدون فراغات وعليها شعار الشركة", fine: "اشتراطات العزل (بند 2.5.2.4)" },
+    { type: "positive", code: "شبك الحماية", text: "تركيب شبك الحماية على الحواجز الخرسانية لتأمين منطقة العمل", fine: "اشتراطات العزل والحماية (بند 2.5.2.4)" },
+    { type: "positive", code: "لوحة السلامة والتصريح", text: "وجود لوحة السلامة وتثبيت تصريح العمل (PTW) ساري المفعول بالموقع", fine: "برنامج تصاريح العمل (بند 2.4.3)" },
+    { type: "positive", code: "مهمات الحماية (PPE)", text: "التزام جميع العاملين بارتداء مهمات الحماية الشخصية (PPE) المعتمدة", fine: "أدوات السلامة الشخصية (بند 2.4.14)" },
+    { type: "positive", code: "الزي الموحد", text: "التزام جميع العاملين بالموقع بارتداء الزي الموحد (بدلة العمل)", fine: "أدوات السلامة الشخصية (بند 2.4.14)" },
+    { type: "positive", code: "البطاقات التعريفية", text: "ارتداء جميع العاملين للبطاقات التعريفية المعتمدة بالموقع", fine: "تعريف العاملين (لائحة بند 37)" },
+    { type: "positive", code: "فريق السلامة", text: "تواجد فريق السلامة بالموقع لمتابعة تنفيذ اشتراطات السلامة", fine: "متطلبات إدارة المقاولين بالسلامة" },
+    { type: "positive", code: "طفايات الحريق", text: "توفر طفايات الحريق بالموقع وبحالة جيدة ومفحوصة دورياً", fine: "برنامج الحماية من الحريق (بند 2.4.10)" },
+    { type: "positive", code: "الإسعافات الأولية", text: "توفر حقيبة ومستلزمات الإسعافات الأولية بموقع العمل وبجاهزية تامة", fine: "متطلبات الإسعافات الأولية بالموقع" },
+    { type: "positive", code: "كاميرات المعدات", text: "توفر كاميرات خلفية وإنذار رجوع بالمعدات والآليات العاملة بالموقع", fine: "اشتراطات المعدات والآليات (بند 2.2)" },
+    { type: "positive", code: "فحص TUV للمعدات", text: "توفر شهادة فحص طرف ثالث (TUV) سارية للمعدات بالموقع", fine: "صلاحية المعدات (لائحة بند 11)" },
+    { type: "positive", code: "فحص TUV للمشغلين", text: "توفر شهادة فحص طرف ثالث (TUV) سارية للسائقين والمشغلين بالموقع", fine: "تأهيل مشغلي المعدات (لائحة بند 11)" },
+    { type: "positive", code: "تدعيم الحفريات", text: "تدعيم جوانب الحفر وإبعاد ناتج الحفر وتوفير سلالم وصول آمنة", fine: "اشتراطات الحفر والخنادق (بند 2.5.2.4)" },
+    { type: "positive", code: "التوعية والنظافة (TBT)", text: "عقد اجتماع التوعية (TBT) قبل العمل والحفاظ على نظافة وترتيب الموقع", fine: "برامج التوعية والترتيب (بند 2.4.7 و 2.5.13)" },
+
+    { group: "ثانياً: لائحة الملاحظات والمخالفات المرصودة (اختر ما ينطبق) 🔴", code: "بند 1", text: "عدم وجود إدارة للصحة والسلامة لدى المقاول أو عدم توفير مختصي سلامة مؤهلين بالمشروع وبالعدد المناسب حسب تعليمات وزارة الموارد البشرية والتنمية الاجتماعية", fine: "5,000 - 10,000 ريال | مهلة: 30 يوماً" },
     { code: "بند 2", text: "عدم الإبلاغ عن الحوادث أو الإصابات المهنية", fine: "2,000 - 5,000 ريال | فوري" },
     { code: "بند 3", text: "تشغيل العامل في الظروف المناخية الغير مناسبة أو في الأوقات والفترات المحددة والممنوع العمل بها أو العمل ليلاً بدون الحصول على موافقة خطية", fine: "3,000 ريال (تتعدد بالعمال) | فوري" },
     { code: "بند 4", text: "عدم توفير حقيبة إسعافات أولية بموقع العمل", fine: "2,000 - 5,000 ريال | مهلة: 3 أيام" },
@@ -412,8 +444,14 @@
     const btnNight = document.getElementById('btnNightMode');
     const headerTitle = document.getElementById('mainHeaderTitle');
     const purposeInput = document.getElementById('visitPurpose');
-    const notesTitle = document.getElementById('notesSectionTitle');
-    const notesInfo = document.getElementById('notesTotalInfo');
+    const posTitle = document.getElementById('positiveSectionTitle');
+    const negTitle = document.getElementById('negativeSectionTitle');
+    const posInfo = document.getElementById('positiveTotalInfo');
+    const negInfo = document.getElementById('negativeTotalInfo');
+
+    const activeList = mode === 'night' ? nightNotes : dayNotes;
+    const posCount = activeList.filter(n => n.type === 'positive').length;
+    const negCount = activeList.length - posCount;
 
     if (mode === 'night') {
       document.body.classList.add('night-mode');
@@ -421,36 +459,36 @@
       btnNight.classList.add('active-night');
       headerTitle.innerText = "تقرير زيارة ميدانية ليلية - HSE";
       purposeInput.value = "متابعة اشتراطات السلامة والإنارة الليلية والتحكم المروري في الموقع";
-      notesTitle.innerText = "3. حالة الإنارة الليلية والملاحظات حسب الدليل (اختر ما ينطبق)";
-      notesInfo.innerText = `إجمالي خيارات الفحص الليلي: ${nightNotes.length} خياراً`;
+      posTitle.innerText = "3. الملاحظات الإيجابية والتجهيزات الليلية (اختر ما ينطبق) ✅";
+      negTitle.innerText = "4. الملاحظات والمخالفات المرصودة ليلاً (اختر ما ينطبق) 🔴";
+      posInfo.innerText = `إجمالي البنود الإيجابية: ${posCount} بنداً`;
+      negInfo.innerText = `إجمالي المخالفات الليلية: ${negCount} بنداً`;
     } else {
       document.body.classList.remove('night-mode');
       btnNight.classList.remove('active-night');
       btnDay.classList.add('active-day');
       headerTitle.innerText = "تقرير زيارة ميدانية نهارية - HSE";
       purposeInput.value = "متابعة إجراءات السلامة في الموقع";
-      notesTitle.innerText = "3. لائحة الملاحظات والمخالفات المرصودة (اختر ما ينطبق)";
-      notesInfo.innerText = `إجمالي البنود: ${dayNotes.length} بنداً من اللائحة`;
+      posTitle.innerText = "3. الملاحظات الإيجابية (اختر ما ينطبق) ✅";
+      negTitle.innerText = "4. الملاحظات والمخالفات المرصودة (اختر ما ينطبق) 🔴";
+      posInfo.innerText = `إجمالي البنود الإيجابية: ${posCount} بنداً`;
+      negInfo.innerText = `إجمالي بنود اللائحة: ${negCount} بنداً`;
     }
 
-    document.getElementById('searchNotes').value = '';
+    document.getElementById('searchPositiveNotes').value = '';
+    document.getElementById('searchNegativeNotes').value = '';
     renderNotesList();
     generatePreview();
   }
 
   function renderNotesList() {
-    const container = document.getElementById('notesContainer');
-    container.innerHTML = '';
+    const posContainer = document.getElementById('positiveNotesContainer');
+    const negContainer = document.getElementById('negativeNotesContainer');
+    posContainer.innerHTML = '';
+    negContainer.innerHTML = '';
     const activeList = currentMode === 'night' ? nightNotes : dayNotes;
 
     activeList.forEach((item, idx) => {
-      if (item.group) {
-        const grp = document.createElement('div');
-        grp.className = `group-divider ${item.type === 'positive' ? 'group-positive' : 'group-negative'}`;
-        grp.innerText = item.group;
-        container.appendChild(grp);
-      }
-
       const div = document.createElement('div');
       const extraClass = item.type === 'positive' ? 'pos-item' : (item.type === 'negative' ? 'neg-item' : '');
       div.className = `note-item ${extraClass}`;
@@ -466,9 +504,16 @@
           toggleNote(cb);
         }
       };
-      container.appendChild(div);
+
+      if (item.type === 'positive') {
+        posContainer.appendChild(div);
+      } else {
+        negContainer.appendChild(div);
+      }
     });
-    document.getElementById('selectedCount').innerText = '0';
+
+    document.getElementById('positiveSelectedCount').innerText = '0';
+    document.getElementById('negativeSelectedCount').innerText = '0';
   }
 
   function init() {
@@ -526,19 +571,28 @@
     updateProjectDetails();
   }
 
-  function filterNotes() {
-    const query = normalizeArabic(document.getElementById('searchNotes').value);
+  function filterContainerNotes(inputId, containerId) {
+    const query = normalizeArabic(document.getElementById(inputId).value);
     const terms = query.split(/\s+/).filter(Boolean);
-    document.querySelectorAll('.note-item').forEach(item => {
+    document.querySelectorAll(`#${containerId} .note-item`).forEach(item => {
       const target = item.getAttribute('data-search') || "";
       const isMatch = terms.every(term => target.includes(term));
       item.style.display = isMatch ? 'flex' : 'none';
     });
   }
 
+  function filterPositiveNotes() {
+    filterContainerNotes('searchPositiveNotes', 'positiveNotesContainer');
+  }
+
+  function filterNegativeNotes() {
+    filterContainerNotes('searchNegativeNotes', 'negativeNotesContainer');
+  }
+
   function toggleNote(cb) {
     cb.parentElement.classList.toggle('checked', cb.checked);
-    document.getElementById('selectedCount').innerText = document.querySelectorAll('#notesContainer input[type="checkbox"]:checked').length;
+    document.getElementById('positiveSelectedCount').innerText = document.querySelectorAll('#positiveNotesContainer input[type="checkbox"]:checked').length;
+    document.getElementById('negativeSelectedCount').innerText = document.querySelectorAll('#negativeNotesContainer input[type="checkbox"]:checked').length;
     generatePreview();
   }
 
@@ -669,14 +723,17 @@
   }
 
   function resetForm() {
-    document.querySelectorAll('#notesContainer input[type="checkbox"]').forEach(cb => {
+    document.querySelectorAll('#positiveNotesContainer input[type="checkbox"], #negativeNotesContainer input[type="checkbox"]').forEach(cb => {
       cb.checked = false;
       cb.parentElement.classList.remove('checked');
     });
     document.getElementById('extraNotes').value = '';
-    document.getElementById('searchNotes').value = '';
-    filterNotes();
-    document.getElementById('selectedCount').innerText = '0';
+    document.getElementById('searchPositiveNotes').value = '';
+    document.getElementById('searchNegativeNotes').value = '';
+    filterPositiveNotes();
+    filterNegativeNotes();
+    document.getElementById('positiveSelectedCount').innerText = '0';
+    document.getElementById('negativeSelectedCount').innerText = '0';
     generatePreview();
     showToast("تم تصفير الملاحظات");
   }
