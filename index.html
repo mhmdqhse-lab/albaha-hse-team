@@ -3,165 +3,702 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بوابة HSE الباحة">
 <title>بوابة السلامة والصحة المهنية - وحدة أعمال الباحة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
+    --navy-deep: #0b1f33;
+    --navy-mid: #12314d;
+    --nwc-blue: #0077b6;
+    --nwc-cyan: #0096c7;
     --alamr-deep: #0f3d24;
     --alamr-primary: #1a633b;
-    --alamr-accent: #278551;
-    --alamr-gold: #b68d40;
-    --nwc-blue: #0077b6;
-    --bg: #f6f8f7;
-    --card: #ffffff;
-    --text: #111827;
-    --muted: #4b5563;
-    --border: #dce5df;
+    --safety-amber: #f59e0b;
+    --safety-gold: #b68d40;
+    --bg-base: #edf2f7;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-soft: #cbd5e1;
   }
-  * { box-sizing: border-box; font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif; }
-  body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); padding-bottom: 50px; }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text-main);
+    background-color: var(--bg-base);
+    /* خلفية شبكية هندسية لمشاريع البنية التحتية والمياه */
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(0, 119, 182, 0.10) 0%, transparent 40%),
+      radial-gradient(circle at 88% 85%, rgba(26, 99, 59, 0.10) 0%, transparent 42%),
+      linear-gradient(to right, rgba(15, 31, 51, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 31, 51, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    padding: 16px 14px 56px;
+  }
+
+  .page-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* الشريط التحذيري الهندسي أعلى الصفحة */
+  .hazard-strip {
+    height: 6px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #f59e0b,
+      #f59e0b 12px,
+      #0f172a 12px,
+      #0f172a 24px
+    );
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  }
+
+  /* الترويسة الرئيسية */
   .hero {
-    background: linear-gradient(135deg, var(--alamr-deep), var(--alamr-primary));
-    color: #fff; padding: 22px 18px; border-radius: 16px; margin-bottom: 14px;
-    text-align: center; box-shadow: 0 6px 18px rgba(15, 61, 36, 0.18);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #091e32 0%, #0f3d24 52%, #005f8d 100%);
+    color: #fff;
+    padding: 26px 22px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 30px rgba(9, 30, 50, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.14);
   }
-  .hero h1 { margin: 0 0 6px; font-size: 22px; font-family: 'Cairo', sans-serif; font-weight: 800; }
-  .hero p { margin: 0; font-size: 14px; opacity: 0.94; }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 26px 26px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .hero-emblem {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(245, 158, 11, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #fde68a;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+  }
+
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 13.5px;
+    color: rgba(241, 245, 249, 0.92);
+    line-height: 1.5;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 7px 13px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f8fafc;
+    backdrop-filter: blur(6px);
+  }
+
+  .pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+  }
+
+  /* البطاقات العامة */
   .card {
-    background: var(--card); border-radius: 14px; padding: 16px;
-    margin-bottom: 14px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    backdrop-filter: blur(8px);
   }
+
+  .login-card {
+    max-width: 490px;
+    margin: 26px auto;
+    padding: 26px 22px;
+    border-top: 4px solid var(--safety-amber);
+  }
+
+  .login-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+
+  .login-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0f3d24, #1a633b);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
   .section-title {
-    font-size: 17px; font-weight: 800; font-family: 'Cairo', sans-serif;
-    color: var(--alamr-deep); margin: 0 0 12px; padding-bottom: 6px;
-    border-bottom: 1.5px solid #e6efe9;
+    font-size: 17.5px;
+    font-weight: 800;
+    font-family: 'Cairo', sans-serif;
+    color: var(--navy-deep);
+    margin: 0;
   }
-  label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: #1f2937; }
+
+  .section-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin: 2px 0 0;
+  }
+
+  .portal-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+
+  label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1e293b;
+  }
+
   select, input[type="password"], input[type="text"] {
-    width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1;
-    border-radius: 10px; font-size: 15px; background: #fff; color: var(--text); margin-bottom: 10px;
+    width: 100%;
+    padding: 12px 13px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 11px;
+    font-size: 14.5px;
+    background: #f8fafc;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
   }
+
+  select:focus, input[type="password"]:focus, input[type="text"]:focus {
+    border-color: var(--nwc-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.14);
+  }
+
+  .pin-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .pin-wrap input {
+    margin-bottom: 0;
+    padding-left: 44px;
+  }
+
+  .toggle-pin {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #64748b;
+    padding: 4px;
+  }
+
   .btn-primary {
-    width: 100%; padding: 12px 16px; border: none; border-radius: 10px;
-    background: var(--alamr-primary); color: #fff; font-size: 15.5px; font-weight: 700; cursor: pointer;
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0f3d24, #1a633b);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(15, 61, 36, 0.24);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(15, 61, 36, 0.30);
+  }
+
   .btn-logout {
-    padding: 7px 12px; border: 1px solid #fca5a5; border-radius: 8px;
-    background: #fef2f2; color: #b91c1c; font-size: 13px; font-weight: 700; cursor: pointer;
+    padding: 8px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
   }
+
+  .btn-logout:hover {
+    background: #fee2e2;
+  }
+
+  /* شريط المستخدم */
   .user-banner {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    background: #eef7f2; border: 1px solid #b7dec8; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: linear-gradient(135deg, #ffffff, #f0fdf4);
+    border: 1.5px solid #bbf7d0;
+    border-right: 5px solid #16a34a;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.08);
   }
-  .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+  .user-info-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0f3d24, #1a633b);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* شبكة البطاقات */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
   .tool-card {
-    display: block; text-decoration: none; color: #fff; padding: 16px;
-    border-radius: 14px; transition: transform 0.15s ease, box-shadow 0.15s ease;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #fff;
+    padding: 18px;
+    border-radius: 16px;
+    min-height: 142px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
   }
-  .tool-card:hover { transform: translateY(-2px); }
-  .tool-card h3 { margin: 0 0 6px; font-size: 17px; font-family: 'Cairo', sans-serif; font-weight: 800; }
-  .tool-card p { margin: 0; font-size: 13px; opacity: 0.94; line-height: 1.5; }
-  .card-visit { background: linear-gradient(135deg, #0f3d24, #1a633b); }
+
+  .tool-card::after {
+    content: "";
+    position: absolute;
+    left: -20px;
+    bottom: -20px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
+  }
+
+  .tool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .tool-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    backdrop-filter: blur(4px);
+  }
+
+  .tool-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .tool-card h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+  }
+
+  .tool-card p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.94;
+    line-height: 1.55;
+  }
+
+  .tool-arrow {
+    margin-top: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0.9;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .card-visit { background: linear-gradient(135deg, #0b3b24, #1a633b); }
   .card-obs { background: linear-gradient(135deg, #92400e, #d97706); }
   .card-vio { background: linear-gradient(135deg, #7c2d12, #ea580c); }
-  .card-stop { background: linear-gradient(135deg, #b91c1c, #dc2626); }
-  .card-insp { background: linear-gradient(135deg, #005582, #0077b6); }
-  .card-dash { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); }
-  .card-weekly { background: linear-gradient(135deg, #0369a1, #0284c7); }
-  .card-cloud { background: linear-gradient(135deg, #065f46, #059669); }
-  .card-arch { background: linear-gradient(135deg, #855e19, #b68d40); }
-  .error-msg { color: #b91c1c; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; display: none; }
+  .card-stop { background: linear-gradient(135deg, #991b1b, #dc2626); }
+  .card-insp { background: linear-gradient(135deg, #004e75, #0077b6); }
+  .card-dash { background: linear-gradient(135deg, #172554, #1d4ed8); }
+  .card-weekly { background: linear-gradient(135deg, #075985, #0284c7); }
+  .card-cloud { background: linear-gradient(135deg, #064e3b, #059669); }
+  .card-arch { background: linear-gradient(135deg, #714d12, #b68d40); }
+
+  .error-msg {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: none;
+  }
+
+  .portal-footer {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 18px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 20px 16px; }
+    .hero h1 { font-size: 19px; }
+    .hero-pills { align-items: flex-start; width: 100%; }
+    .tools-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 
-<div class="hero">
-  <h1>بوابة السلامة والصحة المهنية – وحدة أعمال الباحة</h1>
-  <p>شركة مجموعة العمرو للاستشارات الهندسية | شركة المياه الوطنية – نطاق تهامة والسراة</p>
-</div>
+<div class="page-wrap">
+  <div class="hazard-strip"></div>
 
-<div id="loginSection" class="card">
-  <h2 class="section-title">تسجيل دخول أعضاء فريق السلامة</h2>
-  <label for="memberSelect">اختر العضو:</label>
-  <select id="memberSelect">
-    <option value="سعيد جماح" data-role="head">م. سعيد جماح (رئيس قسم السلامة)</option>
-    <option value="م. عثمان عبدالمنعم" data-role="engineer">م. عثمان عبدالمنعم (مهندس سلامة - تهامة)</option>
-    <option value="م. سراقة بانقا" data-role="engineer">م. سراقة بانقا (مهندس سلامة - السراة)</option>
-    <option value="محمد حامد" data-role="observer">محمد حامد (مراقب سلامة - ناوان / الأحسبة / يبس)</option>
-    <option value="فارس الزهراني" data-role="observer">فارس الزهراني (مراقب سلامة - قلوة / الحجرة / نيرا)</option>
-    <option value="محجوب محمد" data-role="observer">محجوب محمد (مراقب سلامة - المخواة)</option>
-    <option value="سعد الزهراني" data-role="observer">سعد الزهراني (مراقب سلامة - المخواة)</option>
-    <option value="عبدالعزيز الزهراني" data-role="observer">عبدالعزيز الزهراني (مراقب سلامة - المندق / القرى)</option>
-    <option value="عباس مصطفى" data-role="observer">عباس مصطفى (مراقب سلامة - العقيق / إيصال)</option>
-    <option value="عبدالله شكاك" data-role="observer">عبدالله شكاك (مراقب سلامة - بلجرشي / التوصيلات)</option>
-  </select>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-brand">
+        <div class="hero-emblem" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M12 8v5" stroke="#ffffff"></path>
+            <path d="M9.5 10.5h5" stroke="#ffffff"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="hero-badge">HSSE • مشاريع البنية التحتية والمياه</span>
+          <h1>بوابة السلامة والصحة المهنية – وحدة أعمال الباحة</h1>
+          <p>شركة مجموعة العمرو للاستشارات الهندسية | شركة المياه الوطنية – نطاق تهامة والسراة</p>
+        </div>
+      </div>
 
-  <label for="pinInput">رمز الدخول (PIN):</label>
-  <input type="password" id="pinInput" placeholder="أدخل رمز الدخول..." onkeydown="if(event.key==='Enter') loginMember()">
-  <div id="loginError" class="error-msg">رمز الدخول غير صحيح، يرجى التحقق والمحاولة مرة أخرى.</div>
-  <button type="button" class="btn-primary" onclick="loginMember()">دخول إلى البوابة</button>
-</div>
-
-<div id="portalSection" style="display:none;">
-  <div class="user-banner">
-    <div>
-      <strong id="activeUserName" style="font-size:15.5px;color:#0f3d24;"></strong>
-      <div id="activeUserRole" style="font-size:12.5px;color:#374151;"></div>
+      <div class="hero-pills">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>البوابة الميدانية نشطة</span>
+        </div>
+        <div class="status-pill" id="todayBadge" style="font-size:12px; opacity:0.9;"></div>
+      </div>
     </div>
-    <button type="button" class="btn-logout" onclick="logoutMember()">تسجيل خروج</button>
   </div>
 
-  <div class="card">
-    <h2 class="section-title">النماذج الميدانية والرقابة ولوحة التحكم والتقارير الأسبوعية</h2>
-    <div class="tools-grid">
-      <a href="visit-report.html" class="tool-card card-visit">
-        <h3>📝 تقارير الزيارات الميدانية</h3>
-        <p>إعداد تقارير الزيارات اليومية ورفع الصور الميدانية وحفظها في السحابة.</p>
-      </a>
-
-      <a href="observations.html" class="tool-card card-obs">
-        <h3>⚠️ سجل ملاحظات السلامة</h3>
-        <p>رصد وتوثيق ملاحظات السلامة (56 بنداً) مع الإجراء التصحيحي والتوقيع والصور.</p>
-      </a>
-
-      <a href="violations.html" class="tool-card card-vio">
-        <h3>⚖️ ضبط المخالفات والجزاءات</h3>
-        <p>نموذج 00_BS01_FM_026.01_03 بالبنود الـ 56 والغرامات والمهل والصور المرفقة.</p>
-      </a>
-
-      <a href="stop-work.html" class="tool-card card-stop">
-        <h3>🛑 أوامر إيقاف العمل (SWO)</h3>
-        <p>إصدار أوامر إيقاف العمل الفورية المعتمدة مع البنود والتوقيع والصور.</p>
-      </a>
-
-      <a href="inspections.html" class="tool-card card-insp">
-        <h3>📋 تفاتيش العمل (Inspections)</h3>
-        <p>قوائم التحقق الميدانية المعتمدة (الغازات، PPE، المعدات، الطوارئ، السقالات، الحفريات).</p>
-      </a>
-
-      <a href="dashboard.html" class="tool-card card-dash">
-        <h3>📈 لوحة تحكم المقاول والاستشاري</h3>
-        <p>متابعة الامتثال والملاحظات ونقص TBT والزيارات الميدانية والفجوات الأسبوعية.</p>
-      </a>
-
-      <a href="https://forms.gle/jrFMMwHHftoMuVa19" target="_blank" rel="noopener" class="tool-card card-weekly">
-        <h3>📊 تسليم الإحصائيات الأسبوعية</h3>
-        <p>نموذج رفع التقارير الأسبوعية للمقاولين وتحديث مؤشر الامتثال والداشبورد تلقائياً.</p>
-      </a>
-
-      <a href="https://sites.google.com/view/albaha-hse-mhmd/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9?authuser=0" target="_blank" rel="noopener" class="tool-card card-cloud">
-        <h3>🌐 المنصة التفاعلية والداشبورد</h3>
-        <p>الوصول إلى منصة وحدة أعمال الباحة ولوحات المؤشرات والخدمات السحابية.</p>
-      </a>
-
-      <a href="archive.html" class="tool-card card-arch">
-        <h3>📂 أرشيف التقارير والصور</h3>
-        <p>استعراض جميع التقارير والصور المحفوظة في السحابة والبحث حسب العضو والمشروع.</p>
-      </a>
+  <div id="loginSection" class="card login-card">
+    <div class="login-head">
+      <div class="login-icon">🛡️</div>
+      <div>
+        <h2 class="section-title">تسجيل دخول أعضاء فريق السلامة</h2>
+        <p class="section-sub">اختر اسمك وأدخل رمز الدخول للوصول إلى أدوات الرقابة الميدانية</p>
+      </div>
     </div>
+
+    <label for="memberSelect">اختر العضو:</label>
+    <select id="memberSelect">
+      <option value="سعيد جماح" data-role="head">م. سعيد جماح (رئيس قسم السلامة)</option>
+      <option value="م. عثمان عبدالمنعم" data-role="engineer">م. عثمان عبدالمنعم (مهندس سلامة - تهامة)</option>
+      <option value="م. سراقة بانقا" data-role="engineer">م. سراقة بانقا (مهندس سلامة - السراة)</option>
+      <option value="محمد حامد" data-role="observer">محمد حامد (مراقب سلامة - ناوان / الأحسبة / يبس)</option>
+      <option value="فارس الزهراني" data-role="observer">فارس الزهراني (مراقب سلامة - قلوة / الحجرة / نيرا)</option>
+      <option value="محجوب محمد" data-role="observer">محجوب محمد (مراقب سلامة - المخواة)</option>
+      <option value="سعد الزهراني" data-role="observer">سعد الزهراني (مراقب سلامة - المخواة)</option>
+      <option value="عبدالعزيز الزهراني" data-role="observer">عبدالعزيز الزهراني (مراقب سلامة - المندق / القرى)</option>
+      <option value="عباس مصطفى" data-role="observer">عباس مصطفى (مراقب سلامة - العقيق / إيصال)</option>
+      <option value="عبدالله شكاك" data-role="observer">عبدالله شكاك (مراقب سلامة - بلجرشي / التوصيلات)</option>
+    </select>
+
+    <label for="pinInput">رمز الدخول (PIN):</label>
+    <div class="pin-wrap">
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="أدخل رمز الدخول..." onkeydown="if(event.key==='Enter') loginMember()">
+      <button type="button" class="toggle-pin" onclick="togglePinVisibility()" title="إظهار / إخفاء الرمز">👁️</button>
+    </div>
+
+    <div id="loginError" class="error-msg">رمز الدخول غير صحيح، يرجى التحقق والمحاولة مرة أخرى.</div>
+    <button type="button" class="btn-primary" onclick="loginMember()">دخول إلى البوابة ←</button>
+  </div>
+
+  <div id="portalSection" style="display:none;">
+    <div class="user-banner">
+      <div class="user-info-wrap">
+        <div class="user-avatar" id="userAvatar">م</div>
+        <div>
+          <strong id="activeUserName" style="font-size:16px;color:#0f3d24;display:block;"></strong>
+          <div id="activeUserRole" style="font-size:12.5px;color:#334155;font-weight:600;"></div>
+        </div>
+      </div>
+      <button type="button" class="btn-logout" onclick="logoutMember()">تسجيل خروج</button>
+    </div>
+
+    <div class="card">
+      <div class="portal-section-header">
+        <div>
+          <h2 class="section-title">النماذج الميدانية والرقابة ولوحة التحكم والتقارير الأسبوعية</h2>
+          <p class="section-sub">منظومة إدارة السلامة والصحة المهنية والبيئة بمشاريع المياه والبنية التحتية</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <a href="visit-report.html" class="tool-card card-visit">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">📝</div>
+              <span class="tool-tag">ميداني يومي</span>
+            </div>
+            <h3>تقارير الزيارات الميدانية</h3>
+            <p>إعداد تقارير الزيارات اليومية ورفع الصور الميدانية وحفظها في السحابة.</p>
+          </div>
+          <span class="tool-arrow">فتح النموذج ←</span>
+        </a>
+
+        <a href="observations.html" class="tool-card card-obs">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">⚠️</div>
+              <span class="tool-tag">رصد فوري</span>
+            </div>
+            <h3>سجل ملاحظات السلامة</h3>
+            <p>رصد وتوثيق ملاحظات السلامة (56 بنداً) مع الإجراء التصحيحي والتوقيع والصور.</p>
+          </div>
+          <span class="tool-arrow">فتح السجل ←</span>
+        </a>
+
+        <a href="violations.html" class="tool-card card-vio">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">⚖️</div>
+              <span class="tool-tag">لائحة الجزاءات</span>
+            </div>
+            <h3>ضبط المخالفات والجزاءات</h3>
+            <p>نموذج 00_BS01_FM_026.01_03 بالبنود الـ 56 والغرامات والمهل والصور المرفقة.</p>
+          </div>
+          <span class="tool-arrow">فتح الضبط ←</span>
+        </a>
+
+        <a href="stop-work.html" class="tool-card card-stop">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">🛑</div>
+              <span class="tool-tag">إجراء عاجل</span>
+            </div>
+            <h3>أوامر إيقاف العمل (SWO)</h3>
+            <p>إصدار أوامر إيقاف العمل الفورية المعتمدة مع البنود والتوقيع والصور.</p>
+          </div>
+          <span class="tool-arrow">إصدار أمر ←</span>
+        </a>
+
+        <a href="inspections.html" class="tool-card card-insp">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">📋</div>
+              <span class="tool-tag">قوائم التحقق</span>
+            </div>
+            <h3>تفاتيش العمل (Inspections)</h3>
+            <p>قوائم التحقق الميدانية المعتمدة (الغازات، PPE، المعدات، الطوارئ، السقالات، الحفريات).</p>
+          </div>
+          <span class="tool-arrow">فتح التفاتيش ←</span>
+        </a>
+
+        <a href="dashboard.html" class="tool-card card-dash">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">📈</div>
+              <span class="tool-tag">تحليل الأداء</span>
+            </div>
+            <h3>لوحة تحكم المقاول والاستشاري</h3>
+            <p>متابعة الامتثال والملاحظات ونقص TBT والزيارات الميدانية والفجوات الأسبوعية.</p>
+          </div>
+          <span class="tool-arrow">عرض اللوحة ←</span>
+        </a>
+
+        <a href="https://forms.gle/jrFMMwHHftoMuVa19" target="_blank" rel="noopener" class="tool-card card-weekly">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">📊</div>
+              <span class="tool-tag">تقرير أسبوعي</span>
+            </div>
+            <h3>تسليم الإحصائيات الأسبوعية</h3>
+            <p>نموذج رفع التقارير الأسبوعية للمقاولين وتحديث مؤشر الامتثال والداشبورد تلقائياً.</p>
+          </div>
+          <span class="tool-arrow">فتح النموذج ←</span>
+        </a>
+
+        <a href="https://sites.google.com/view/albaha-hse-mhmd/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9?authuser=0" target="_blank" rel="noopener" class="tool-card card-cloud">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">🌐</div>
+              <span class="tool-tag">بوابة Google</span>
+            </div>
+            <h3>المنصة التفاعلية والداشبورد</h3>
+            <p>الوصول إلى منصة وحدة أعمال الباحة ولوحات المؤشرات والخدمات السحابية.</p>
+          </div>
+          <span class="tool-arrow">الانتقال للمنصة ←</span>
+        </a>
+
+        <a href="archive.html" class="tool-card card-arch">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">📂</div>
+              <span class="tool-tag">السجل السحابي</span>
+            </div>
+            <h3>أرشيف التقارير والصور</h3>
+            <p>استعراض جميع التقارير والصور المحفوظة في السحابة والبحث حسب العضو والمشروع.</p>
+          </div>
+          <span class="tool-arrow">تصفح الأرشيف ←</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="portal-footer">
+    إدارة السلامة والصحة المهنية والبيئة (HSSE) • وحدة أعمال الباحة – شركة مجموعة العمرو للاستشارات الهندسية
   </div>
 </div>
 
@@ -178,6 +715,19 @@
     "عباس مصطفى": "3006",
     "عبدالله شكاك": "3007"
   };
+
+  (function setHeaderDate() {
+    const el = document.getElementById("todayBadge");
+    if (el) {
+      const now = new Date();
+      el.textContent = now.toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    }
+  })();
+
+  function togglePinVisibility() {
+    const input = document.getElementById("pinInput");
+    input.type = input.type === "password" ? "text" : "password";
+  }
 
   function loginMember() {
     const sel = document.getElementById("memberSelect");
@@ -207,6 +757,8 @@
     document.getElementById("loginSection").style.display = "none";
     document.getElementById("portalSection").style.display = "block";
     document.getElementById("activeUserName").textContent = "مرحباً: " + session.name;
+    const cleanChar = session.name.replace(/^م\.\s*/, "").trim().charAt(0) || "م";
+    document.getElementById("userAvatar").textContent = cleanChar;
     const roleLabels = {
       head: "صلاحية رئيس قسم السلامة – وحدة أعمال الباحة",
       engineer: "صلاحية مهندس سلامة – متابعة النطاق والمشاريع",
