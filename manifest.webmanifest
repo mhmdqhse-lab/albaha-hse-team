@@ -1,0 +1,26 @@
+{
+  "name": "بوابة السلامة والصحة المهنية – وحدة أعمال الباحة",
+  "short_name": "بوابة السلامة",
+  "description": "أدوات السلامة والصحة المهنية لفريق الباحة: زيارات، ملاحظات، مخالفات، إيقاف عمل، تفتيش وأرشيف",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef6fb",
+  "theme_color": "#0077b6",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
