@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المقاول والاستشاري - وحدة أعمال الباحة</title>
+<meta name="description" content="لوحة متابعة الامتثال والملاحظات والزيارات الميدانية - بوابة السلامة والصحة المهنية، وحدة أعمال الباحة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Sakkal Majalla', 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; }
+  .hero {
+    background: linear-gradient(135deg, #0f3d24, #0e7490);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px 24px;
+    margin-bottom: 18px;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .hero h1 { margin: 10px 0 6px; font-size: clamp(22px, 4vw, 32px); }
+  .hero p { margin: 0; opacity: .92; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    display: block;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0e7490;
+    border-radius: 14px;
+    padding: 18px;
+    text-decoration: none;
+    color: inherit;
+    min-height: 132px;
+  }
+  .card:hover, .card:focus-visible { border-color: #0e7490; outline: 3px solid rgba(14,116,144,.35); outline-offset: 2px; }
+  .card .icon { font-size: 28px; }
+  .card h2 { margin: 8px 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: #475569; line-height: 1.7; }
+  .note {
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 18px;
+    line-height: 1.9;
+  }
+  .back {
+    display: inline-block;
+    margin-top: 18px;
+    background: #0f3d24;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 12px 20px;
+    min-height: 48px;
+  }
+  footer { text-align: center; color: #64748b; margin-top: 24px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">HSSE • مشاريع البنية التحتية والمياه</span>
+    <h1>📈 لوحة تحكم المقاول والاستشاري</h1>
+    <p>متابعة الامتثال والملاحظات ونقص TBT والزيارات الميدانية والفجوات الأسبوعية — وحدة أعمال الباحة، شركة مجموعة العمرو للاستشارات الهندسية.</p>
+  </section>
+
+  <section class="grid" aria-label="روابط لوحة التحكم">
+    <a class="card" href="https://sites.google.com/view/albaha-hse-mhmd/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9?authuser=0" target="_blank" rel="noopener">
+      <div class="icon">🌐</div>
+      <h2>المنصة التفاعلية ولوحات المؤشرات</h2>
+      <p>منصة وحدة أعمال الباحة ولوحات المؤشرات والخدمات السحابية.</p>
+    </a>
+    <a class="card" href="archive.html">
+      <div class="icon">📂</div>
+      <h2>أرشيف التقارير والصور</h2>
+      <p>استعراض التقارير والصور المحفوظة والبحث حسب العضو والمشروع.</p>
+    </a>
+    <a class="card" href="https://forms.gle/jrFMMwHHftoMuVa19" target="_blank" rel="noopener">
+      <div class="icon">📊</div>
+      <h2>الإحصائيات الأسبوعية</h2>
+      <p>رفع التقارير الأسبوعية للمقاولين وتحديث مؤشر الامتثال.</p>
+    </a>
+    <a class="card" href="observations.html">
+      <div class="icon">⚠️</div>
+      <h2>سجل ملاحظات السلامة</h2>
+      <p>رصد الملاحظات والإجراءات التصحيحية ومتابعة الإغلاق.</p>
+    </a>
+    <a class="card" href="visit-report.html">
+      <div class="icon">📝</div>
+      <h2>تقارير الزيارات الميدانية</h2>
+      <p>تقارير الزيارات اليومية النهارية والليلية والصور الميدانية.</p>
+    </a>
+    <a class="card" href="inspections.html">
+      <div class="icon">📋</div>
+      <h2>عمليات التفتيش</h2>
+      <p>قوائم التحقق الميدانية المعتمدة: الغازات، PPE، المعدات، الطوارئ، السقالات، الحفريات.</p>
+    </a>
+  </section>
+
+  <div class="note">
+    <strong>ملاحظة:</strong> مؤشرات الامتثال التفصيلية تُدار حالياً عبر المنصة التفاعلية ونموذج الإحصائيات الأسبوعية أعلاه، وهذه الصفحة تجمع روابطها في مكان واحد حتى تُبنى لوحة مؤشرات داخلية موحدة.
+  </div>
+
+  <a class="back" href="index.html">← العودة إلى بوابة السلامة</a>
+
+  <footer>إدارة السلامة والصحة المهنية والبيئة (HSSE) • وحدة أعمال الباحة – شركة مجموعة العمرو للاستشارات الهندسية</footer>
+</main>
+</body>
+</html>

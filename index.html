@@ -29,7 +29,7 @@
 
   * {
     box-sizing: border-box;
-    font-family: 'IBM Plex Sans Arabic', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Sakkal Majalla', 'IBM Plex Sans Arabic', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   body {
@@ -141,7 +141,7 @@
   .hero h1 {
     margin: 0 0 6px;
     font-size: 22px;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Sakkal Majalla', 'Cairo', sans-serif;
     font-weight: 800;
     line-height: 1.35;
   }
@@ -225,7 +225,7 @@
   .section-title {
     font-size: 17.5px;
     font-weight: 800;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Sakkal Majalla', 'Cairo', sans-serif;
     color: var(--navy-deep);
     margin: 0;
   }
@@ -306,7 +306,7 @@
     color: #fff;
     font-size: 15.5px;
     font-weight: 700;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Sakkal Majalla', 'Cairo', sans-serif;
     cursor: pointer;
     box-shadow: 0 6px 16px rgba(15, 61, 36, 0.24);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -361,7 +361,7 @@
     border-radius: 12px;
     background: linear-gradient(135deg, #0f3d24, #1a633b);
     color: #fff;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Sakkal Majalla', 'Cairo', sans-serif;
     font-weight: 800;
     font-size: 18px;
     display: flex;
@@ -441,7 +441,7 @@
   .tool-card h3 {
     margin: 0 0 6px;
     font-size: 17px;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Sakkal Majalla', 'Cairo', sans-serif;
     font-weight: 800;
   }
 
@@ -543,6 +543,7 @@
 
     <label for="memberSelect">اختر العضو:</label>
     <select id="memberSelect">
+      <option value="" selected disabled>اختر اسمك</option>
       <option value="سعيد جماح" data-role="head">م. سعيد جماح (رئيس قسم السلامة)</option>
       <option value="م. عثمان عبدالمنعم" data-role="engineer">م. عثمان عبدالمنعم (مهندس سلامة - تهامة)</option>
       <option value="م. سراقة بانقا" data-role="engineer">م. سراقة بانقا (مهندس سلامة - السراة)</option>
@@ -558,7 +559,7 @@
     <label for="pinInput">رمز الدخول (PIN):</label>
     <div class="pin-wrap">
       <input type="password" id="pinInput" inputmode="numeric" placeholder="أدخل رمز الدخول..." onkeydown="if(event.key==='Enter') loginMember()">
-      <button type="button" class="toggle-pin" onclick="togglePinVisibility()" title="إظهار / إخفاء الرمز">👁️</button>
+      <button type="button" class="toggle-pin" onclick="togglePinVisibility()" title="إظهار / إخفاء الرمز" aria-label="إظهار / إخفاء رمز الدخول" aria-pressed="false">👁️</button>
     </div>
 
     <div id="loginError" class="error-msg">رمز الدخول غير صحيح، يرجى التحقق والمحاولة مرة أخرى.</div>
@@ -640,10 +641,10 @@
               <div class="tool-icon-box">📋</div>
               <span class="tool-tag">قوائم التحقق</span>
             </div>
-            <h3>تفاتيش العمل (Inspections)</h3>
+            <h3>عمليات التفتيش (Inspections)</h3>
             <p>قوائم التحقق الميدانية المعتمدة (الغازات، PPE، المعدات، الطوارئ، السقالات، الحفريات).</p>
           </div>
-          <span class="tool-arrow">فتح التفاتيش ←</span>
+          <span class="tool-arrow">فتح عمليات التفتيش ←</span>
         </a>
 
         <a href="dashboard.html" class="tool-card card-dash">
@@ -720,13 +721,16 @@
     const el = document.getElementById("todayBadge");
     if (el) {
       const now = new Date();
-      el.textContent = now.toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      el.textContent = now.toLocaleDateString("ar-SA-u-nu-latn", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
     }
   })();
 
   function togglePinVisibility() {
     const input = document.getElementById("pinInput");
-    input.type = input.type === "password" ? "text" : "password";
+    const btn = document.querySelector(".toggle-pin");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    if (btn) btn.setAttribute("aria-pressed", show ? "true" : "false");
   }
 
   function loginMember() {
@@ -735,6 +739,13 @@
     const role = sel.options[sel.selectedIndex].getAttribute("data-role") || "observer";
     const pin = document.getElementById("pinInput").value.trim();
     const errEl = document.getElementById("loginError");
+    if (!name) {
+      errEl.textContent = "يرجى اختيار اسمك أولاً، ثم إدخال رمز الدخول.";
+      errEl.style.display = "block";
+      sel.focus();
+      return;
+    }
+    errEl.textContent = "رمز الدخول غير صحيح، يرجى التحقق والمحاولة مرة أخرى.";
 
     if (pins[name] && pins[name] === pin) {
       errEl.style.display = "none";
