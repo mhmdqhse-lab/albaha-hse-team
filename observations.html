@@ -148,8 +148,49 @@
     @page { size: A4 portrait; margin: 7mm; }
   }
 </style>
+
+<style id="hse-dark-theme">
+@media screen {
+  body { background: radial-gradient(900px 420px at 85% -10%, rgba(56,189,248,.14), transparent 60%),
+         radial-gradient(800px 420px at 5% 0%, rgba(52,211,153,.10), transparent 60%), #070b12 !important;
+         color: #e8eef6 !important; }
+  .card { background: linear-gradient(165deg,#111a29,#0d1420) !important; border: 1px solid #1e2a3d;
+          box-shadow: 0 10px 28px rgba(0,0,0,.35) !important; color: #e8eef6; }
+  .section-title { color: #38bdf8 !important; border-bottom-color: #1e2a3d !important; }
+  .sub-label, label { color: #c7d5e4 !important; }
+  select, input[type="text"], input[type="date"], input[type="time"], input[type="number"],
+  input[type="tel"], input[type="email"], textarea {
+    background: #0d1420 !important; color: #e8eef6 !important; border-color: #2b3d55 !important;
+    color-scheme: dark; }
+  select:focus, input:focus, textarea:focus { border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56,189,248,.18); }
+  .obs-entry-box { background: #0d1420 !important; border-color: #2b3d55 !important; }
+  .obs-entry-hdr { border-bottom-color: #1e2a3d !important; }
+  .btn-media { background: rgba(56,189,248,.10) !important; color: #7dd3fc !important;
+               border-color: rgba(56,189,248,.45) !important; }
+  .btn-media.cam { background: rgba(52,211,153,.10) !important; color: #6ee7b7 !important;
+                   border-color: rgba(52,211,153,.45) !important; }
+  .btn-del-obs { background: rgba(248,113,113,.12) !important; color: #fca5a5 !important;
+                 border-color: rgba(248,113,113,.45) !important; }
+  .btn-small, .btn-reset { background: #16233a !important; color: #dbe7f3 !important;
+                           border: 1px solid #2b3d55 !important; }
+  .nav-back a { background: linear-gradient(120deg,#0e7490,#059669) !important; }
+  .doc-preview-wrap { background: #0d1420 !important; border: 1px solid #1e2a3d; }
+  /* official form sheet + signature pads stay white */
+  .pmf-page, .sig-pad-wrapper { background: #ffffff !important; }
+  .lang-toggle { position: fixed; top: 14px; inset-inline-start: 14px; z-index: 999;
+    min-width: 56px; min-height: 44px; border-radius: 999px;
+    border: 1px solid rgba(56,189,248,.55); background: #0d1420; color: #e8eef6;
+    font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; padding: 8px 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+  .lang-toggle:hover { border-color: #38bdf8; }
+  .lang-toggle:focus-visible { outline: 3px solid rgba(56,189,248,.6); outline-offset: 2px; }
+}
+@media print { .lang-toggle { display: none !important; } }
+</style>
 </head>
 <body>
+<button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language / تبديل اللغة">EN</button>
 
 <div class="no-print">
   <div class="nav-back">
@@ -831,6 +872,51 @@
   setupSig("sigReq", "req");
   setupSig("sigClose", "close");
   filterProjects();
+</script>
+
+<script>
+(function(){
+  var EN = {"← العودة للبوابة الرئيسية": "← Back to main portal", "📂 أرشيف التقارير": "📂 Reports archive", "1. بيانات السجل والمشروع": "1. Record & project details", "تصفية حسب مهندس / مراقب السلامة:": "Filter by safety engineer / observer:", "-- جميع المشاريع (22 مشروعاً) --": "-- All projects (22 projects) --", "اختر المشروع / المقاول:": "Select project / contractor:", "2. OBSERVATION: (by supervision consultant)": "2. OBSERVATION: (by supervision consultant)", "➕ إضافة ملاحظة جديدة مع صورها": "➕ Add new observation with photos", "Further corrective and preventive actions (إجراءات تصحيحية ووقائية إضافية):": "Further corrective and preventive actions:", "5. الحفظ والطباعة والمشاركة": "5. Save, print & share", "☁️ حفظ في السحابة": "☁️ Save to cloud", "📄 طباعة / حفظ PDF": "📄 Print / save PDF", "📲 إرسال واتساب": "📲 Send via WhatsApp", "🔄 نموذج جديد": "🔄 New form", "تم التنفيذ بنجاح ✓": "Done successfully ✓", "وحدة الأعمال:": "Business Unit:", "المرجع:": "Ref:", "الاستشاري المشرف:": "Sup Consultant:", "موقع الملاحظة:": "Observation Location:", "تاريخ الملاحظة:": "Observation Date:", "وقت الملاحظة:": "Observation Time:", "تاريخ الإنجاز (يوم / شهر):": "Comp. date (day / month):", "الاسم:": "Name:", "المنصب:": "Position:", "التوقيع:": "Signature:", "🗑️ مسح التوقيع": "🗑️ Clear Signature", "3. طلب الإغلاق (من المقاول)": "3. CLOSE-OUT REQUEST (by contractor)", "الوصف والأدلة:": "Descriptions and evidence:", "4. الإغلاق (من الاستشاري المشرف)": "4. CLOSE-OUT (by supervision consultant)", "التعليقات (التحقق المنفذ):": "Comments (verification performed):"};
+  var AR = {"Business Unit:": "وحدة الأعمال:", "Ref:": "المرجع:", "Sup Consultant:": "الاستشاري المشرف:", "Observation Location:": "موقع الملاحظة:", "Observation Date:": "تاريخ الملاحظة:", "Observation Time:": "وقت الملاحظة:", "Comp. date (day / month):": "تاريخ الإنجاز (يوم / شهر):", "Name:": "الاسم:", "Position:": "المنصب:", "Signature:": "التوقيع:", "🗑️ Clear Signature": "🗑️ مسح التوقيع", "3. CLOSE-OUT REQUEST (by contractor)": "3. طلب الإغلاق (من المقاول)", "Descriptions and evidence:": "الوصف والأدلة:", "4. CLOSE-OUT (by supervision consultant)": "4. الإغلاق (من الاستشاري المشرف)", "Comments (verification performed):": "التعليقات (التحقق المنفذ):", "← Back to main portal": "← العودة للبوابة الرئيسية", "📂 Reports archive": "📂 أرشيف التقارير", "1. Record & project details": "1. بيانات السجل والمشروع", "Filter by safety engineer / observer:": "تصفية حسب مهندس / مراقب السلامة:", "-- All projects (22 projects) --": "-- جميع المشاريع (22 مشروعاً) --", "Select project / contractor:": "اختر المشروع / المقاول:", "2. OBSERVATION: (by supervision consultant)": "2. OBSERVATION: (by supervision consultant)", "➕ Add new observation with photos": "➕ إضافة ملاحظة جديدة مع صورها", "Further corrective and preventive actions:": "Further corrective and preventive actions (إجراءات تصحيحية ووقائية إضافية):", "5. Save, print & share": "5. الحفظ والطباعة والمشاركة", "☁️ Save to cloud": "☁️ حفظ في السحابة", "📄 Print / save PDF": "📄 طباعة / حفظ PDF", "📲 Send via WhatsApp": "📲 إرسال واتساب", "🔄 New form": "🔄 نموذج جديد", "Done successfully ✓": "تم التنفيذ بنجاح ✓"};
+  function apply(lang){
+    var map = lang === "en" ? EN : AR;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var p = n.parentElement;
+        if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE") return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest(".pmf-page")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      var t = n.nodeValue.trim();
+      if (map[t]) n.nodeValue = n.nodeValue.replace(t, map[t]);
+    });
+    document.querySelectorAll("[placeholder]").forEach(function(el){
+      if (map[el.placeholder]) el.placeholder = map[el.placeholder];
+    });
+  }
+  function setLang(lang){
+    try { localStorage.setItem("hse_lang", lang); } catch(e) {}
+    document.documentElement.lang = lang === "en" ? "en" : "ar";
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    var btn = document.getElementById("langToggle");
+    if (btn) btn.textContent = lang === "en" ? "عربي" : "EN";
+    apply(lang);
+  }
+  var btn = document.getElementById("langToggle");
+  if (btn) btn.addEventListener("click", function(){
+    var cur = "ar";
+    try { cur = localStorage.getItem("hse_lang") || "ar"; } catch(e) {}
+    setLang(cur === "en" ? "ar" : "en");
+  });
+  var saved = "ar";
+  try { saved = localStorage.getItem("hse_lang") || "ar"; } catch(e) {}
+  setLang(saved === "en" ? "en" : "ar");
+  window.__hseSetLang = setLang;
+})();
 </script>
 </body>
 </html>
