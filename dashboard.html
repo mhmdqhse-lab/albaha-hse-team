@@ -81,7 +81,31 @@
     font-weight:700;border-radius:12px;padding:12px 24px;box-shadow:0 8px 22px rgba(14,116,144,.30)}
   footer{text-align:center;color:var(--muted);margin-top:28px;font-size:14px;line-height:1.9}
 </style>
-<style id="hse-lang-toggle-css">@media screen{.lang-toggle{position:fixed;top:14px;inset-inline-start:14px;z-index:999;min-width:56px;min-height:44px;border-radius:999px;border:1px solid rgba(56,189,248,.55);background:#0d1420;color:#e8eef6;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:8px 16px;box-shadow:0 6px 18px rgba(0,0,0,.4)}.lang-toggle:hover{border-color:#38bdf8}}@media print{.lang-toggle{display:none!important}}</style></head>
+
+
+<style id="hse-light-theme">
+@media screen {
+  body { background:linear-gradient(180deg,#eaf4f8,#eef7f1) !important; color:#0f2a3d !important; padding-top:52px; }
+  .topbar { background:linear-gradient(120deg,#005582,#0f5132) !important; border:none !important; color:#fff !important; }
+  .brand h1, .brand p { color:#ffffff !important; }
+  .chip { background:rgba(255,255,255,.16) !important; border-color:rgba(255,255,255,.4) !important; color:#fff !important; }
+  .kpi, a.card { background:#ffffff !important; border:1px solid #c9dde6 !important; color:#0f2a3d !important;
+                 box-shadow:0 6px 20px rgba(0,87,130,.10) !important; }
+  .kpi .label, .kpi .hint, .card p, .sec-head p { color:#3d6076 !important; }
+  .sec-head h2 { color:#005582 !important; }
+  .sec-head .tag { color:#1a7a4a !important; }
+  .go { color:#0077b6 !important; }
+  .note { background:#fff8e1 !important; border-color:#e7c65a !important; color:#5c4a08 !important; }
+  .back { background:linear-gradient(120deg,#005f8d,#12805c) !important; color:#fff !important; }
+  footer { color:#3d6076 !important; }
+  .lang-toggle { position:fixed; top:12px; inset-inline-start:12px; z-index:999;
+    min-width:60px; min-height:46px; border-radius:999px; border:2px solid #0077b6 !important;
+    background:#ffffff !important; color:#005582 !important; font-family:inherit; font-weight:800;
+    font-size:16px; cursor:pointer; padding:8px 18px; box-shadow:0 6px 18px rgba(0,87,130,.22) !important; }
+}
+@media print { .lang-toggle { display:none !important; } }
+</style>
+</head>
 <body>
 <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language / تبديل اللغة">EN</button>
 <main class="wrap">
