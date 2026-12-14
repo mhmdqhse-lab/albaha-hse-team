@@ -628,6 +628,13 @@
 }
 @media print { .lang-toggle, #themeToggle { display: none !important; } }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0077b6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="بوابة السلامة">
+<link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
 <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language / تبديل اللغة">EN</button>
@@ -1055,6 +1062,33 @@
   var saved = "light";
   try { saved = localStorage.getItem("hse_theme") || "light"; } catch(e) {}
   setTheme(saved === "dark" ? "dark" : "light");
+})();
+</script>
+
+<script>
+(function(){
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  }
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); deferred = e;
+    if (document.getElementById("installApp")) return;
+    var b = document.createElement("button");
+    b.id = "installApp"; b.type = "button"; b.textContent = "📲 ثبّت التطبيق";
+    b.style.cssText = "position:fixed;bottom:76px;inset-inline-start:16px;z-index:999;min-height:48px;" +
+      "border-radius:999px;border:2px solid #00a86b;background:#ffffff;color:#007a4d;" +
+      "font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;padding:8px 18px;" +
+      "box-shadow:0 8px 22px rgba(0,60,90,.28)";
+    b.addEventListener("click", function(){
+      b.remove();
+      if (deferred) { deferred.prompt(); deferred = null; }
+    });
+    document.body.appendChild(b);
+  });
+  window.addEventListener("appinstalled", function(){
+    var b = document.getElementById("installApp"); if (b) b.remove();
+  });
 })();
 </script>
 </body>
