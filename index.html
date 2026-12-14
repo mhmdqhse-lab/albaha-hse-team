@@ -498,9 +498,17 @@
     .hero-pills { align-items: flex-start; width: 100%; }
     .tools-grid { grid-template-columns: 1fr; }
   }
+
+  .lang-toggle{position:fixed;top:14px;inset-inline-start:14px;z-index:999;min-width:56px;min-height:44px;
+    border-radius:999px;border:1px solid rgba(14,116,144,.45);background:#07332b;color:#fff;
+    font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:8px 16px;
+    box-shadow:0 6px 18px rgba(7,51,43,.25)}
+  .lang-toggle:hover{background:#0b5563}
+  .lang-toggle:focus-visible{outline:3px solid rgba(56,189,248,.6);outline-offset:2px}
 </style>
 </head>
 <body>
+<button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language / تبديل اللغة">EN</button>
 
 <div class="page-wrap">
   <div class="hazard-strip"></div>
@@ -721,7 +729,7 @@
     const el = document.getElementById("todayBadge");
     if (el) {
       const now = new Date();
-      el.textContent = now.toLocaleDateString("ar-SA-u-nu-latn", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      el.textContent = now.toLocaleDateString(localStorage.getItem("hse_lang")==="en" ? "en-GB" : "ar-SA-u-nu-latn", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
     }
   })();
 
@@ -740,12 +748,12 @@
     const pin = document.getElementById("pinInput").value.trim();
     const errEl = document.getElementById("loginError");
     if (!name) {
-      errEl.textContent = "يرجى اختيار اسمك أولاً، ثم إدخال رمز الدخول.";
+      errEl.textContent = localStorage.getItem("hse_lang")==="en" ? "Please select your name first, then enter your PIN." : "يرجى اختيار اسمك أولاً، ثم إدخال رمز الدخول.";
       errEl.style.display = "block";
       sel.focus();
       return;
     }
-    errEl.textContent = "رمز الدخول غير صحيح، يرجى التحقق والمحاولة مرة أخرى.";
+    errEl.textContent = localStorage.getItem("hse_lang")==="en" ? "Incorrect PIN. Please check and try again." : "رمز الدخول غير صحيح، يرجى التحقق والمحاولة مرة أخرى.";
 
     if (pins[name] && pins[name] === pin) {
       errEl.style.display = "none";
@@ -767,10 +775,15 @@
   function showPortal(session) {
     document.getElementById("loginSection").style.display = "none";
     document.getElementById("portalSection").style.display = "block";
-    document.getElementById("activeUserName").textContent = "مرحباً: " + session.name;
+    document.getElementById("activeUserName").textContent = (localStorage.getItem("hse_lang")==="en" ? "Welcome: " : "مرحباً: ") + session.name;
     const cleanChar = session.name.replace(/^م\.\s*/, "").trim().charAt(0) || "م";
     document.getElementById("userAvatar").textContent = cleanChar;
-    const roleLabels = {
+    const isEn = localStorage.getItem("hse_lang")==="en";
+    const roleLabels = isEn ? {
+      head: "Head of Safety Section – Al-Baha Business Unit",
+      engineer: "Safety Engineer – scope and projects follow-up",
+      observer: "Field Safety Observer"
+    } : {
       head: "صلاحية رئيس قسم السلامة – وحدة أعمال الباحة",
       engineer: "صلاحية مهندس سلامة – متابعة النطاق والمشاريع",
       observer: "صلاحية مراقب سلامة ميداني"
@@ -786,6 +799,116 @@
       }
     } catch (e) {}
   })();
+</script>
+
+<script>
+(function(){
+  var EN = {
+    "HSSE • مشاريع البنية التحتية والمياه": "HSSE • Infrastructure & Water Projects",
+    "بوابة السلامة والصحة المهنية – وحدة أعمال الباحة": "Occupational Safety & Health Portal – Al-Baha Business Unit",
+    "شركة مجموعة العمرو للاستشارات الهندسية | شركة المياه الوطنية – نطاق تهامة والسراة": "Al-Amro Group Engineering Consultants | National Water Company – Tihama & Sarat Scope",
+    "البوابة الميدانية نشطة": "Field portal active",
+    "تسجيل دخول أعضاء فريق السلامة": "Safety Team Member Login",
+    "اختر اسمك وأدخل رمز الدخول للوصول إلى أدوات الرقابة الميدانية": "Select your name and enter your PIN to access the field supervision tools",
+    "اختر العضو:": "Select member:",
+    "اختر اسمك": "Select your name",
+    "رمز الدخول (PIN):": "PIN:",
+    "رمز الدخول غير صحيح، يرجى التحقق والمحاولة مرة أخرى.": "Incorrect PIN. Please check and try again.",
+    "دخول إلى البوابة ←": "Enter Portal →",
+    "تسجيل خروج": "Log out",
+    "النماذج الميدانية والرقابة ولوحة التحكم والتقارير الأسبوعية": "Field forms, supervision, dashboard and weekly reports",
+    "منظومة إدارة السلامة والصحة المهنية والبيئة بمشاريع المياه والبنية التحتية": "HSSE management system for water and infrastructure projects",
+    "ميداني يومي": "Daily field",
+    "تقارير الزيارات الميدانية": "Field Visit Reports",
+    "إعداد تقارير الزيارات اليومية ورفع الصور الميدانية وحفظها في السحابة.": "Prepare daily visit reports, upload field photos and save them to the cloud.",
+    "فتح النموذج ←": "Open form →",
+    "رصد فوري": "Instant reporting",
+    "سجل ملاحظات السلامة": "Safety Observations Log",
+    "رصد وتوثيق ملاحظات السلامة (56 بنداً) مع الإجراء التصحيحي والتوقيع والصور.": "Record and document safety observations (56 items) with corrective action, signature and photos.",
+    "فتح السجل ←": "Open log →",
+    "لائحة الجزاءات": "Penalty schedule",
+    "ضبط المخالفات والجزاءات": "Violations & Penalties",
+    "نموذج 00_BS01_FM_026.01_03 بالبنود الـ 56 والغرامات والمهل والصور المرفقة.": "Form 00_BS01_FM_026.01_03 with the 56 items, fines, deadlines and attached photos.",
+    "فتح الضبط ←": "Open violations →",
+    "إجراء عاجل": "Urgent action",
+    "أوامر إيقاف العمل (SWO)": "Stop Work Orders (SWO)",
+    "إصدار أوامر إيقاف العمل الفورية المعتمدة مع البنود والتوقيع والصور.": "Issue approved immediate stop-work orders with items, signature and photos.",
+    "إصدار أمر ←": "Issue order →",
+    "قوائم التحقق": "Checklists",
+    "عمليات التفتيش (Inspections)": "Inspections",
+    "قوائم التحقق الميدانية المعتمدة (الغازات، PPE، المعدات، الطوارئ، السقالات، الحفريات).": "Approved field checklists (gas, PPE, equipment, emergency, scaffolding, excavations).",
+    "فتح عمليات التفتيش ←": "Open inspections →",
+    "تحليل الأداء": "Performance",
+    "لوحة تحكم المقاول والاستشاري": "Contractor & Consultant Dashboard",
+    "متابعة الامتثال والملاحظات ونقص TBT والزيارات الميدانية والفجوات الأسبوعية.": "Track compliance, observations, TBT gaps, field visits and weekly gaps.",
+    "عرض اللوحة ←": "View dashboard →",
+    "تقرير أسبوعي": "Weekly report",
+    "تسليم الإحصائيات الأسبوعية": "Weekly Statistics Submission",
+    "نموذج رفع التقارير الأسبوعية للمقاولين وتحديث مؤشر الامتثال والداشبورد تلقائياً.": "Contractor weekly reporting form that updates the compliance index and dashboard automatically.",
+    "بوابة Google": "Google portal",
+    "المنصة التفاعلية والداشبورد": "Interactive Platform & Dashboard",
+    "الوصول إلى منصة وحدة أعمال الباحة ولوحات المؤشرات والخدمات السحابية.": "Access the Al-Baha Business Unit platform, indicator dashboards and cloud services.",
+    "الانتقال للمنصة ←": "Go to platform →",
+    "السجل السحابي": "Cloud records",
+    "أرشيف التقارير والصور": "Reports & Photos Archive",
+    "استعراض جميع التقارير والصور المحفوظة في السحابة والبحث حسب العضو والمشروع.": "Browse all cloud-saved reports and photos, searchable by member and project.",
+    "تصفح الأرشيف ←": "Browse archive →",
+    "إدارة السلامة والصحة المهنية والبيئة (HSSE) • وحدة أعمال الباحة – شركة مجموعة العمرو للاستشارات الهندسية": "Health, Safety & Environment (HSSE) • Al-Baha Business Unit – Al-Amro Group Engineering Consultants",
+    "أدخل رمز الدخول...": "Enter your PIN...",
+    "إظهار / إخفاء رمز الدخول": "Show / hide PIN",
+    "إظهار / إخفاء الرمز": "Show / hide PIN"
+  };
+  var AR = {};
+  Object.keys(EN).forEach(function(k){ AR[EN[k]] = k; });
+  var TITLES = { ar: "بوابة السلامة والصحة المهنية – وحدة أعمال الباحة",
+                 en: "Occupational Safety & Health Portal – Al-Baha Business Unit" };
+
+  function apply(lang){
+    var map = lang === "en" ? EN : AR;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var p = n.parentElement;
+        if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE") return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      var t = n.nodeValue.trim();
+      if (map[t]) n.nodeValue = n.nodeValue.replace(t, map[t]);
+      if (lang === "en" && t.indexOf("مرحباً:") === 0) n.nodeValue = n.nodeValue.replace("مرحباً:", "Welcome:");
+      if (lang === "ar" && t.indexOf("Welcome:") === 0) n.nodeValue = n.nodeValue.replace("Welcome:", "مرحباً:");
+    });
+    document.querySelectorAll("[placeholder]").forEach(function(el){
+      if (map[el.placeholder]) el.placeholder = map[el.placeholder];
+    });
+    document.querySelectorAll("[aria-label]").forEach(function(el){
+      var v = el.getAttribute("aria-label");
+      if (map[v]) el.setAttribute("aria-label", map[v]);
+    });
+    var badge = document.getElementById("todayBadge");
+    if (badge) badge.textContent = new Date().toLocaleDateString(
+      lang === "en" ? "en-GB" : "ar-SA-u-nu-latn",
+      { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    document.title = TITLES[lang];
+  }
+
+  function setLang(lang){
+    localStorage.setItem("hse_lang", lang);
+    document.documentElement.lang = lang === "en" ? "en" : "ar";
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    var btn = document.getElementById("langToggle");
+    if (btn) btn.textContent = lang === "en" ? "عربي" : "EN";
+    apply(lang);
+  }
+
+  var btn = document.getElementById("langToggle");
+  if (btn) btn.addEventListener("click", function(){
+    setLang(localStorage.getItem("hse_lang") === "en" ? "ar" : "en");
+  });
+  setLang(localStorage.getItem("hse_lang") === "en" ? "en" : "ar");
+})();
 </script>
 </body>
 </html>
