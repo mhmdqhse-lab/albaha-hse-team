@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المقاول والاستشاري - وحدة أعمال الباحة</title>
+<meta name="description" content="لوحة متابعة الامتثال والملاحظات والزيارات الميدانية - بوابة السلامة والصحة المهنية، وحدة أعمال الباحة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b12; --panel:#0d1420; --panel2:#111a29; --line:#1e2a3d;
+    --text:#e8eef6; --muted:#8fa3b8; --cyan:#38bdf8; --green:#34d399;
+    --yellow:#fbbf24; --red:#f87171; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--text);
+    font-family:'Sakkal Majalla','IBM Plex Sans Arabic','Cairo',sans-serif;
+    background:
+      radial-gradient(900px 420px at 85% -10%,rgba(56,189,248,.14),transparent 60%),
+      radial-gradient(800px 420px at 5% 0%,rgba(52,211,153,.10),transparent 60%),
+      var(--bg)}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 38px}
+  .mono{font-family:'IBM Plex Mono',monospace;direction:ltr;unicode-bidi:embed}
+  /* top status bar */
+  .topbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+    background:rgba(13,20,32,.82);border:1px solid var(--line);border-radius:16px;padding:14px 18px;
+    backdrop-filter:blur(8px)}
+  .brand{display:flex;align-items:center;gap:14px;min-width:260px}
+  .logo{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+    background:linear-gradient(140deg,rgba(52,211,153,.20),rgba(56,189,248,.16));
+    border:1px solid rgba(56,189,248,.45);box-shadow:0 0 22px rgba(56,189,248,.18)}
+  .brand h1{margin:0;font-size:22px;line-height:1.3}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
+  .status{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+    background:var(--panel2);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+  .pulse{width:9px;height:9px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 0 0 rgba(52,211,153,.55);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+  /* KPI strip */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+  .kpi{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+  .kpi.g::after{background:var(--green)} .kpi.y::after{background:var(--yellow)} .kpi.r::after{background:var(--red)}
+  .kpi .label{color:var(--muted);font-size:14px;font-weight:700}
+  .kpi .value{font-size:30px;font-weight:700;margin-top:6px}
+  .kpi .hint{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.7}
+  /* sections */
+  section{margin-top:28px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .sec-head h2{margin:0;font-size:21px}
+  .sec-head .tag{color:var(--cyan);font-weight:700;font-size:13px;letter-spacing:.4px}
+  .sec-head p{margin:0;color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:14px}
+  a.card{display:flex;flex-direction:column;background:linear-gradient(165deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:inherit;
+    min-height:178px;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+  a.card:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.55);
+    box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 1px rgba(56,189,248,.15)}
+  a.card:focus-visible{outline:3px solid rgba(56,189,248,.55);outline-offset:2px}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.30);color:var(--cyan)}
+  .warn .icon{background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.35);color:var(--yellow)}
+  .danger .icon{background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.38);color:var(--red)}
+  .ok .icon{background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.35);color:var(--green)}
+  .state{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--green)}
+  .warn .state{color:var(--yellow)} .danger .state{color:var(--red)}
+  .state i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+  .card h3{margin:14px 0 6px;font-size:19px}
+  .card p{margin:0;color:var(--muted);line-height:1.8;flex:1}
+  .go{margin-top:14px;font-weight:700;color:var(--cyan)}
+  .note{margin-top:24px;border:1px solid rgba(251,191,36,.40);background:rgba(251,191,36,.07);
+    border-radius:14px;padding:15px 18px;line-height:1.9;color:#fde9bd}
+  .back{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;
+    background:linear-gradient(120deg,#0e7490,#059669);color:#fff;text-decoration:none;
+    font-weight:700;border-radius:12px;padding:12px 24px;box-shadow:0 8px 22px rgba(14,116,144,.30)}
+  footer{text-align:center;color:var(--muted);margin-top:28px;font-size:14px;line-height:1.9}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <h1>لوحة تحكم المقاول والاستشاري</h1>
+        <p>HSSE Control — وحدة أعمال الباحة • مجموعة العمرو | شركة المياه الوطنية</p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="chip"><span class="pulse"></span> النظام نشط</span>
+      <span class="chip mono" id="clock">--:--:--</span>
+      <span class="chip" id="todayBadge">—</span>
+    </div>
+  </header>
+
+  <div class="kpis" aria-label="مؤشرات المتابعة">
+    <div class="kpi g"><div class="label">مؤشر الامتثال</div><div class="value">المنصة التفاعلية</div>
+      <div class="hint">المؤشرات التفصيلية تُدار عبر منصة المؤشرات الأسبوعية.</div></div>
+    <div class="kpi y"><div class="label">الملاحظات والإجراءات التصحيحية</div><div class="value">56 بنداً</div>
+      <div class="hint">رصد الملاحظات ومتابعة الإغلاق من سجل ملاحظات السلامة.</div></div>
+    <div class="kpi"><div class="label">الرقابة الميدانية</div><div class="value">يومي / ليلي</div>
+      <div class="hint">تقارير الزيارات وعمليات التفتيش المعتمدة والصور الميدانية.</div></div>
+    <div class="kpi r"><div class="label">التدخل عند الخطر</div><div class="value">SWO</div>
+      <div class="hint">أوامر إيقاف العمل الفورية وضبط المخالفات والجزاءات.</div></div>
+  </div>
+
+  <section aria-labelledby="perf">
+    <div class="sec-head"><span class="tag mono">01 / PERFORMANCE</span><h2 id="perf">متابعة الأداء والامتثال</h2>
+      <p>المؤشرات والفجوات الأسبوعية وأرشيف الأدلة</p></div>
+    <div class="grid">
+      <a class="card ok" href="https://sites.google.com/view/albaha-hse-mhmd/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9?authuser=0" target="_blank" rel="noopener">
+        <div class="card-top"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+        <span class="state"><i></i>متصل</span></div>
+        <h3>المنصة التفاعلية ولوحات المؤشرات</h3>
+        <p>مؤشرات الامتثال ولوحات متابعة المقاولين والخدمات السحابية.</p>
+        <div class="go">فتح المنصة ←</div></a>
+      <a class="card" href="https://forms.gle/jrFMMwHHftoMuVa19" target="_blank" rel="noopener">
+        <div class="card-top"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <span class="state"><i></i>أسبوعي</span></div>
+        <h3>الإحصائيات الأسبوعية</h3>
+        <p>رفع تقارير المقاولين الأسبوعية وتحديث مؤشر الامتثال والفجوات.</p>
+        <div class="go">فتح النموذج ←</div></a>
+      <a class="card" href="archive.html">
+        <div class="card-top"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div>
+        <span class="state"><i></i>سحابي</span></div>
+        <h3>أرشيف التقارير والصور</h3>
+        <p>الأدلة المحفوظة في السحابة، والبحث حسب العضو والمشروع والمقاول.</p>
+        <div class="go">تصفح الأرشيف ←</div></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="field">
+    <div class="sec-head"><span class="tag mono">02 / FIELD OPS</span><h2 id="field">الرقابة الميدانية</h2>
+      <p>الرصد اليومي والإجراءات التصحيحية والإغلاق</p></div>
+    <div class="grid">
+      <a class="card warn" href="observations.html">
+        <div class="card-top"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.5 20h19L12 4z"/><path d="M12 10v4M12 17.5v.5"/></svg></div>
+        <span class="state"><i></i>متابعة</span></div>
+        <h3>سجل ملاحظات السلامة</h3>
+        <p>رصد وتوثيق الملاحظات (56 بنداً) مع الإجراء التصحيحي والتوقيع والصور ومتابعة الإغلاق.</p>
+        <div class="go">فتح السجل ←</div></a>
+      <a class="card" href="visit-report.html">
+        <div class="card-top"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <span class="state"><i></i>يومي</span></div>
+        <h3>تقارير الزيارات الميدانية</h3>
+        <p>تقارير الزيارات اليومية النهارية والليلية ورفع الصور الميدانية.</p>
+        <div class="go">فتح النموذج ←</div></a>
+      <a class="card" href="inspections.html">
+        <div class="card-top"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 016 0M9 13l2 2 4-4"/></svg></div>
+        <span class="state"><i></i>معتمد</span></div>
+        <h3>عمليات التفتيش</h3>
+        <p>قوائم التحقق المعتمدة: الغازات، مهمات الوقاية، المعدات، الطوارئ، السقالات، الحفريات.</p>
+        <div class="go">فتح عمليات التفتيش ←</div></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="control">
+    <div class="sec-head"><span class="tag mono">03 / ENFORCEMENT</span><h2 id="control">الضبط والتدخل</h2>
+      <p>المخالفات والجزاءات وإيقاف العمل عند الخطر</p></div>
+    <div class="grid">
+      <a class="card warn" href="violations.html">
+        <div class="card-top"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 01-4 0zM17 13l2-6 2 6a3.5 3.5 0 01-4 0z"/></svg></div>
+        <span class="state"><i></i>ضبط</span></div>
+        <h3>ضبط المخالفات والجزاءات</h3>
+        <p>نموذج 00_BS01_FM_026.01_03 بالبنود الـ56 والغرامات والمهل والصور المرفقة.</p>
+        <div class="go">فتح الضبط ←</div></a>
+      <a class="card danger" href="stop-work.html">
+        <div class="card-top"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 8h8v8H8z"/></svg></div>
+        <span class="state"><i></i>فوري</span></div>
+        <h3>أوامر إيقاف العمل SWO</h3>
+        <p>إصدار أوامر الإيقاف الفورية المعتمدة مع البنود والتوقيع والصور.</p>
+        <div class="go">إصدار أمر ←</div></a>
+    </div>
+  </section>
+
+  <div class="note"><strong>ملاحظة:</strong> مؤشرات الامتثال التفصيلية تُدار حالياً عبر المنصة التفاعلية ونموذج الإحصائيات الأسبوعية، وهذه اللوحة تجمع مداخلها ومداخل الرقابة الميدانية في مكان واحد حتى تُبنى لوحة مؤشرات داخلية موحدة.</div>
+
+  <a class="back" href="index.html">← العودة إلى بوابة السلامة</a>
+  <footer>إدارة السلامة والصحة المهنية والبيئة (HSSE) • وحدة أعمال الباحة<br>شركة مجموعة العمرو للاستشارات الهندسية</footer>
+</main>
+<script>
+  (function(){
+    var d=document.getElementById('todayBadge');
+    if(d){ d.textContent=new Date().toLocaleDateString('ar-SA-u-nu-latn',
+      {weekday:'long',year:'numeric',month:'long',day:'numeric'}); }
+    var c=document.getElementById('clock');
+    function tick(){ if(c){ c.textContent=new Date().toLocaleTimeString('en-GB'); } }
+    tick(); setInterval(tick,1000);
+  })();
+</script>
+</body>
+</html>
