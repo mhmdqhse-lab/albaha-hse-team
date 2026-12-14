@@ -190,6 +190,72 @@
 }
 @media print { .lang-toggle { display:none !important; } }
 </style>
+
+<style id="hse-theme-toggle">
+@media screen {
+  body { padding-top: 14px !important; padding-bottom: 84px !important; }
+  .lang-toggle, #themeToggle {
+    position: fixed !important; top: auto !important; bottom: 16px !important; z-index: 999;
+    min-width: 60px; min-height: 48px; border-radius: 999px;
+    border: 2px solid #0077b6 !important; background: #ffffff !important; color: #005582 !important;
+    font-family: inherit; font-weight: 800; font-size: 16px; cursor: pointer; padding: 8px 18px;
+    box-shadow: 0 8px 22px rgba(0,60,90,.28) !important; }
+  .lang-toggle { inset-inline-start: 16px !important; }
+  #themeToggle { inset-inline-start: 104px !important; }
+  .lang-toggle:hover, #themeToggle:hover { background: #e6f3fa !important; }
+  .lang-toggle:focus-visible, #themeToggle:focus-visible {
+    outline: 3px solid rgba(0,119,182,.5); outline-offset: 2px; }
+
+  /* ===== Dark mode ===== */
+  html[data-theme="dark"] body {
+    background: radial-gradient(900px 420px at 85% -10%, rgba(56,189,248,.14), transparent 60%),
+      radial-gradient(800px 420px at 5% 0%, rgba(52,211,153,.10), transparent 60%), #070b12 !important;
+    color: #e8eef6 !important; }
+  html[data-theme="dark"] .card, html[data-theme="dark"] .mode-selector-card,
+  html[data-theme="dark"] .record-card, html[data-theme="dark"] .container,
+  html[data-theme="dark"] .kpi, html[data-theme="dark"] a.card {
+    background: linear-gradient(165deg,#111a29,#0d1420) !important;
+    border: 1px solid #1e2a3d !important; color: #e8eef6 !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.35) !important; }
+  html[data-theme="dark"] .section-title, html[data-theme="dark"] .sec-head h2 {
+    color: #38bdf8 !important; border-bottom-color: #1e2a3d !important; }
+  html[data-theme="dark"] .sub-label, html[data-theme="dark"] label { color: #c7d5e4 !important; }
+  html[data-theme="dark"] .section-sub, html[data-theme="dark"] .kpi .label,
+  html[data-theme="dark"] .kpi .hint, html[data-theme="dark"] .card p,
+  html[data-theme="dark"] .sec-head p, html[data-theme="dark"] .portal-footer,
+  html[data-theme="dark"] footer { color: #8fa3b8 !important; }
+  html[data-theme="dark"] select, html[data-theme="dark"] input[type="text"],
+  html[data-theme="dark"] input[type="date"], html[data-theme="dark"] input[type="time"],
+  html[data-theme="dark"] input[type="number"], html[data-theme="dark"] input[type="tel"],
+  html[data-theme="dark"] input[type="email"], html[data-theme="dark"] input[type="password"],
+  html[data-theme="dark"] input[type="search"], html[data-theme="dark"] textarea {
+    background: #0d1420 !important; color: #e8eef6 !important;
+    border-color: #2b3d55 !important; color-scheme: dark; }
+  html[data-theme="dark"] .obs-entry-box, html[data-theme="dark"] .vio-entry-box,
+  html[data-theme="dark"] .stop-reason-box, html[data-theme="dark"] .notes-list,
+  html[data-theme="dark"] .preview-box, html[data-theme="dark"] .project-info,
+  html[data-theme="dark"] .filter-info, html[data-theme="dark"] .search-box,
+  html[data-theme="dark"] .record-summary, html[data-theme="dark"] .record-meta,
+  html[data-theme="dark"] .empty-state {
+    background: #0d1420 !important; border-color: #2b3d55 !important; color: #e8eef6 !important; }
+  html[data-theme="dark"] .btn-media { background: rgba(56,189,248,.10) !important;
+    color: #7dd3fc !important; border-color: rgba(56,189,248,.45) !important; }
+  html[data-theme="dark"] .btn-media.cam { background: rgba(52,211,153,.10) !important;
+    color: #6ee7b7 !important; border-color: rgba(52,211,153,.45) !important; }
+  html[data-theme="dark"] .btn-small, html[data-theme="dark"] .btn-reset {
+    background: #16233a !important; color: #dbe7f3 !important; border-color: #2b3d55 !important; }
+  html[data-theme="dark"] .doc-preview-wrap { background: #0d1420 !important; border-color: #1e2a3d !important; }
+  html[data-theme="dark"] .user-banner { background: linear-gradient(165deg,#111a29,#0d1420) !important;
+    border-color: #1e2a3d !important; color: #e8eef6 !important; }
+  html[data-theme="dark"] .note { background: rgba(251,191,36,.08) !important;
+    border-color: rgba(251,191,36,.4) !important; color: #fde9bd !important; }
+  html[data-theme="dark"] .lang-toggle, html[data-theme="dark"] #themeToggle {
+    background: #0d1420 !important; border-color: rgba(56,189,248,.55) !important; color: #e8eef6 !important; }
+  /* official sheets stay white in both modes */
+  .pmf-page, .sig-pad-wrapper, .sw-page { background: #ffffff !important; color: #000000 !important; }
+}
+@media print { .lang-toggle, #themeToggle { display: none !important; } }
+</style>
 </head>
 <body>
 <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language / تبديل اللغة">EN</button>
@@ -947,6 +1013,31 @@
     clearTimeout(timer);
     timer = setTimeout(function(){ apply(current); }, 250);
   }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+<script>
+(function(){
+  function setTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("hse_theme", t); } catch(e) {}
+    var b = document.getElementById("themeToggle");
+    if (b) {
+      b.textContent = t === "dark" ? "☀️" : "🌙";
+      b.setAttribute("aria-label", t === "dark" ? "الوضع الفاتح / Light mode" : "الوضع الداكن / Dark mode");
+      b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    }
+  }
+  var btn = document.createElement("button");
+  btn.id = "themeToggle";
+  btn.type = "button";
+  document.body.appendChild(btn);
+  btn.addEventListener("click", function(){
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  var saved = "light";
+  try { saved = localStorage.getItem("hse_theme") || "light"; } catch(e) {}
+  setTheme(saved === "dark" ? "dark" : "light");
 })();
 </script>
 </body>
