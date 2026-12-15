@@ -415,6 +415,10 @@
 
   <label class="section-title" style="margin-top:14px;">ملاحظات إضافية (كتابة أو إملاء صوتي)</label>
   <textarea id="extraNotes" rows="3" placeholder="اكتب كل ملاحظة إضافية في سطر جديد..." oninput="generatePreview()"></textarea>
+  <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <button type="button" id="dictateBtn" class="action-btn btn-small" style="min-height:48px;">🎙️ إملاء صوتي</button>
+    <span id="dictateStatus" style="font-size:14px;"></span>
+  </div>
 </div>
 
 <div class="card">
@@ -1034,6 +1038,47 @@
   window.addEventListener("appinstalled", function(){
     var b = document.getElementById("installApp"); if (b) b.remove();
   });
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById("dictateBtn"), status=document.getElementById("dictateStatus"),
+      box=document.getElementById("extraNotes");
+  if(!btn||!box) return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    btn.addEventListener("click",function(){
+      status.textContent="المتصفح لا يدعم الإملاء هنا. اضغط داخل الخانة واستخدم زر الميكروفون في لوحة مفاتيح الهاتف.";
+      box.focus();
+    });
+    return;
+  }
+  var rec=new SR(), listening=false;
+  rec.lang=(document.documentElement.lang==="en")?"en-US":"ar-SA";
+  rec.interimResults=false; rec.continuous=false;
+  btn.addEventListener("click",function(){
+    if(listening){ rec.stop(); return; }
+    rec.lang=(document.documentElement.lang==="en")?"en-US":"ar-SA";
+    try{ rec.start(); }catch(e){ status.textContent="تعذر بدء الإملاء، حاول مرة أخرى."; }
+  });
+  rec.onstart=function(){ listening=true; btn.textContent="⏹️ إيقاف الإملاء"; status.textContent="🎙️ جارٍ الاستماع... تحدث الآن"; };
+  rec.onresult=function(ev){
+    var text="";
+    for(var i=ev.resultIndex;i<ev.results.length;i++){ if(ev.results[i].isFinal) text+=ev.results[i][0].transcript; }
+    text=text.trim();
+    if(text){
+      box.value=(box.value?box.value.replace(/\s+$/,"")+"\n":"")+text;
+      box.dispatchEvent(new Event("input",{bubbles:true}));
+      status.textContent="تمت إضافة الإملاء ✓";
+    }
+  };
+  rec.onerror=function(ev){
+    status.textContent=(ev.error==="not-allowed"||ev.error==="service-not-allowed")
+      ?"لم يُسمح بالميكروفون. فعّل إذن الميكروفون للمتصفح، أو استخدم ميكروفون لوحة المفاتيح."
+      :"تعذر الإملاء ("+ev.error+"). جرّب ميكروفون لوحة مفاتيح الهاتف داخل الخانة.";
+  };
+  rec.onend=function(){ listening=false; btn.textContent="🎙️ إملاء صوتي"; };
 })();
 </script>
 </body>
