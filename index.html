@@ -635,6 +635,91 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بوابة السلامة">
 <link rel="apple-touch-icon" href="icon.svg">
+
+<style id="mobile-layout-button-colors">
+/* ===== Mobile layout guard + calm world-class button colors ===== */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video{max-width:100%}
+.page-wrap{width:100%;max-width:1120px}
+.hero-brand{min-width:min(260px,100%)}
+.tools-grid{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+#smartDash{max-width:100%}
+#smartDash .grid>*{min-width:0}
+#smartDash .launch>*{min-width:0}
+#smartDash select.pill{max-width:100%;text-overflow:ellipsis}
+#smartDash .comp>span:first-child{min-width:0!important;flex:0 1 118px}
+#smartDash .score{min-width:44px}
+#smartDash .risk .row{gap:8px;flex-wrap:wrap}
+
+/* Calm navy / teal / gold gradients — red reserved for SWO */
+.card-visit{background:linear-gradient(135deg,#0F2942,#00859E)}
+.card-obs{background:linear-gradient(135deg,#144A6E,#00859E)}
+.card-vio{background:linear-gradient(135deg,#0F2942,#2E6E8E)}
+.card-stop{background:linear-gradient(135deg,#8F1D14,#D92D20)}
+.card-insp{background:linear-gradient(135deg,#00697E,#00859E)}
+.card-dash{background:linear-gradient(135deg,#0F2942,#1D4E6B)}
+.card-weekly{background:linear-gradient(135deg,#00859E,#35A3B8)}
+.card-cloud{background:linear-gradient(135deg,#12314D,#00697E)}
+.card-workshop{background:linear-gradient(135deg,#8A6D3B,#C5A880)}
+.card-arch{background:linear-gradient(135deg,#6E5636,#B49B72)}
+.btn-primary{background:linear-gradient(120deg,#0F2942,#00859E)!important;
+  box-shadow:0 8px 20px rgba(15,41,66,.28)!important}
+.login-icon,.user-avatar{background:linear-gradient(135deg,#0F2942,#00859E)}
+.hero{background:linear-gradient(135deg,#0F2942 0%,#144A6E 55%,#00859E 100%)}
+#smartDash .lcard{background:linear-gradient(160deg,#FFFFFF,#EEF5F8);
+  border:1px solid #D7E6EE;box-shadow:0 4px 14px -8px rgba(15,41,66,.25)}
+#smartDash .lcard:hover{border-color:#00859E}
+#smartDash .lcard .ic{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;
+  border-radius:14px;color:#fff;background:linear-gradient(145deg,#0F2942,#00859E);
+  box-shadow:0 6px 16px -6px rgba(0,133,158,.65)}
+#smartDash .lcard .ic .icn{width:27px;height:27px}
+#smartDash .lcard.swo{background:linear-gradient(160deg,#FFF7F6,#FDECEA);border:1.5px solid #D92D20}
+#smartDash .lcard.swo .ic{background:linear-gradient(145deg,#8F1D14,#D92D20);color:#fff;
+  box-shadow:0 6px 16px -6px rgba(217,45,32,.6)}
+#smartDash .pill{background:linear-gradient(120deg,#0F2942,#144A6E)}
+#smartDash .btn{background:linear-gradient(120deg,#0F2942,#00859E)}
+html[data-theme="dark"] #smartDash .lcard{background:linear-gradient(160deg,#111A29,#0D1420);border-color:#1E2A3D}
+html[data-theme="dark"] #smartDash .lcard.swo{background:linear-gradient(160deg,#2A1414,#1C0F0F)}
+#smartDash.outdoor .lcard{background:#fff;border:2.5px solid #000}
+#smartDash.outdoor .lcard .ic{background:#000;box-shadow:none}
+#smartDash.outdoor .lcard.swo{border-color:#D92D20}
+
+@media (max-width:640px){
+  body{padding:12px 10px 84px!important}
+  .hero{padding:18px 14px}
+  .hero-content{gap:12px}
+  .hero-brand{gap:12px;min-width:0}
+  .hero-emblem{width:50px;height:50px;border-radius:13px}
+  .hero h1{font-size:18px}
+  .hero-pills{align-items:flex-start;width:100%}
+  .card{padding:16px 13px}
+  .login-card{padding:20px 15px}
+  .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tool-card{padding:13px 11px;min-height:0;border-radius:14px}
+  .tool-card h3{font-size:14.5px;line-height:1.45}
+  .tool-card p{font-size:11.5px;line-height:1.5}
+  .tool-icon-box{width:36px;height:36px;font-size:18px;border-radius:10px}
+  .tool-tag{font-size:10px;padding:2px 7px}
+  .tool-arrow{font-size:11.5px;margin-top:9px}
+  .user-banner{padding:12px 13px}
+  #smartDash .hero{padding:18px 15px;border-radius:16px}
+  #smartDash .card{padding:16px 13px;border-radius:15px}
+  #smartDash .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  #smartDash .launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #smartDash .lcard{padding:14px 8px}
+  #smartDash .lcard b{font-size:13px}
+  #smartDash .sd-controls{gap:7px}
+  #smartDash .pill{font-size:12.5px;padding:7px 11px}
+  #smartDash select.pill{flex:1 1 100%;width:100%}
+  #smartDash .comp{gap:7px;font-size:12.5px}
+  #smartDash .comp>span:first-child{flex-basis:92px}
+}
+@media (max-width:360px){
+  .tools-grid,#smartDash .launch{gap:8px}
+  .tool-card p{display:none}
+}
+</style>
 </head>
 <body>
 <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language / تبديل اللغة">EN</button>
@@ -724,7 +809,7 @@
 }
 #smartDash *{box-sizing:border-box}
 #smartDash{font-size:15px;color:var(--text)}
-#smartDash h1,h2,h3,.num{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif}
+#smartDash h1,#smartDash h2,#smartDash h3,#smartDash .num{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif}
 #smartDash a{color:inherit;text-decoration:none}
 #smartDash .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
 #smartDash .pill:hover{background:rgba(255,255,255,.22)}
@@ -778,8 +863,8 @@
 #smartDash.outdoor .card,#smartDash.outdoor .kpi,#smartDash.outdoor .task,#smartDash.outdoor .lcard{border:2.5px solid #000;box-shadow:none}
 #smartDash.outdoor .kpi .lbl,#smartDash.outdoor .card .hint,#smartDash.outdoor .task small,#smartDash.outdoor .lcard small{color:#000;font-weight:700}
 #smartDash.outdoor .btn{background:#000}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.launch{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.kpis{grid-template-columns:1fr}.task{flex-wrap:wrap}.btn{margin-inline-start:0;width:100%}}
+@media(max-width:900px){#smartDash .kpis{grid-template-columns:repeat(2,1fr)}#smartDash .grid{grid-template-columns:1fr}#smartDash .launch{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){#smartDash .kpis{grid-template-columns:1fr}#smartDash .task{flex-wrap:wrap}#smartDash .btn{margin-inline-start:0;width:100%}}
 /* ===== Unified world-class identity (app chrome only) ===== */
 #smartDash{--navy:#0F2942;--teal:#00859E;--gold:#C5A880;--bg:#F4F7FA;--card:#fff;
  --border:#E2E8F0;--bd:#E2E8F0;--red:#D92D20;--amber:#F79009;--green:#12B76A;
@@ -788,14 +873,9 @@
  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #smartDash .eyebrow{font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.14em;
  color:var(--gold);text-transform:uppercase}
- color:#fff;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--gold),var(--teal)) 1}
- background:linear-gradient(145deg,var(--teal),#00697E);color:#fff;
- box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 16px -6px rgba(0,133,158,.7)}
-#smartDash .card,.kpi{border-color:#E2E8F0}
+#smartDash .card,#smartDash .kpi{border-color:#E2E8F0}
 ::selection{background:rgba(0,133,158,.25)}
 :focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
- border-bottom:3px solid;border-image:linear-gradient(90deg,var(--gold),var(--teal)) 1}
- box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 16px -6px rgba(0,133,158,.7)}
 #smartDash .hero{position:relative;border:1px solid rgba(255,255,255,.14)}
 #smartDash .hero::after{content:"";position:absolute;inset-inline:26px;bottom:0;height:3px;border-radius:3px;
  background:linear-gradient(90deg,var(--gold),transparent)}
