@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة المقاولين – السلامة والصحة المهنية | وحدة أعمال الباحة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2942;--teal:#00859E;--bg:#F4F7FA;--card:#fff;--ink:#16283a;--mut:#64748b;--bd:#dbe4ec;--red:#D92D20;--amber:#F79009;--green:#12B76A}
+*{box-sizing:border-box;font-family:'IBM Plex Sans Arabic','Cairo',sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.cairo{font-family:'Cairo',sans-serif}
+.top{background:linear-gradient(135deg,var(--navy),#123a5c);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top .brand{font-weight:900;font-size:17px}.top .sub{font-size:12px;opacity:.85}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(15,41,66,.05);margin-bottom:16px}
+.login{max-width:480px;margin:36px auto}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--bd);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
+.btn{display:inline-block;border:0;border-radius:11px;padding:12px 20px;font-weight:800;font-size:15px;cursor:pointer;font-family:'Cairo',sans-serif}
+.btn-p{background:linear-gradient(135deg,var(--teal),#0a7d5a);color:#fff;width:100%}
+.btn-s{background:#eef4f8;color:var(--navy);border:1px solid var(--bd)}
+.btn-g{background:var(--green);color:#fff}.btn-r{background:var(--red);color:#fff}
+.hint{font-size:12.5px;color:var(--mut);margin-top:10px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px;text-align:center}
+.kpi .n{font-size:30px;font-weight:900;font-family:'Cairo',sans-serif}
+.kpi .t{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e8eef3;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:99px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1.5px solid var(--bd);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif;font-size:14px}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.obs{border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff;cursor:pointer}
+.obs:hover{border-color:var(--teal)}
+.chip{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800}
+.c-open{background:#fef3e2;color:#b54708}.c-wait{background:#e0f2f7;color:#00607a}.c-closed{background:#e6f7ef;color:#027a48}.c-rej{background:#fdecea;color:var(--red)}
+.meta{font-size:13px;color:var(--mut);margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid var(--bd)}
+.ph{width:92px;height:92px;border-radius:10px;background:#eef4f8;border:1.5px dashed #b9c9d6;display:flex;align-items:center;justify-content:center;font-size:26px}
+#sig{width:100%;height:150px;border:1.5px dashed #b9c9d6;border-radius:12px;background:#fff;touch-action:none}
+.cat{border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;background:#fff;overflow:hidden}
+.cat>button{width:100%;text-align:right;background:#f8fbfd;border:0;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:'Cairo',sans-serif;color:var(--navy);display:flex;justify-content:space-between;gap:8px}
+.cat .body{display:none;padding:14px 16px;border-top:1px solid var(--bd)}
+.cat.open .body{display:block}
+.path{font-size:12.5px;color:var(--teal);font-weight:700;background:#eef7fa;border-radius:8px;padding:8px 10px;margin:10px 0;word-break:break-word}
+.uprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.uprow .btn{padding:10px 16px;font-size:14px}
+.prog{height:8px;background:#e8eef3;border-radius:99px;overflow:hidden;margin-top:10px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.done{font-size:13px;color:#027a48;font-weight:700;margin-top:8px}
+.audit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.audit-item{border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:13px;font-weight:700;text-align:center;background:#fbfdff}
+.audit-item small{display:block;color:var(--mut);font-weight:600;margin-top:3px}
+.note{background:#eef7fa;border:1px solid #c8e4ee;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;color:#00566b;margin-top:12px}
+.hidden{display:none!important}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+
+/* ===== Unified world-class identity (app chrome only) ===== */
+:root{--navy:#0F2942;--teal:#00859E;--gold:#C5A880;--bg:#F4F7FA;--card:#fff;
+ --border:#E2E8F0;--bd:#E2E8F0;--red:#D92D20;--amber:#F79009;--green:#12B76A;
+ --shadow:0 1px 2px rgba(15,41,66,.05),0 8px 24px -12px rgba(15,41,66,.18)}
+.icn{width:1.15em;height:1.15em;vertical-align:-.22em;fill:none;stroke:currentColor;
+ stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.eyebrow{font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.14em;
+ color:var(--gold);text-transform:uppercase}
+.brandbar{position:relative;background:linear-gradient(120deg,#0B1E33,var(--navy) 55%,#123A5C);
+ color:#fff;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--gold),var(--teal)) 1}
+.brandmark{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
+ background:linear-gradient(145deg,var(--teal),#00697E);color:#fff;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 16px -6px rgba(0,133,158,.7)}
+.brandmark .icn{width:26px;height:26px}
+.card,.kpi{border-color:#E2E8F0}
+::selection{background:rgba(0,133,158,.25)}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
+
+.top{background:linear-gradient(120deg,#0B1E33,var(--navy) 55%,#123A5C);
+ border-bottom:3px solid;border-image:linear-gradient(90deg,var(--gold),var(--teal)) 1}
+.top .brand{font-family:'Cairo',sans-serif}
+.brandflex{display:flex;align-items:center;gap:13px}
+.kpi{box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .2s}
+.kpi:hover{transform:translateY(-3px)}
+.kpi::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;
+ background:linear-gradient(90deg,var(--gold),var(--teal))}
+.card{box-shadow:var(--shadow)}
+.btn{transition:.2s}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-p{background:linear-gradient(120deg,var(--teal),#00697E)}
+.tab{transition:.2s}.tab:hover{border-color:var(--teal);color:var(--navy)}
+.tab.on{background:var(--navy);color:#fff}
+.obs{transition:.2s}.obs:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.chip{border:1px solid currentColor}
+.cat>button:hover{background:#EEF5F8}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);
+ box-shadow:0 0 0 3px rgba(0,133,158,.18)}
+.login{border-top:3px solid var(--gold)}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandflex"><div class="brandmark"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><div>
+  <div class="eyebrow">Al-Amro · HSE Portal</div>
+  <div class="brand">مجموعة العمرو للاستشارات الهندسية</div>
+  <div class="sub">بوابة السلامة والصحة المهنية – وحدة أعمال الباحة · بوابة المقاولين</div></div></div>
+  <span class="pill" id="userPill">غير مسجل</span>
+</header>
+
+<!-- LOGIN -->
+<section class="wrap" id="loginView">
+  <div class="card login">
+    <h2 style="margin:0 0 4px;color:var(--navy)">دخول المقاول</h2>
+    <div class="meta">كل مقاول يرى مشروعه فقط: ملاحظاته، بنود تدقيقه، وملفاته في الدرايف.</div>
+    <label>اسم الشركة</label>
+    <input id="coName" value="شركة خزام ناصر الشهراني للمقاولات">
+    <label>اختصار المنطقة (منطقة المشروع)</label>
+    <select id="coRegion"><option>المخواة</option><option>قلوة</option><option>المندق</option><option>العقيق</option><option>القرى</option><option>الباحة</option></select>
+    <label>رمز الدخول الخاص</label>
+    <input id="coPin" type="password" inputmode="numeric" placeholder="••••">
+    <div style="height:16px"></div>
+    <button class="btn btn-p" onclick="login()">دخول البوابة</button>
+    <div class="hint">معاينة تجريبية: أي رمز دخول يعمل. المشروع: تنفيذ شبكات مياه وخزان بمركز ناوان – المخواة (141240033)</div>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="wrap hidden" id="homeView">
+  <h2 id="greet" style="color:var(--navy);margin:4px 0 2px"></h2>
+  <div class="meta" id="projLine" style="margin-bottom:14px"></div>
+  <div class="kpis">
+    <div class="kpi"><div class="n" style="color:var(--amber)" id="kOpen">3</div><div class="t">ملاحظات مفتوحة</div></div>
+    <div class="kpi"><div class="n" style="color:var(--red)">1</div><div class="t">تنتهي مهلتها اليوم</div></div>
+    <div class="kpi"><div class="n" style="color:var(--teal)" id="kWait">0</div><div class="t">بانتظار اعتماد الاستشاري</div></div>
+    <div class="kpi"><div class="n" style="color:var(--green)">62%</div><div class="t">اكتمال بنود التدقيق</div><div class="bar"><i style="width:62%"></i></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="showTab('obs',this)"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg> ملاحظات ومخالفات الاستشاري</button>
+    <button class="tab" onclick="showTab('data',this)"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg> بيانات مسؤول المقاول</button>
+    <button class="tab" onclick="showTab('up',this)"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg> رفع بنود التدقيق والمستندات</button>
+  </div>
+
+  <div id="tab-obs">
+    <div id="obsList"></div>
+    <div id="obsDetail" class="hidden"></div>
+  </div>
+
+  <div id="tab-data" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy)">بيانات مسؤول المقاول وفريق السلامة</h3>
+      <div class="grid2">
+        <div><label>اسم المسؤول</label><input id="dName" value="م. عماد ربيع"></div>
+        <div><label>البريد الإلكتروني</label><input id="dEmail" type="email" placeholder="name@company.com"></div>
+        <div><label>رقم الجوال</label><input id="dPhone" placeholder="05xxxxxxxx"></div>
+        <div><label>المسمى</label><input id="dTitle" value="مدير مشروع المقاول"></div>
+      </div>
+      <label>أعضاء فريق السلامة لدى المقاول (اسم – مسمى – بريد، كل عضو في سطر)</label>
+      <textarea id="dTeam" rows="3">م. أمير مصطفى – مهندس سلامة
+مراقب سلامة الموقع – ناوان</textarea>
+      <div style="height:14px"></div>
+      <button class="btn btn-p" style="width:auto" onclick="saveData()">إضافة / تحديث</button>
+      <span id="saveMsg" class="done"></span>
+      <div class="note"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5V8"/></svg> عند الحفظ تظهر هذه البيانات تلقائياً عند الاستشاري في ورشة السلامة الأسبوعية (الحضور: الاسم والشركة والبريد) وفي تقارير الزيارة الميدانية، دون إعادة كتابة.</div>
+    </div>
+  </div>
+
+  <div id="tab-up" class="hidden">
+    <div class="note" style="margin:0 0 14px"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg> كل ملف يُرفع هنا يصل مباشرة إلى مجلده في الدرايف: «ملفات المشاريع - المقاولين / المشاريع / مشروعكم» بنفس التقسيمة أدناه.</div>
+    <div id="cats"></div>
+  </div>
+</section>
+
+<script>
+var PROJECT='تنفيذ شبكات مياه وخزان بمركز ناوان محافظة المخواة - ناوان';
+var obs=[
+ {id:1,band:'بند 14 – الحفر والخنادق',title:'عدم تدعيم جوانب حفرية بعمق 2.4م وغياب سلالم خروج',fine:'2,000 ر.س',due:'اليوم – متبقي ساعتان',status:'open',desc:'لوحظ أثناء زيارة الاستشاري حفرية مفتوحة دون تدعيم أو ميل آمن، ولا توجد سلالم خروج كل 7.5م. المطلوب: تدعيم فوري أو إعادة ردم، وتوفير سلالم وحواجز حماية حول الحفرية.',rej:''},
+ {id:2,band:'بند 7 – معدات الوقاية الشخصية',title:'عاملان دون خوذة وسترة عاكسة بمنطقة المعدات',fine:'500 ر.س',due:'غداً',status:'open',desc:'رُصد عاملان داخل نطاق عمل المعدة دون خوذة وسترة عاكسة. المطلوب: التزام كامل بـ PPE وتوعية فورية للطاقم (TBT) مع إرفاق محضر التوعية.',rej:''},
+ {id:3,band:'بند 22 – العلامات التحذيرية والمرورية',title:'غياب حواجز ولوحات تحذيرية حول منطقة العمل بالطريق',fine:'1,000 ر.س',due:'بعد 3 أيام',status:'wait',desc:'منطقة العمل المجاورة للطريق دون حواجز بلاستيكية ولوحات تحذيرية ليلية. المطلوب: تركيب الحواجز واللوحات العاكسة وإضاءة تحذيرية.',rej:''},
+ {id:4,band:'بند 31 – النظافة والترتيب',title:'تراكم مخلفات ومواد بجوار الخزان',fine:'—',due:'أُغلقت 12/12/2026',status:'closed',desc:'تمت إزالة المخلفات وتنظيم منطقة التخزين واعتمد الاستشاري الإغلاق.',rej:''}
+];
+var statusMap={open:['مفتوحة','c-open'],wait:['بانتظار اعتماد الاستشاري','c-wait'],closed:['مغلقة ومعتمدة','c-closed'],rej:['مرفوضة – إعادة تصحيح','c-rej']};
+function login(){
+  var co=document.getElementById('coName').value.trim()||'المقاول';
+  var rg=document.getElementById('coRegion').value;
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+  document.getElementById('userPill').textContent=co.split(' ').slice(0,3).join(' ')+' – '+rg;
+  document.getElementById('greet').textContent='مرحباً، '+co;
+  document.getElementById('projLine').textContent='المشروع: '+PROJECT+' · المنطقة: '+rg+' · عقد 141240033';
+  renderObs();buildCats();
+}
+function showTab(t,btn){
+  ['obs','data','up'].forEach(function(x){document.getElementById('tab-'+x).classList.toggle('hidden',x!==t)});
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');
+}
+function renderObs(){
+  var open=obs.filter(function(o){return o.status==='open'||o.status==='rej'}).length;
+  var wait=obs.filter(function(o){return o.status==='wait'}).length;
+  document.getElementById('kOpen').textContent=open;
+  document.getElementById('kWait').textContent=wait;
+  document.getElementById('obsList').innerHTML=obs.map(function(o){
+    var s=statusMap[o.status];
+    return '<div class="obs" onclick="openObs('+o.id+')"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+o.title+'</b><span class="chip '+s[1]+'">'+s[0]+'</span></div>'+
+    '<div class="meta">'+o.band+' · الغرامة: '+o.fine+' · المهلة: '+o.due+'</div>'+
+    (o.rej?'<div class="meta" style="color:var(--red);font-weight:700">سبب الرفض: '+o.rej+'</div>':'')+'</div>';
+  }).join('');
+}
+var cur=null;
+function openObs(id){
+  cur=obs.find(function(o){return o.id===id});
+  var s=statusMap[cur.status],d=document.getElementById('obsDetail');
+  var canClose=(cur.status==='open'||cur.status==='rej');
+  d.classList.remove('hidden');
+  d.innerHTML='<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3 style="margin:0;color:var(--navy)">'+cur.title+'</h3><span class="chip '+s[1]+'">'+s[0]+'</span></div>'+
+  '<div class="meta">'+cur.band+' · الغرامة: '+cur.fine+' · المهلة: '+cur.due+'</div><p>'+cur.desc+'</p>'+
+  '<b>صور الاستشاري عند الرصد:</b><div class="thumbs"><div class="ph"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="14" r="3.5"/></svg></div><div class="ph"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="14" r="3.5"/></svg></div></div>'+
+  (canClose?
+   '<hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><h3 style="color:var(--navy);margin:0">إغلاق الملاحظة</h3>'+
+   '<label>صور الإغلاق بعد التصحيح</label><input type="file" accept="image/*" multiple onchange="thumbs(this)"><div class="thumbs" id="closeThumbs"></div>'+
+   '<label>شرح الإجراء التصحيحي المنفذ</label><textarea id="closeNote" rows="3" placeholder="مثال: تم تدعيم جوانب الحفرية وتركيب سلالم خروج وحواجز حماية..."></textarea>'+
+   '<label>توقيع مسؤول المقاول (ارسم بالإصبع أو الفأرة)</label><canvas id="sig" width="700" height="150"></canvas>'+
+   '<div style="margin-top:8px"><button class="btn btn-s" onclick="clearSig()">مسح التوقيع</button></div>'+
+   '<label>اسم الموقّع</label><input id="signer" value="م. عماد ربيع – مدير مشروع المقاول">'+
+   '<div style="height:14px"></div><button class="btn btn-p" style="width:auto" onclick="submitClose()">إرسال الإغلاق للاعتماد</button>'
+  :'')+
+  (cur.status==='wait'?
+   '<div class="note"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9S7 16 7 21M17 3c0 5-10 5-10 9s10 4 10 9"/></svg> أُرسل الإغلاق بتوقيع مسؤول المقاول، وبانتظار اعتماد الاستشاري.</div>'+
+   '<div style="margin-top:12px;border:1.5px dashed #b9c9d6;border-radius:12px;padding:14px"><b>تجربة دورة الاعتماد (عرض توضيحي لما يراه الاستشاري):</b><div style="height:10px"></div>'+
+   '<button class="btn btn-g" onclick="decide(true)">✔ اعتماد الإغلاق</button> '+
+   '<button class="btn btn-r" onclick="decide(false)">✖ رفض وإعادة للمقاول</button></div>'
+  :'')+
+  (cur.status==='closed'?'<div class="note"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg> اعتمد الاستشاري الإغلاق، وأُغلقت الملاحظة في النظام وحُفظت صور الإغلاق والتوقيع في «5-سجل الملاحظات» بالدرايف.</div>':'')+
+  '</div>';
+  if(canClose)initSig();
+  d.scrollIntoView({behavior:'smooth'});
+}
+function thumbs(inp){
+  var box=document.getElementById('closeThumbs');box.innerHTML='';
+  Array.prototype.forEach.call(inp.files,function(f){
+    var img=document.createElement('img');img.src=URL.createObjectURL(f);box.appendChild(img);
+  });
+}
+var drawing=false;
+function initSig(){
+  var c=document.getElementById('sig'),x=c.getContext('2d');
+  x.lineWidth=2.4;x.lineCap='round';x.strokeStyle='#0F2942';
+  function pos(e){var r=c.getBoundingClientRect();var t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*c.width/r.width,(t.clientY-r.top)*c.height/r.height]}
+  c.onmousedown=c.ontouchstart=function(e){drawing=true;var p=pos(e);x.beginPath();x.moveTo(p[0],p[1]);e.preventDefault()};
+  c.onmousemove=c.ontouchmove=function(e){if(!drawing)return;var p=pos(e);x.lineTo(p[0],p[1]);x.stroke();e.preventDefault()};
+  c.onmouseup=c.onmouseleave=c.ontouchend=function(){drawing=false};
+}
+function clearSig(){var c=document.getElementById('sig');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function submitClose(){cur.status='wait';cur.rej='';renderObs();openObs(cur.id)}
+function decide(ok){
+  if(ok){cur.status='closed';cur.due='أُغلقت اليوم';cur.rej=''}
+  else{cur.status='rej';cur.rej='صور الإغلاق غير كافية – يلزم إظهار التدعيم كاملاً من زاويتين'}
+  renderObs();openObs(cur.id);
+}
+function saveData(){
+  document.getElementById('saveMsg').textContent=' ✔ تم الحفظ والتحديث عند الاستشاري';
+}
+var monthly=['التعريف بالسلامة','اجتماعات التوعية','تمارين الطوارئ','الجولات التفتيشية','الزيارات الإدارية','سجل ملاحظات السلامة','تقارير الحوادث','المخالفات وعدم المطابقة','إشعارات السلامة','نشرات التوعية','جوائز السلامة'];
+var audit6=[['نظام HSE',11],['إجراءات العمل الآمن',13],['معدات الوقاية PPE',14],['برامج التفتيش والتدقيق',5],['التدريب',11],['تفتيش موقع العمل',16]];
+function upBlock(folder){
+  return '<div class="path">الدرايف: ملفات المشاريع - المقاولين / المشاريع / '+PROJECT+' / '+folder+'</div>'+
+  '<div class="uprow"><input type="file" multiple style="flex:1;min-width:200px" onchange="simulate(this)"></div>'+
+  '<div class="prog"><i></i></div><div class="done"></div>';
+}
+function simulate(inp){
+  if(!inp.files.length)return;
+  var wrap=inp.closest('.body')||inp.parentNode.parentNode;
+  var bar=wrap.querySelector('.prog'),fill=bar.querySelector('i'),done=wrap.querySelector('.done');
+  bar.style.display='block';var p=0;
+  var names=Array.prototype.map.call(inp.files,function(f){return f.name}).join('، ');
+  var iv=setInterval(function(){p+=20;fill.style.width=p+'%';
+    if(p>=100){clearInterval(iv);done.textContent='✔ تم الرفع إلى الدرايف: '+names}},160);
+}
+function cat(id,title,inner){
+  return '<div class="cat" id="cat-'+id+'"><button onclick="document.getElementById(\'cat-'+id+'\').classList.toggle(\'open\')"><span>'+title+'</span><span>▾</span></button><div class="body">'+inner+'</div></div>';
+}
+function buildCats(){
+  var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var items44='';for(var i=9;i<=52;i++)items44+='<div class="audit-item" data-n="'+i+'">بند '+i+'<small>بانتظار الرفع</small></div>';
+  var a6=audit6.map(function(a){var pct=Math.round(40+Math.random()*50);
+    return '<div class="audit-item">'+a[0]+'<small>'+a[1]+' بنداً · اكتمال '+pct+'%</small><div class="bar"><i style="width:'+pct+'%"></i></div></div>'}).join('');
+  document.getElementById('cats').innerHTML=
+   cat(1,'1- بيانات العمال','<div class="meta">مجلد لكل عامل: صورة، إقامة/مهنة، تعهد، تدريب تعريفي.</div>'+upBlock('1-بيانات العمال'))
+  +cat(2,'2- التقارير الشهرية','<div class="grid2"><div><label>الشهر</label><select>'+months.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></div>'+
+    '<div><label>البند</label><select>'+monthly.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></div></div>'+upBlock('2-التقارير الشهرية / [الشهر] / [البند]'))
+  +cat(3,'3- تصاريح العمل','<label>النوع</label><select><option>التصاريح</option><option>JSA</option><option>الخطط (سلامة/طوارئ)</option><option>تقييم المخاطر</option><option>اعتماد التصاريح</option></select>'+upBlock('3-تصاريح العمل / [النوع]'))
+  +cat(4,'4- التدقيق على الإدارات الفنية – قطاع المشاريع (44 بنداً)','<input placeholder="<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> ابحث برقم البند (9 – 52)..." oninput="filter44(this.value)"><div class="audit-grid" id="grid44">'+items44+'</div>'+upBlock('4-التدقيق على الإدارات الفنية / [رقم البند]'))
+  +cat(5,'5- سجل الملاحظات','<div class="meta">تُحفظ هنا صور إغلاق الملاحظات والتوقيعات بعد اعتماد الاستشاري، ويمكن رفع مستندات داعمة إضافية.</div>'+upBlock('5-سجل الملاحظات'))
+  +cat(6,'6- AUDIT OF CONTRACTOR SAFETY PERFORMANCE (70 بنداً)','<div class="audit-grid">'+a6+'</div>'+upBlock('6-AUDIT OF CONTRACTOR SAFETY PERFORMANCE / [القسم]'))
+  +cat(7,'7- شهادة الالتزام HSSE للفوترة','<div class="meta">HSSE Commitment Certificate for Invoicing – تُرفع شهرياً مع المستخلص.</div>'+upBlock('7-HSSE Commitment Certificate for Invoicing'))
+  +cat(8,'8- التقرير اليومي – Daily Report','<div class="meta">التقرير اليومي لأعمال وسلامة الموقع.</div>'+upBlock('8-تقرير يومي - Daily report'));
+}
+function filter44(q){
+  document.querySelectorAll('#grid44 .audit-item').forEach(function(el){
+    el.style.display=(!q||el.getAttribute('data-n').indexOf(q)>-1)?'':'none';
+  });
+}
+</script>
+</body>
+</html>

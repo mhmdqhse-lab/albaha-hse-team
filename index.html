@@ -715,7 +715,191 @@
       <button type="button" class="btn-logout" onclick="logoutMember()">تسجيل خروج</button>
     </div>
 
-    <div class="card">
+    <section id="smartDash">
+<style>#smartDash{
+  --navy:#0F2942; --teal:#00859E; --bg:#F4F7FA; --card:#fff;
+  --red:#D92D20; --amber:#F79009; --green:#12B76A;
+  --text:#12212f; --muted:#5b6b7a; --border:#dde5ec;
+  --shadow:0 2px 10px rgba(15,41,66,.07);
+}
+#smartDash *{box-sizing:border-box}
+#smartDash{font-size:15px;color:var(--text)}
+#smartDash h1,h2,h3,.num{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif}
+#smartDash a{color:inherit;text-decoration:none}
+#smartDash .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+#smartDash .pill:hover{background:rgba(255,255,255,.22)}
+#smartDash .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(18,183,106,.3)}
+#smartDash select.pill{appearance:none}
+#smartDash select.pill option{color:#12212f}
+#smartDash .hero{background:linear-gradient(120deg,var(--navy),#144a6e 60%,var(--teal));color:#fff;border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+#smartDash .hero h1{margin:0 0 6px;font-size:clamp(20px,3.4vw,29px);font-weight:900}
+#smartDash .hero p{margin:0;opacity:.92}
+#smartDash .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+#smartDash .kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .2s}
+#smartDash .kpi:hover{transform:translateY(-3px)}
+#smartDash .kpi::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--teal)}
+#smartDash .kpi.red::before{background:var(--red)} .kpi.amber::before{background:var(--amber)} .kpi.green::before{background:var(--green)}
+#smartDash .kpi .lbl{font-size:13.5px;color:var(--muted);font-weight:600;min-height:38px}
+#smartDash .kpi .num{font-size:34px;font-weight:900;line-height:1.15}
+#smartDash .kpi .sub{font-size:13px;font-weight:700}
+#smartDash .bar{height:8px;background:#e8eef3;border-radius:99px;overflow:hidden;margin-top:10px}
+#smartDash .bar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+#smartDash .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:16px;align-items:start}
+#smartDash .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+#smartDash .card h2{margin:0 0 4px;font-size:18px;font-weight:800}
+#smartDash .card .hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+#smartDash .task{display:flex;gap:12px;padding:15px;border:1px solid var(--border);border-radius:14px;margin-bottom:11px;transition:.2s;background:#fff}
+#smartDash .task:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+#smartDash .task .ic{font-size:24px}
+#smartDash .task b{display:block;font-size:14.5px;line-height:1.55}
+#smartDash .task small{color:var(--muted)}
+#smartDash .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800}
+#smartDash .b-red{background:#fdecea;color:var(--red)} .b-amber{background:#fef3e2;color:#b54708} .b-teal{background:#e0f4f8;color:#00697e}
+#smartDash .btn{margin-inline-start:auto;align-self:center;flex:none;border:0;border-radius:10px;padding:9px 15px;font-weight:800;font-family:inherit;cursor:pointer;background:var(--navy);color:#fff;transition:.2s}
+#smartDash .btn:hover{background:var(--teal)}
+#smartDash .btn.alt{background:#eef3f7;color:var(--navy)}
+#smartDash .launch{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#smartDash .lcard{border:1px solid var(--border);border-radius:15px;padding:18px 13px;text-align:center;background:#fbfcfd;transition:.2s;display:block}
+#smartDash .lcard:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:var(--shadow)}
+#smartDash .lcard .ic{font-size:30px;display:block;margin-bottom:8px}
+#smartDash .lcard b{font-size:14px;display:block;line-height:1.5}
+#smartDash .lcard small{color:var(--muted);font-size:11.5px}
+#smartDash .lcard.swo{border:1.5px solid var(--red);background:#fff7f6}
+#smartDash .group{font-weight:800;color:var(--navy);margin:16px 0 10px;font-size:14px}
+#smartDash .risk{margin-bottom:15px}
+#smartDash .risk .row{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:6px}
+#smartDash .comp{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border);font-size:13.5px}
+#smartDash .comp:last-child{border:0}
+#smartDash .comp .bar{flex:1;margin:0}
+#smartDash .score{font-family:Cairo;font-weight:900;min-width:52px;text-align:end}
+#smartDash.outdoor{--bg:#fff;--card:#fff;--text:#000;--muted:#111;--border:#000;font-size:17px;font-weight:600}
+#smartDash.outdoor header{background:#000}
+#smartDash.outdoor .hero{background:#000}
+#smartDash.outdoor .card,#smartDash.outdoor .kpi,#smartDash.outdoor .task,#smartDash.outdoor .lcard{border:2.5px solid #000;box-shadow:none}
+#smartDash.outdoor .kpi .lbl,#smartDash.outdoor .card .hint,#smartDash.outdoor .task small,#smartDash.outdoor .lcard small{color:#000;font-weight:700}
+#smartDash.outdoor .btn{background:#000}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.launch{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr}.task{flex-wrap:wrap}.btn{margin-inline-start:0;width:100%}}
+/* ===== Unified world-class identity (app chrome only) ===== */
+#smartDash{--navy:#0F2942;--teal:#00859E;--gold:#C5A880;--bg:#F4F7FA;--card:#fff;
+ --border:#E2E8F0;--bd:#E2E8F0;--red:#D92D20;--amber:#F79009;--green:#12B76A;
+ --shadow:0 1px 2px rgba(15,41,66,.05),0 8px 24px -12px rgba(15,41,66,.18)}
+#smartDash .icn{width:1.15em;height:1.15em;vertical-align:-.22em;fill:none;stroke:currentColor;
+ stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#smartDash .eyebrow{font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.14em;
+ color:var(--gold);text-transform:uppercase}
+ color:#fff;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--gold),var(--teal)) 1}
+ background:linear-gradient(145deg,var(--teal),#00697E);color:#fff;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 16px -6px rgba(0,133,158,.7)}
+#smartDash .card,.kpi{border-color:#E2E8F0}
+::selection{background:rgba(0,133,158,.25)}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
+ border-bottom:3px solid;border-image:linear-gradient(90deg,var(--gold),var(--teal)) 1}
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 16px -6px rgba(0,133,158,.7)}
+#smartDash .hero{position:relative;border:1px solid rgba(255,255,255,.14)}
+#smartDash .hero::after{content:"";position:absolute;inset-inline:26px;bottom:0;height:3px;border-radius:3px;
+ background:linear-gradient(90deg,var(--gold),transparent)}
+#smartDash .card h2 .icn{color:var(--teal)} .task .ic{color:var(--navy);display:grid;place-items:center;
+ width:44px;height:44px;border-radius:12px;background:#EEF5F8;flex:none}
+#smartDash .task .ic .icn{width:23px;height:23px}
+#smartDash .lcard .ic{color:var(--teal)} .lcard .ic .icn{width:30px;height:30px}
+#smartDash .lcard.swo .ic{color:var(--red)}
+#smartDash .group{display:flex;align-items:center;gap:10px}
+#smartDash .group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+#smartDash .badge{border:1px solid currentColor}
+#smartDash.outdoor .task .ic{background:#fff;color:#000}
+#smartDash{margin:14px 0}
+#smartDash .sd-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#smartDash .pill{background:#0F2942}
+#smartDash.outdoor{background:#fff;padding:10px;border:2.5px solid #000}
+</style>
+<div class="sd-controls">
+  <button class="pill" id="outdoorBtn" type="button">☀️ وضع الشمس الساطعة</button>
+  <span class="pill"><span class="dot"></span><span id="syncTxt">متصل - مزامنة سحابية نشطة</span></span>
+  <select class="pill" id="roleSel" aria-label="تبديل الدور للمعاينة">
+    <option value="0">محمد حامد – مراقب أمن وسلامة (ناوان / الأحسبة / يبس)</option>
+    <option value="1">م. سعيد جماح – رئيس قسم السلامة</option>
+    <option value="2">م. عثمان عبدالمنعم – مهندس سلامة قطاع تهامة</option>
+  </select>
+</div>
+
+  <section class="hero">
+    <h1 id="greet">مرحباً، محمد حامد</h1>
+    <p id="scope">ملخص مهامك الميدانية اليوم – قطاع تهامة (ناوان، الأحسبة، يبس)</p>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi red"><div class="lbl">ملاحظات مفتوحة تنتهي مهلتها اليوم</div><div class="num" style="color:var(--red)">3</div><div class="sub" style="color:var(--red)">عاجل – تتطلب متابعة فورية</div></div>
+    <div class="kpi"><div class="lbl">الزيارات الميدانية المنجزة هذا الأسبوع</div><div class="num">8 / 10</div><div class="bar"><i style="width:80%"></i></div><div class="sub" style="color:var(--teal)">80% من خطة الأسبوع</div></div>
+    <div class="kpi amber"><div class="lbl">أوامر إيقاف العمل النشطة (SWO)</div><div class="num" style="color:#b54708">1</div><div class="sub" style="color:#b54708">يتطلب تحقق الإغلاق</div></div>
+    <div class="kpi green"><div class="lbl">مؤشر امتثال المقاولين في نطاقك</div><div class="num" style="color:#067647">91.4%</div><div class="sub" style="color:#067647">▲ بزيادة +2.3% عن الأسبوع الماضي</div></div>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> مهام تتطلب إجراءك الآن</h2>
+        <p class="hint">مرتبة حسب الأولوية والمهلة في نطاقك الجغرافي</p>
+        <div class="task"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10M20 21V10M2 10h20M2 15h20M7 10l-3 5M13 10l-3 5M19 10l-3 5"/></svg></span><div>
+          <span class="badge b-red">عاجل · متبقي ساعتان</span>
+          <b>اعتماد إغلاق ملاحظة حفر (بند 14) – مشروع شبكات مياه ناوان</b>
+          <small>المقاول: شركة كويا آند كومبني كونستركشن</small></div>
+          <button class="btn" type="button">اعتماد الإغلاق</button></div>
+        <div class="task"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4l14 3M6 4L3 21M6 9l8-1M17 7v6M14 13h6l-1 4h-4l-1-4z"/></svg></span><div>
+          <span class="badge b-amber">مجدولة · اليوم</span>
+          <b>جولة التفتيش الأسبوعية وفحص المعدات الثقيلة – محطة يبس</b>
+          <small>تشمل فحص الرافعات ومعدات الرفع وتصاريح العمل</small></div>
+          <button class="btn alt" type="button">متابعة ميدانية</button></div>
+        <div class="task"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 016 0M9 11h6M9 15h4"/></svg></span><div>
+          <span class="badge b-teal">مراجعة</span>
+          <b>مراجعة نقص اجتماعات ما قبل العمل (TBT) – مشروع الأحسبة</b>
+          <small>بانتظار التحقق من سجلات الحضور</small></div>
+          <button class="btn alt" type="button">عرض التقرير</button></div>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <h2><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 4.5 6 4 10l-4 4-4-4c-.5-4 1-8 4-10z"/><circle cx="12" cy="9" r="1.8"/><path d="M8 13l-3 1 1 3M16 13l3 1-1 3"/></svg> الوصول السريع للنماذج الميدانية</h2>
+        <p class="hint">أدوات البوابة الحالية مرتبة حسب الاستخدام الميداني</p>
+        <div class="group">الإجراءات الأساسية</div>
+        <div class="launch">
+          <a class="lcard" href="visit-report.html"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><b>تقرير زيارة ميدانية</b><small>Daily Field Report</small></a>
+          <a class="lcard" href="observations.html"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><b>رصد ملاحظة سلامة (56 بند)</b><small>Safety Observation</small></a>
+          <a class="lcard swo" href="stop-work.html"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8l5-5z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span><b>أمر إيقاف عمل فوري (SWO)</b><small>Stop Work Order</small></a>
+          <a class="lcard" href="violations.html"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M12 6L6 6m6 0l6 0M6 6l-2.5 6a3.5 3.5 0 005 0L6 6zM18 6l-2.5 6a3.5 3.5 0 005 0L18 6z"/></svg></span><b>ضبط المخالفات والجزاءات</b><small>Penalties Form</small></a>
+        </div>
+        <div class="group">التفتيش والتحليل</div>
+        <div class="launch">
+          <a class="lcard" href="inspections.html"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><b>قوائم التفتيش</b><small>Inspections</small></a>
+          <a class="lcard" href="dashboard.html"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><b>لوحة أداء المقاولين</b><small>Contractor Dashboard</small></a>
+          <a class="lcard" href="weekly-stats.html"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><b>تسليم الإحصائيات الأسبوعية</b><small>Weekly Statistics</small></a>
+          <a class="lcard" href="archive.html"><span class="ic"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9M10 13h4"/></svg></span><b>الأرشيف السحابي</b><small>Cloud Archive</small></a>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card">
+        <h2><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-3 5-3 8a3 3 0 006 0c0-1-.5-2-1-3 2 1 3.5 3 3.5 5.5A5.5 5.5 0 0112 19a5.5 5.5 0 01-5.5-5.5C6.5 8 11 6.5 12 3z"/></svg> خريطة مخاطر القطاع</h2>
+        <p class="hint">أكثر المخاطر تكراراً في نطاقك هذا الشهر</p>
+        <div class="risk"><div class="row"><span>تدعيم الخنادق والحفريات</span><span style="color:var(--red)">عالية</span></div><div class="bar"><i style="width:86%;background:var(--red)"></i></div></div>
+        <div class="risk"><div class="row"><span>معدات الوقاية الشخصية PPE</span><span style="color:#b54708">متوسطة</span></div><div class="bar"><i style="width:62%;background:var(--amber)"></i></div></div>
+        <div class="risk"><div class="row"><span>العلامات التحذيرية والمرورية</span><span style="color:#b54708">متوسطة</span></div><div class="bar"><i style="width:54%;background:var(--amber)"></i></div></div>
+        <div class="risk"><div class="row"><span>العمل على ارتفاعات</span><span style="color:#067647">منخفضة</span></div><div class="bar"><i style="width:33%;background:var(--green)"></i></div></div>
+      </section>
+      <section class="card" style="margin-top:16px">
+        <h2><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 5H5a3 3 0 003 4M16 5h3a3 3 0 01-3 4M12 13v4M8 21h8M10 17h4l.5 4h-5L10 17z"/></svg> امتثال المقاولين – تهامة</h2>
+        <p class="hint">درجة الامتثال من ملاحظات السلامة المغلقة في المهلة</p>
+        <div class="comp"><span style="min-width:118px">شركة منار الوطنية</span><div class="bar"><i style="width:94%;background:var(--green)"></i></div><span class="score">94%</span></div>
+        <div class="comp"><span style="min-width:118px">شركة صرح الحديثة</span><div class="bar"><i style="width:91%;background:var(--green)"></i></div><span class="score">91%</span></div>
+        <div class="comp"><span style="min-width:118px">أصول البناء</span><div class="bar"><i style="width:87%;background:var(--teal)"></i></div><span class="score">87%</span></div>
+        <div class="comp"><span style="min-width:118px">شركة كويا</span><div class="bar"><i style="width:79%;background:var(--amber)"></i></div><span class="score">79%</span></div>
+        <div class="comp"><span style="min-width:118px">شركة بلكس</span><div class="bar"><i style="width:72%;background:var(--amber)"></i></div><span class="score">72%</span></div>
+      </section>
+    </div>
+  </div>
+
+</section>
+<div class="card">
       <div class="portal-section-header">
         <div>
           <h2 class="section-title">النماذج الميدانية والرقابة ولوحة التحكم والتقارير الأسبوعية</h2>
@@ -820,6 +1004,18 @@
           <span class="tool-arrow">الانتقال للمنصة ←</span>
         </a>
 
+        <a href="workshop.html" class="tool-card card-workshop">
+          <div>
+            <div class="tool-top">
+              <div class="tool-icon-box">🎓</div>
+              <span class="tool-tag">أسبوعي</span>
+            </div>
+            <h3>ورشة السلامة الأسبوعية</h3>
+            <p>محضر اجتماع السلامة الأسبوعي بمواضيع دليل شركة المياه الوطنية القابلة للبحث، طباعة رسمية وحفظ في الأرشيف.</p>
+          </div>
+          <span class="tool-arrow">فتح الورشة ←</span>
+        </a>
+
         <a href="archive.html" class="tool-card card-arch">
           <div>
             <div class="tool-top">
@@ -836,7 +1032,7 @@
   </div>
 
   <div class="portal-footer">
-    إدارة السلامة والصحة المهنية والبيئة (HSSE) • وحدة أعمال الباحة – شركة مجموعة العمرو للاستشارات الهندسية
+    إدارة السلامة والصحة المهنية والبيئة (HSSE) • وحدة أعمال الباحة – شركة مجموعة العمرو للاستشارات الهندسية<br><a href="contractor.html" style="color:#00859E;font-weight:700;">بوابة المقاولين</a>
   </div>
 </div>
 
@@ -1089,6 +1285,30 @@
   window.addEventListener("appinstalled", function(){
     var b = document.getElementById("installApp"); if (b) b.remove();
   });
+})();
+</script>
+<script>
+(function(){
+  var roles=[
+   {greet:"مرحباً، محمد حامد",scope:"ملخص مهامك الميدانية اليوم – قطاع تهامة (ناوان، الأحسبة، يبس)"},
+   {greet:"مرحباً، م. سعيد جماح",scope:"ملخص إشراف قسم السلامة – وحدة أعمال الباحة (تهامة والسراة)"},
+   {greet:"مرحباً، م. عثمان عبدالمنعم",scope:"ملخص مهام قطاع تهامة – جميع مشاريع القطاع"}];
+  function applyUser(){
+    try{var u=JSON.parse(localStorage.getItem("hse_current_user")||"null");
+      if(u&&u.name){var g=document.getElementById("greet"); if(g) g.textContent="مرحباً، "+u.name;
+        var sel=document.getElementById("roleSel");
+        if(sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.indexOf(u.name)>-1){sel.selectedIndex=i;break;}}}}
+    }catch(e){}
+  }
+  var sel=document.getElementById("roleSel");
+  if(sel) sel.addEventListener("change",function(e){var r=roles[+e.target.value];
+    document.getElementById("greet").textContent=r.greet;
+    document.getElementById("scope").textContent=r.scope;});
+  var ob=document.getElementById("outdoorBtn");
+  if(ob) ob.addEventListener("click",function(){var sd=document.getElementById("smartDash");
+    sd.classList.toggle("outdoor");
+    this.textContent=sd.classList.contains("outdoor")?"الوضع القياسي":"☀️ وضع الشمس الساطعة";});
+  applyUser(); setInterval(applyUser,3000);
 })();
 </script>
 </body>

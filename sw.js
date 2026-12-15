@@ -1,7 +1,7 @@
-const CACHE = "albaha-hse-v1";
+const CACHE = "albaha-hse-v2";
 const PAGES = ["./","./index.html","./dashboard.html","./observations.html","./visit-report.html",
   "./violations.html","./stop-work.html","./inspections.html","./archive.html","./weekly-stats.html",
-  "./manifest.webmanifest","./icon.svg"];
+  "./workshop.html","./contractor.html","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PAGES)).then(() => self.skipWaiting()));
 });
