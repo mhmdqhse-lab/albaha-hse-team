@@ -742,7 +742,7 @@
       previewDiv.style.display = 'block';
       const p = projects.find(item => item.id === parseInt(val));
       const badgeClass = p.sector === 'تهامة' ? 'sector-tihama' : 'sector-sarat';
-      previewDiv.innerHTML = `<span class="sector-badge ${badgeClass}">نطاق ${p.sector} — إشراف ${p.leadEngineer}</span><br><strong>المشروع:</strong> ${p.name}<br><strong>العقد:</strong> ${p.contract} | <strong>الموقع:</strong> ${p.location}<br><strong>مراقب المنطقة:</strong> ${p.inspector} | <strong>سلامة المقاول:</strong> ${p.contractorHSE}`;
+      previewDiv.innerHTML = `<span class="sector-badge ${badgeClass}">نطاق ${p.sector} — إشراف ${p.leadEngineer}</span><br><strong>المشروع:</strong> ${p.name}<br><strong>العقد:</strong> ${p.contract} | <strong>الموقع:</strong> ${p.location}<br><strong>مراقب المنطقة:</strong> ${p.inspector} | <strong>فريق السلامة لدى المقاول:</strong> ${p.contractorHSE}`;
     }
     generatePreview();
   }
