@@ -926,13 +926,8 @@
 
     if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ جاري الحفظ في السحابة..."; }
     try {
-      await fetch(CLOUD_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      showToast("تم حفظ محضر المخالفة في السحابة بنجاح ✓");
+      const _q = await HSEOfflineQueue.submit(CLOUD_SCRIPT_URL, payload);
+      showToast(_q.queued ? "محفوظ دون اتصال — بانتظار المزامنة" : "تم حفظ محضر المخالفة في السحابة بنجاح ✓");
     } catch (err) {
       showToast("تعذر الحفظ في السحابة: " + err.message);
     } finally {
@@ -1074,5 +1069,7 @@
   });
 })();
 </script>
+<script src="offline-queue.js"></script>
+<script>window.HSEOfflineQueue=window.HSEOfflineQueue||{submit:function(u,p){return fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(){return{queued:false};});}};</script>
 </body>
 </html>
