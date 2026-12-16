@@ -270,6 +270,49 @@
 }
 @media print { .lang-toggle, #themeToggle { display: none !important; } }
 </style>
+<style id="hse-smart-search">
+@media screen {
+  .smart-search-card { border-top: 4px solid #C5A880 !important; }
+  .smart-search-head { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .smart-search-head svg { flex:0 0 auto; }
+  .smart-search-head .section-title { border-bottom:none !important; margin-bottom:0; padding-bottom:0; color:#0F2942 !important; }
+  .smart-search-hint { margin:0 0 10px; color:#4a657c; font-size:15px; line-height:1.6; }
+  .smart-search-input-wrap { position:relative; }
+  .smart-search-input-wrap svg { position:absolute; top:50%; inset-inline-start:12px; transform:translateY(-50%); pointer-events:none; }
+  #smartClauseSearch { width:100%; box-sizing:border-box; font-size:18px; padding:12px 14px;
+    padding-inline-start:44px; border:2px solid #00859E !important; border-radius:12px;
+    background:#ffffff; color:#0F2942; outline:none; font-family:inherit; margin-bottom:0; }
+  #smartClauseSearch:focus { border-color:#0F2942 !important; box-shadow:0 0 0 3px rgba(0,133,158,.20) !important; }
+  .smart-search-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+  .smart-search-chip { border:1px solid #b9d4dc; background:#f2f8fa; color:#0F2942; border-radius:999px;
+    padding:6px 14px; font-size:15.5px; cursor:pointer; font-family:inherit; min-height:40px; }
+  .smart-search-chip:hover, .smart-search-chip:focus-visible { background:#e2f0f4; border-color:#00859E; outline:none; }
+  .smart-search-count { margin:12px 2px 8px; color:#4a657c; font-size:15.5px; }
+  .smart-search-count:empty { margin:0; }
+  .smart-search-results { display:flex; flex-direction:column; gap:9px; max-height:52vh; overflow-y:auto; padding:2px; }
+  .smart-search-results:empty { display:none; }
+  .smart-search-result { display:block; width:100%; box-sizing:border-box; text-align:start; cursor:pointer;
+    background:#ffffff; border:1px solid #d7e6ee; border-inline-start:4px solid #C5A880; border-radius:12px;
+    padding:11px 14px; font-family:inherit; box-shadow:0 2px 8px rgba(15,41,66,.06); }
+  .smart-search-result:hover, .smart-search-result:focus-visible { border-color:#00859E; outline:none;
+    box-shadow:0 4px 14px rgba(0,133,158,.18); }
+  .smart-search-result b { display:block; color:#0F2942; font-size:16.5px; line-height:1.55; font-weight:700; }
+  .smart-search-result span { display:block; color:#00708a; font-size:15px; line-height:1.55; margin-top:5px; }
+  .smart-search-result mark { background:#ffe9a8; color:inherit; padding:0 2px; border-radius:3px; }
+  .smart-search-empty { background:#fff8ec; border:1px solid #e8d5ae; border-radius:12px;
+    padding:11px 14px; font-size:15.5px; line-height:1.7; color:#5c4a1f; }
+  .obs-entry-box.smart-search-flash { outline:3px solid #00859E; outline-offset:2px; transition:outline-color .3s; }
+  html[data-theme="dark"] .smart-search-head .section-title { color:#e8eef6 !important; }
+  html[data-theme="dark"] .smart-search-hint, html[data-theme="dark"] .smart-search-count { color:#8fa3b8; }
+  html[data-theme="dark"] #smartClauseSearch { background:#0d1420 !important; color:#e8eef6 !important; border-color:#00859E !important; }
+  html[data-theme="dark"] .smart-search-chip { background:#16233a; color:#dbe7f3; border-color:#2b3d55; }
+  html[data-theme="dark"] .smart-search-result { background:#0d1420; border-color:#2b3d55; border-inline-start-color:#C5A880; }
+  html[data-theme="dark"] .smart-search-result b { color:#e8eef6; }
+  html[data-theme="dark"] .smart-search-result span { color:#7dd3fc; }
+  html[data-theme="dark"] .smart-search-empty { background:rgba(251,191,36,.08); border-color:rgba(251,191,36,.4); color:#fde9bd; }
+}
+@media print { .smart-search-card { display:none !important; } }
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0077b6">
 <meta name="mobile-web-app-capable" content="yes">
@@ -285,6 +328,21 @@
   <div class="nav-back">
     <a href="index.html">← العودة للبوابة الرئيسية</a>
     <a href="archive.html" style="background:#b68d40;">📂 أرشيف التقارير</a>
+  </div>
+
+  <div class="card smart-search-card">
+    <div class="smart-search-head">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00859E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <span class="section-title">البحث الذكي عن بنود السلامة</span>
+    </div>
+    <p class="smart-search-hint">اكتب كلمة واحدة وستظهر البنود المطابقة من اللائحة (56 بنداً) فوراً، واضغط أي نتيجة ليُختار البند وتُعبَّأ الملاحظة والإجراء التصحيحي تلقائياً.</p>
+    <div class="smart-search-input-wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00859E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input type="search" id="smartClauseSearch" placeholder="ابحث بكلمة: حفر، طفاية، خوذة، سقالة…" autocomplete="off" aria-label="البحث الذكي عن بنود السلامة / Smart safety-clause search">
+    </div>
+    <div class="smart-search-chips" id="smartClauseChips"></div>
+    <div class="smart-search-count" id="smartClauseCount" aria-live="polite"></div>
+    <div class="smart-search-results" id="smartClauseResults"></div>
   </div>
 
   <div class="card">
@@ -558,6 +616,88 @@
     }
     renderObservationsListUI();
     renderForm();
+  }
+
+  // ===== البحث الذكي عن بنود السلامة (56 بنداً) =====
+  const smartClauseSynonyms = {"طفاية":"طفايات","طفايه":"طفايات","خوذة":"وقاية","خوذه":"وقاية","حذاء":"وقاية","قفاز":"وقاية","نظارة":"وقاية","سقالة":"سقالات","رافعة":"معدات","ونش":"معدات","كهربا":"كهربائي","كهرباء":"كهربائي","حريق":"طفايات","نار":"حريق","مرور":"مروري","سيارة":"مركبات","زبالة":"نفايات","قمامة":"نفايات","اسعاف":"إسعافات","إسعاف":"إسعافات","تصريح":"تصريح عمل","ليل":"ليلا","ضوضاء":"ديسبل","غبار":"أتربة","كلور":"كلور"};
+  function smartNorm(s) {
+    return String(s || "").toLowerCase().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+      .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[\u064b-\u0652]/g,"");
+  }
+  function smartHighlight(text, term) {
+    if (!term) return esc(text);
+    const idx = smartNorm(text).indexOf(smartNorm(term));
+    if (idx < 0) return esc(text);
+    return esc(text.slice(0, idx)) + "<mark>" + esc(text.slice(idx, idx + term.length)) + "</mark>" + esc(text.slice(idx + term.length));
+  }
+  function smartClauseHits(term) {
+    const search = smartClauseSynonyms[term] || term;
+    const words = smartNorm(search).split(/\s+/).filter(Boolean);
+    const hits = [];
+    officialViolations56.forEach((v, idx) => {
+      const hay = smartNorm(v[0] + " " + v[1]);
+      if (words.every(w => hay.includes(w))) hits.push(idx);
+    });
+    return { search: search, hits: hits };
+  }
+  function renderSmartClauseResults() {
+    const input = document.getElementById("smartClauseSearch");
+    const box = document.getElementById("smartClauseResults");
+    const count = document.getElementById("smartClauseCount");
+    if (!input || !box || !count) return;
+    const term = input.value.trim();
+    const en = document.documentElement.lang === "en";
+    if (!term) { box.innerHTML = ""; count.textContent = ""; return; }
+    const r = smartClauseHits(term);
+    count.textContent = en
+      ? ("Found " + r.hits.length + " matching clause(s) for \u00ab" + term + "\u00bb" + (r.search !== term ? " (also searched synonym: " + r.search + ")" : ""))
+      : ("وجدت " + r.hits.length + " بنداً مطابقاً لـ «" + term + "»" + (r.search !== term ? " (بحثت أيضاً بمرادفها: " + r.search + ")" : ""));
+    if (!r.hits.length) {
+      box.innerHTML = '<div class="smart-search-empty">' + (en
+        ? "No matching clauses. Try a shorter word, e.g. \u062d\u0641\u0631, \u0637\u0641\u0627\u064a\u0629, \u062d\u0648\u0627\u062c\u0632."
+        : "لا توجد نتائج مطابقة. جرّب كلمة أقصر، مثل: حفر، طفاية، حواجز، كهرباء.") + "</div>";
+      return;
+    }
+    box.innerHTML = r.hits.map(idx => {
+      const v = officialViolations56[idx];
+      return '<button type="button" class="smart-search-result" onclick="applySmartClause(' + idx + ')">' +
+        "<b>" + smartHighlight(v[0], r.search) + "</b>" +
+        "<span>" + (en ? "Corrective action: " : "الإجراء التصحيحي: ") + smartHighlight(v[1], r.search) + "</span></button>";
+    }).join("");
+  }
+  function applySmartClause(idx) {
+    let target = observationsList.find(o => o.clauseIdx === "" && !String(o.desc || "").trim() && !String(o.action || "").trim());
+    if (!target) {
+      target = { id: nextObsId++, clauseIdx: "", desc: "", action: "", photos: [] };
+      observationsList.push(target);
+    }
+    onObsClauseChange(target.id, String(idx));
+    const input = document.getElementById("smartClauseSearch");
+    if (input) input.value = "";
+    renderSmartClauseResults();
+    showToast("تم اختيار البند " + (idx + 1) + " وتعبئة الوصف والإجراء التصحيحي ✓");
+    const pos = observationsList.findIndex(o => o.id === target.id);
+    const boxes = document.querySelectorAll(".obs-entry-box");
+    const el = boxes[pos];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("smart-search-flash");
+      setTimeout(() => el.classList.remove("smart-search-flash"), 1800);
+    }
+  }
+  function initSmartClauseSearch() {
+    const input = document.getElementById("smartClauseSearch");
+    const chips = document.getElementById("smartClauseChips");
+    if (!input || !chips) return;
+    ["حفر","طفاية","خوذة","سقالة","حواجز","كهرباء","تصريح","نفايات"].forEach(w => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "smart-search-chip";
+      b.textContent = w;
+      b.addEventListener("click", () => { input.value = w; renderSmartClauseResults(); });
+      chips.appendChild(b);
+    });
+    input.addEventListener("input", renderSmartClauseResults);
   }
 
   function onObsTextChange(obsId, field, val) {
@@ -942,6 +1082,9 @@
     clearSig("obs");
     clearSig("req");
     clearSig("close");
+    const smartInput = document.getElementById("smartClauseSearch");
+    if (smartInput) smartInput.value = "";
+    renderSmartClauseResults();
     renderObservationsListUI();
     renderForm();
     showToast("تم تفريغ النموذج ✓");
@@ -961,12 +1104,13 @@
   setupSig("sigReq", "req");
   setupSig("sigClose", "close");
   filterProjects();
+  initSmartClauseSearch();
 </script>
 
 <script>
 (function(){
-  var EN = {"← العودة للبوابة الرئيسية": "← Back to main portal", "📂 أرشيف التقارير": "📂 Reports archive", "1. بيانات السجل والمشروع": "1. Record & project details", "تصفية حسب مهندس / مراقب السلامة:": "Filter by safety engineer / observer:", "-- جميع المشاريع (22 مشروعاً) --": "-- All projects (22 projects) --", "اختر المشروع / المقاول:": "Select project / contractor:", "2. OBSERVATION: (by supervision consultant)": "2. OBSERVATION: (by supervision consultant)", "➕ إضافة ملاحظة جديدة مع صورها": "➕ Add new observation with photos", "Further corrective and preventive actions (إجراءات تصحيحية ووقائية إضافية):": "Further corrective and preventive actions:", "5. الحفظ والطباعة والمشاركة": "5. Save, print & share", "☁️ حفظ في السحابة": "☁️ Save to cloud", "📄 طباعة / حفظ PDF": "📄 Print / save PDF", "📲 إرسال واتساب": "📲 Send via WhatsApp", "🔄 نموذج جديد": "🔄 New form", "تم التنفيذ بنجاح ✓": "Done successfully ✓", "وحدة الأعمال:": "Business Unit:", "المرجع:": "Ref:", "الاستشاري المشرف:": "Sup Consultant:", "موقع الملاحظة:": "Observation Location:", "تاريخ الملاحظة:": "Observation Date:", "وقت الملاحظة:": "Observation Time:", "تاريخ الإنجاز (يوم / شهر):": "Comp. date (day / month):", "الاسم:": "Name:", "المنصب:": "Position:", "التوقيع:": "Signature:", "🗑️ مسح التوقيع": "🗑️ Clear Signature", "3. طلب الإغلاق (من المقاول)": "3. CLOSE-OUT REQUEST (by contractor)", "الوصف والأدلة:": "Descriptions and evidence:", "4. الإغلاق (من الاستشاري المشرف)": "4. CLOSE-OUT (by supervision consultant)", "التعليقات (التحقق المنفذ):": "Comments (verification performed):"};
-  var AR = {"Business Unit:": "وحدة الأعمال:", "Ref:": "المرجع:", "Sup Consultant:": "الاستشاري المشرف:", "Observation Location:": "موقع الملاحظة:", "Observation Date:": "تاريخ الملاحظة:", "Observation Time:": "وقت الملاحظة:", "Comp. date (day / month):": "تاريخ الإنجاز (يوم / شهر):", "Name:": "الاسم:", "Position:": "المنصب:", "Signature:": "التوقيع:", "🗑️ Clear Signature": "🗑️ مسح التوقيع", "3. CLOSE-OUT REQUEST (by contractor)": "3. طلب الإغلاق (من المقاول)", "Descriptions and evidence:": "الوصف والأدلة:", "4. CLOSE-OUT (by supervision consultant)": "4. الإغلاق (من الاستشاري المشرف)", "Comments (verification performed):": "التعليقات (التحقق المنفذ):", "← Back to main portal": "← العودة للبوابة الرئيسية", "📂 Reports archive": "📂 أرشيف التقارير", "1. Record & project details": "1. بيانات السجل والمشروع", "Filter by safety engineer / observer:": "تصفية حسب مهندس / مراقب السلامة:", "-- All projects (22 projects) --": "-- جميع المشاريع (22 مشروعاً) --", "Select project / contractor:": "اختر المشروع / المقاول:", "2. OBSERVATION: (by supervision consultant)": "2. OBSERVATION: (by supervision consultant)", "➕ Add new observation with photos": "➕ إضافة ملاحظة جديدة مع صورها", "Further corrective and preventive actions:": "Further corrective and preventive actions (إجراءات تصحيحية ووقائية إضافية):", "5. Save, print & share": "5. الحفظ والطباعة والمشاركة", "☁️ Save to cloud": "☁️ حفظ في السحابة", "📄 Print / save PDF": "📄 طباعة / حفظ PDF", "📲 Send via WhatsApp": "📲 إرسال واتساب", "🔄 New form": "🔄 نموذج جديد", "Done successfully ✓": "تم التنفيذ بنجاح ✓"};
+  var EN = {"البحث الذكي عن بنود السلامة": "Smart safety-clause search", "اكتب كلمة واحدة وستظهر البنود المطابقة من اللائحة (56 بنداً) فوراً، واضغط أي نتيجة ليُختار البند وتُعبَّأ الملاحظة والإجراء التصحيحي تلقائياً.": "Type one word and matching clauses from the regulation (56 clauses) appear instantly; tap a result to select the clause and auto-fill the observation and corrective action.", "ابحث بكلمة: حفر، طفاية، خوذة، سقالة…": "Search by word: excavation, extinguisher, helmet, scaffold…", "← العودة للبوابة الرئيسية": "← Back to main portal", "📂 أرشيف التقارير": "📂 Reports archive", "1. بيانات السجل والمشروع": "1. Record & project details", "تصفية حسب مهندس / مراقب السلامة:": "Filter by safety engineer / observer:", "-- جميع المشاريع (22 مشروعاً) --": "-- All projects (22 projects) --", "اختر المشروع / المقاول:": "Select project / contractor:", "2. OBSERVATION: (by supervision consultant)": "2. OBSERVATION: (by supervision consultant)", "➕ إضافة ملاحظة جديدة مع صورها": "➕ Add new observation with photos", "Further corrective and preventive actions (إجراءات تصحيحية ووقائية إضافية):": "Further corrective and preventive actions:", "5. الحفظ والطباعة والمشاركة": "5. Save, print & share", "☁️ حفظ في السحابة": "☁️ Save to cloud", "📄 طباعة / حفظ PDF": "📄 Print / save PDF", "📲 إرسال واتساب": "📲 Send via WhatsApp", "🔄 نموذج جديد": "🔄 New form", "تم التنفيذ بنجاح ✓": "Done successfully ✓", "وحدة الأعمال:": "Business Unit:", "المرجع:": "Ref:", "الاستشاري المشرف:": "Sup Consultant:", "موقع الملاحظة:": "Observation Location:", "تاريخ الملاحظة:": "Observation Date:", "وقت الملاحظة:": "Observation Time:", "تاريخ الإنجاز (يوم / شهر):": "Comp. date (day / month):", "الاسم:": "Name:", "المنصب:": "Position:", "التوقيع:": "Signature:", "🗑️ مسح التوقيع": "🗑️ Clear Signature", "3. طلب الإغلاق (من المقاول)": "3. CLOSE-OUT REQUEST (by contractor)", "الوصف والأدلة:": "Descriptions and evidence:", "4. الإغلاق (من الاستشاري المشرف)": "4. CLOSE-OUT (by supervision consultant)", "التعليقات (التحقق المنفذ):": "Comments (verification performed):"};
+  var AR = {"Smart safety-clause search": "البحث الذكي عن بنود السلامة", "Type one word and matching clauses from the regulation (56 clauses) appear instantly; tap a result to select the clause and auto-fill the observation and corrective action.": "اكتب كلمة واحدة وستظهر البنود المطابقة من اللائحة (56 بنداً) فوراً، واضغط أي نتيجة ليُختار البند وتُعبَّأ الملاحظة والإجراء التصحيحي تلقائياً.", "Search by word: excavation, extinguisher, helmet, scaffold…": "ابحث بكلمة: حفر، طفاية، خوذة، سقالة…", "Business Unit:": "وحدة الأعمال:", "Ref:": "المرجع:", "Sup Consultant:": "الاستشاري المشرف:", "Observation Location:": "موقع الملاحظة:", "Observation Date:": "تاريخ الملاحظة:", "Observation Time:": "وقت الملاحظة:", "Comp. date (day / month):": "تاريخ الإنجاز (يوم / شهر):", "Name:": "الاسم:", "Position:": "المنصب:", "Signature:": "التوقيع:", "🗑️ Clear Signature": "🗑️ مسح التوقيع", "3. CLOSE-OUT REQUEST (by contractor)": "3. طلب الإغلاق (من المقاول)", "Descriptions and evidence:": "الوصف والأدلة:", "4. CLOSE-OUT (by supervision consultant)": "4. الإغلاق (من الاستشاري المشرف)", "Comments (verification performed):": "التعليقات (التحقق المنفذ):", "← Back to main portal": "← العودة للبوابة الرئيسية", "📂 Reports archive": "📂 أرشيف التقارير", "1. Record & project details": "1. بيانات السجل والمشروع", "Filter by safety engineer / observer:": "تصفية حسب مهندس / مراقب السلامة:", "-- All projects (22 projects) --": "-- جميع المشاريع (22 مشروعاً) --", "Select project / contractor:": "اختر المشروع / المقاول:", "2. OBSERVATION: (by supervision consultant)": "2. OBSERVATION: (by supervision consultant)", "➕ Add new observation with photos": "➕ إضافة ملاحظة جديدة مع صورها", "Further corrective and preventive actions:": "Further corrective and preventive actions (إجراءات تصحيحية ووقائية إضافية):", "5. Save, print & share": "5. الحفظ والطباعة والمشاركة", "☁️ Save to cloud": "☁️ حفظ في السحابة", "📄 Print / save PDF": "📄 طباعة / حفظ PDF", "📲 Send via WhatsApp": "📲 إرسال واتساب", "🔄 New form": "🔄 نموذج جديد", "Done successfully ✓": "تم التنفيذ بنجاح ✓"};
   function apply(lang){
     var map = lang === "en" ? EN : AR;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
