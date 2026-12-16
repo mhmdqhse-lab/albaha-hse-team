@@ -1,4 +1,4 @@
-const CACHE = "albaha-hse-v7";
+const CACHE = "albaha-hse-v8";
 const PAGES = ["./","./index.html","./dashboard.html","./observations.html","./visit-report.html",
   "./violations.html","./stop-work.html","./inspections.html","./archive.html","./weekly-stats.html",
   "./workshop.html","./contractor.html","./offline-queue.js","./manifest.webmanifest","./icon.svg"];
