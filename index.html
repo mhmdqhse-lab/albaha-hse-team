@@ -1365,5 +1365,57 @@ html[data-theme="dark"] #smartDash .lcard.swo{background:linear-gradient(160deg,
   applyUser(); setInterval(applyUser,3000);
 })();
 </script>
+
+<script>
+(function(){
+  var KEY="hse_install_dismissed";
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (standalone) return;
+  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) && !window.MSStream;
+  var isSafari = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  var deferred = null;
+  function dismiss(){ try{localStorage.setItem(KEY,"1");}catch(e){} var el=document.getElementById("hseInstallSheet"); if(el) el.remove(); }
+  function show(mode){
+    if(document.getElementById("hseInstallSheet")) return;
+    var wrap=document.createElement("div"); wrap.id="hseInstallSheet"; wrap.dir="rtl";
+    wrap.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(15,41,66,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box";
+    var card=document.createElement("div");
+    card.style.cssText="background:#fff;color:#0F2942;width:100%;max-width:430px;border-radius:20px;padding:22px 20px 18px;box-sizing:border-box;box-shadow:0 18px 44px rgba(15,41,66,.35);border-top:4px solid #C5A880;font-family:inherit;text-align:center";
+    var steps = mode==="ios"
+      ? '<div id="hseIosSteps" style="display:none;text-align:right;background:#F4F7FA;border:1px solid #dbe5ee;border-radius:14px;padding:14px 16px;margin:14px 0;line-height:2;font-size:16px">'
+        + '1️⃣ اضغط زر المشاركة <b style="color:#00859E">⬆️</b> أسفل الشاشة<br>'
+        + '2️⃣ اختر <b>«إضافة إلى الشاشة الرئيسية»</b><br>'
+        + '3️⃣ اضغط <b>«إضافة»</b> — وستظهر البوابة مع تطبيقاتك ✅</div>'
+      : '';
+    card.innerHTML =
+      '<div style="font-size:40px;line-height:1">🛡️</div>'
+      + '<h2 style="margin:10px 0 6px;font-size:21px;color:#0F2942">ثبّت بوابة السلامة</h2>'
+      + '<p style="margin:0;color:#44586b;font-size:15px;line-height:1.7">أضفها إلى الشاشة الرئيسية لتفتحها بضغطة واحدة مثل أي تطبيق، وتعمل حتى بدون اتصال.</p>'
+      + steps
+      + '<button id="hseInstallBtn" type="button" style="width:100%;margin-top:16px;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0F2942,#00859E);cursor:pointer;font-family:inherit">📲 ثبّت التطبيق</button>'
+      + '<button id="hseInstallLater" type="button" style="width:100%;margin-top:8px;border:0;background:transparent;color:#66798c;padding:10px;font-size:15px;cursor:pointer;font-family:inherit">لاحقاً</button>';
+    wrap.appendChild(card); document.body.appendChild(wrap);
+    document.getElementById("hseInstallLater").addEventListener("click", dismiss);
+    wrap.addEventListener("click", function(e){ if(e.target===wrap) dismiss(); });
+    document.getElementById("hseInstallBtn").addEventListener("click", function(){
+      if(mode==="android" && deferred){
+        deferred.prompt();
+        deferred.userChoice.then(function(c){ deferred=null; if(c && c.outcome==="accepted") dismiss(); });
+      } else if(mode==="ios"){
+        var s=document.getElementById("hseIosSteps"); if(s) s.style.display="block";
+        this.textContent="اتبع الخطوات بالأعلى 👆";
+      }
+    });
+  }
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); deferred=e;
+    setTimeout(function(){ show("android"); }, 1200);
+  });
+  window.addEventListener("appinstalled", dismiss);
+  if(isSafari){ setTimeout(function(){ show("ios"); }, 1200); }
+})();
+</script>
 </body>
 </html>
