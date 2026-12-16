@@ -1368,13 +1368,14 @@ html[data-theme="dark"] #smartDash .lcard.swo{background:linear-gradient(160deg,
 
 <script>
 (function(){
-  var KEY="hse_install_dismissed";
+  var KEY="hse_install_dismissed_v2";
+  var force=/[?&]install=1/.test(location.search);
   var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  if (standalone) return;
-  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
+  if (standalone && !force) return;
+  try{ if(localStorage.getItem(KEY) && !force) return; }catch(e){}
   var ua = navigator.userAgent || "";
-  var isIOS = /iPhone|iPad|iPod/.test(ua) && !window.MSStream;
-  var isSafari = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isSafari = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
   var deferred = null;
   function dismiss(){ try{localStorage.setItem(KEY,"1");}catch(e){} var el=document.getElementById("hseInstallSheet"); if(el) el.remove(); }
   function show(mode){
@@ -1382,12 +1383,18 @@ html[data-theme="dark"] #smartDash .lcard.swo{background:linear-gradient(160deg,
     var wrap=document.createElement("div"); wrap.id="hseInstallSheet"; wrap.dir="rtl";
     wrap.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(15,41,66,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box";
     var card=document.createElement("div");
-    card.style.cssText="background:#fff;color:#0F2942;width:100%;max-width:430px;border-radius:20px;padding:22px 20px 18px;box-sizing:border-box;box-shadow:0 18px 44px rgba(15,41,66,.35);border-top:4px solid #C5A880;font-family:inherit;text-align:center";
+    card.style.cssText="background:#fff;color:#0F2942;width:100%;max-width:430px;border-radius:20px;padding:22px 20px 18px;box-sizing:border-box;box-shadow:0 18px 44px rgba(15,41,66,.35);border-top:4px solid #C5A880;font-family:inherit;text-align:center;max-height:92vh;overflow:auto";
+    var stepsHtml = isSafari
+      ? '1️⃣ اضغط زر المشاركة <b style="color:#00859E">⬆️</b> أسفل الشاشة<br>'
+        + '2️⃣ اختر <b>«إضافة إلى الشاشة الرئيسية»</b><br>'
+        + '3️⃣ اضغط <b>«إضافة»</b> — وستظهر البوابة مع تطبيقاتك ✅'
+      : '1️⃣ اضغط زر المشاركة <b style="color:#00859E">⬆️</b> أو قائمة المتصفح <b>⋯</b><br>'
+        + '2️⃣ اختر <b>«إضافة إلى الشاشة الرئيسية»</b> (Add to Home Screen)<br>'
+        + '3️⃣ اضغط <b>«إضافة»</b> — وستظهر البوابة مع تطبيقاتك ✅<br>'
+        + '<span style="color:#66798c;font-size:14px">لو لم تجد الخيار، انسخ رابط الصفحة وافتحه في سفاري ثم كرر الخطوات.</span>';
     var steps = mode==="ios"
       ? '<div id="hseIosSteps" style="display:none;text-align:right;background:#F4F7FA;border:1px solid #dbe5ee;border-radius:14px;padding:14px 16px;margin:14px 0;line-height:2;font-size:16px">'
-        + '1️⃣ اضغط زر المشاركة <b style="color:#00859E">⬆️</b> أسفل الشاشة<br>'
-        + '2️⃣ اختر <b>«إضافة إلى الشاشة الرئيسية»</b><br>'
-        + '3️⃣ اضغط <b>«إضافة»</b> — وستظهر البوابة مع تطبيقاتك ✅</div>'
+        + stepsHtml + '</div>'
       : '';
     card.innerHTML =
       '<div style="font-size:40px;line-height:1">🛡️</div>'
@@ -1411,10 +1418,11 @@ html[data-theme="dark"] #smartDash .lcard.swo{background:linear-gradient(160deg,
   }
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault(); deferred=e;
-    setTimeout(function(){ show("android"); }, 1200);
+    setTimeout(function(){ show("android"); }, 1000);
   });
   window.addEventListener("appinstalled", dismiss);
-  if(isSafari){ setTimeout(function(){ show("ios"); }, 1200); }
+  if(isIOS){ setTimeout(function(){ show("ios"); }, 1000); }
+  else if(force){ setTimeout(function(){ show(deferred ? "android" : "ios"); }, 1000); }
 })();
 </script>
 </body>
