@@ -37,6 +37,11 @@
   .photo-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .photo-link-btn { display: inline-flex; align-items: center; gap: 6px; background: #1a633b; color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; }
   .empty-state { text-align: center; padding: 30px 15px; color: var(--muted); font-size: 14.5px; }
+  .record-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .btn-delete-record { background: #fdf2f2; color: #991b1b; border: 1.5px solid #e5b4b4; padding: 7px 16px; border-radius: 9px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; min-height: 40px; }
+  .btn-delete-record:hover { background: #fdecec; }
+  .btn-delete-record:disabled { opacity: .55; cursor: wait; }
+  @media print { .record-actions { display: none !important; } }
 </style>
 
 
@@ -224,6 +229,52 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjjXUcuOl3vjFlHkYCNWNivMwleGF0zXVz4tznVDMU1Vlv5AcBVnRSoDl0C--tRRXh/exec";
   const ARCHIVE_START_ISO = "2026-11-26T21:00:00.000Z";
   let allRecords = [];
+  // Archive deletion is restricted to Mohammed Hamed only, and only once the
+  // server confirms it supports deletion (deleteEnabled in the GET response).
+  const ARCHIVE_ADMIN_NAME = "محمد حامد";
+  let archiveDeleteEnabled = false;
+
+  function currentUserName() {
+    try {
+      const user = JSON.parse(localStorage.getItem("hse_current_user") || "null");
+      return (user && user.name) ? String(user.name).trim() : "";
+    } catch (e) { return ""; }
+  }
+
+  function canDeleteArchive() {
+    return archiveDeleteEnabled && currentUserName() === ARCHIVE_ADMIN_NAME;
+  }
+
+  function escAttr(v) {
+    return String(v || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  async function deleteRecord(id, btn) {
+    if (!canDeleteArchive() || !id) return;
+    const rec = allRecords.find(r => cleanVal(r.id) === id);
+    const label = rec ? `${typeLabels[rec.reportType] || rec.reportType} — ${cleanVal(rec.inspector)} — ${cleanVal(rec.contractor)}` : id;
+    if (!confirm("حذف هذا السجل نهائياً من الأرشيف؟\n" + label)) return;
+    const pin = prompt("أدخل رمز الدخول الخاص بك لتأكيد الحذف:");
+    if (!pin) return;
+    if (btn) { btn.disabled = true; btn.textContent = "جاري الحذف..."; }
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "delete", id: id, requestedBy: currentUserName(), pin: pin })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "تعذر الحذف");
+      allRecords = allRecords.filter(r => cleanVal(r.id) !== id);
+      renderFiltered();
+      alert("تم حذف السجل من الأرشيف ✓");
+    } catch (err) {
+      if (btn) { btn.disabled = false; btn.textContent = "حذف"; }
+      alert("تعذر حذف السجل: " + err.message);
+      loadRecords();
+    }
+  }
 
   const typeLabels = {
     VisitReports: "تقرير زيارة ميدانية",
@@ -257,6 +308,7 @@
       const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "تعذر جلب البيانات");
+      archiveDeleteEnabled = (data.deleteEnabled === true);
       allRecords = (data.records || []).filter(isMeaningfulRecord);
       applyLoggedInUserFilter();
       renderFiltered();
@@ -334,10 +386,16 @@
           </div>
           <div class="record-summary">${rSum}</div>
           ${photosHtml ? `<div class="photo-links">${photosHtml}</div>` : `<div style="font-size:12px;color:#64748b;">لا توجد صور مرفقة في هذا التقرير</div>`}
+          ${(canDeleteArchive() && cleanVal(r.id)) ? `<div class="record-actions"><button type="button" class="btn-delete-record" data-delete-id="${escAttr(cleanVal(r.id))}">حذف</button></div>` : ""}
         </div>
       `;
     }).join("");
   }
+
+  document.getElementById("recordsList").addEventListener("click", function (e) {
+    const btn = e.target.closest("button[data-delete-id]");
+    if (btn) deleteRecord(btn.getAttribute("data-delete-id"), btn);
+  });
 
   loadRecords();
 </script>
