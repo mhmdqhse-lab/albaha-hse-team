@@ -774,7 +774,7 @@
     return 'مراقب السلامة';
   }
 
-  function buildReportText() {
+  function buildReportText(includeClauseNumbers = true) {
     const val = document.getElementById('projectSelect').value;
     let company, project, contract, location;
     if (val === 'custom') {
@@ -799,9 +799,9 @@
         if (item.type === 'positive') {
           selectedNotes.push(`✅ ${item.text}`);
         } else if (item.type === 'negative') {
-          selectedNotes.push(`🔴 ${item.text} (${item.code})`);
+          selectedNotes.push(includeClauseNumbers ? `🔴 ${item.text} (${item.code})` : `🔴 ${item.text}`);
         } else {
-          selectedNotes.push(`- ${item.text} (${item.code} من اللائحة)`);
+          selectedNotes.push(includeClauseNumbers ? `- ${item.text} (${item.code} من اللائحة)` : `- ${item.text}`);
         }
       }
     });
@@ -820,13 +820,12 @@
   }
 
   function generatePreview() {
-    const text = buildReportText();
-    document.getElementById('reportOutput').innerText = text;
-    document.getElementById('waDirectLink').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    document.getElementById('reportOutput').innerText = buildReportText();
+    document.getElementById('waDirectLink').href = `https://wa.me/?text=${encodeURIComponent(buildReportText(false))}`;
   }
 
   function handleWhatsAppClick(e) {
-    const text = buildReportText();
+    const text = buildReportText(false);
     fallbackCopy(text);
     showToast("تم نسخ التقرير وفتح واتساب ✓");
   }
@@ -844,7 +843,7 @@
   }
 
   function copyReport() {
-    const text = buildReportText();
+    const text = buildReportText(false);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast("تم نسخ التقرير بنجاح ✓")).catch(() => {
         fallbackCopy(text);
